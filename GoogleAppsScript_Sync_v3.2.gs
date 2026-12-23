@@ -31,7 +31,7 @@ const INITIAL_USERS = [
   {
     username: "bossnhan",
     password: "123456",
-    fullName: "Boss Nhân (Võ Hoàng Nhân)",
+    fullName: "Admin (Nhân Võ)",
     role: "admin",
     roleLabel: "Quản trị viên",
     allowedSources: ["ALL"],
@@ -40,7 +40,7 @@ const INITIAL_USERS = [
   {
     username: "sepnhi",
     password: "123456",
-    fullName: "Nguyễn Văn Nhi (Phó Giám đốc)",
+    fullName: "Nguyễn Văn Nhi (Phó Giám đốc phụ trách)",
     role: "leader",
     roleLabel: "Lãnh đạo",
     allowedSources: ["ALL"],
@@ -66,7 +66,23 @@ function getStoredUsers() {
   }
   try {
     var arr = JSON.parse(raw);
-    if (Array.isArray(arr) && arr.length) return arr;
+    if (Array.isArray(arr) && arr.length) {
+      var changed = false;
+      for (var i = 0; i < arr.length; i++) {
+        var un = String(arr[i].username || "").toLowerCase();
+        var fn = String(arr[i].fullName || "").trim();
+        if (un === "bossnhan" && (fn === "Boss Nhân (Võ Hoàng Nhân)" || fn === "Nhân Võ" || fn === "bossnhan" || !fn)) {
+          arr[i].fullName = "Admin (Nhân Võ)";
+          changed = true;
+        }
+        if (un === "sepnhi" && (fn === "Nguyễn Văn Nhi (Phó Giám đốc)" || fn === "Nguyễn Văn Nhi (Phó Giám đốc phụ trách" || fn === "sepnhi" || !fn)) {
+          arr[i].fullName = "Nguyễn Văn Nhi (Phó Giám đốc phụ trách)";
+          changed = true;
+        }
+      }
+      if (changed) props.setProperty(USERS_PROP_KEY, JSON.stringify(arr));
+      return arr;
+    }
   } catch (e) {}
   return JSON.parse(JSON.stringify(INITIAL_USERS));
 }
