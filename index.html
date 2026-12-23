@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>QLDA Bình Minh - Giải ngân & Quyết toán 2026</title>
-  <meta name="description" content="Theo dõi Giải ngân KHV 2026 và Quyết toán Dự án hoàn thành — Ban QLDA khu vực Bình Minh" />
+  <title>QLDA Bình Minh - Giải ngân &amp; Quyết toán 2026</title>
+  <meta name="description" content="Theo dõi Giải ngân KHV 2026, Vốn kéo dài 2025 và Quyết toán Dự án hoàn thành — Ban QLDA khu vực Bình Minh" />
   <meta name="theme-color" content="#0f2952" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -21,6 +21,8 @@
       --navy-dark: #091a38;
       --blue: #1d4ed8;
       --blue-soft: #eff6ff;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
       --teal: #0d9488;
       --teal-soft: #f0fdfa;
       --gold: #f59e0b;
@@ -64,12 +66,12 @@
     #loginScreen {
       min-height: 100vh;
       background: linear-gradient(160deg, #091a38 0%, #0f2952 45%, #1d4ed8 100%);
-      padding: calc(24px + var(--safe-top)) 16px 32px;
+      padding: calc(22px + var(--safe-top)) 16px 32px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
-    .login-brand { text-align: center; color: #fff; margin-bottom: 18px; }
+    .login-brand { text-align: center; color: #fff; margin-bottom: 16px; }
     .login-logo {
-      width: 68px; height: 68px; border-radius: 18px;
+      width: 66px; height: 66px; border-radius: 18px;
       margin: 0 auto 10px; overflow: hidden;
       box-shadow: 0 10px 25px rgba(0,0,0,0.35);
       border: 2px solid rgba(250, 204, 21, 0.7);
@@ -77,7 +79,7 @@
     }
     .login-logo img { width: 100%; height: 100%; display: block; object-fit: cover; }
     .login-brand .sub { font-size: 11px; letter-spacing: 0.8px; opacity: 0.82; text-transform: uppercase; }
-    .login-brand h1 { font-size: 18px; margin: 4px 0 4px; font-weight: 800; line-height: 1.3; }
+    .login-brand h1 { font-size: 17.5px; margin: 4px 0 4px; font-weight: 800; line-height: 1.3; }
     .login-brand .desc { font-size: 12.5px; opacity: 0.9; }
     .login-badge {
       display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
@@ -87,11 +89,33 @@
     .login-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
 
     .login-card {
-      width: 100%; max-width: 400px; background: #fff;
-      border-radius: 20px; padding: 22px 20px;
+      width: 100%; max-width: 410px; background: #fff;
+      border-radius: 20px; padding: 20px 18px;
       box-shadow: 0 20px 45px rgba(0,0,0,0.28);
     }
-    .login-card h2 { margin: 0 0 14px; font-size: 17px; color: var(--navy); }
+    .login-card h2 { margin: 0 0 10px; font-size: 16.5px; color: var(--navy); }
+    .acc-pick-title {
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      letter-spacing: 0.4px; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .quick-btn {
+      border: 1.5px solid var(--border); background: #f8fafc; border-radius: 12px;
+      padding: 9px 6px; text-align: center; cursor: pointer; transition: all 0.15s ease;
+    }
+    .quick-btn strong { display: block; font-size: 12px; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .quick-btn span { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .quick-btn:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .quick-btn.selected {
+      border-color: var(--blue); background: var(--blue-soft);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.18);
+    }
+    .quick-btn.selected strong { color: var(--blue); }
+
+    .selected-hint {
+      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
+      border-radius: 9px; padding: 8px 10px; font-size: 12px; margin-bottom: 11px;
+    }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
     .field input, .field select, .field textarea {
@@ -100,29 +124,27 @@
       font-family: inherit;
     }
     .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue); background: #fff; }
+    .pass-wrap { position: relative; }
+    .pass-wrap input { padding-right: 42px; }
+    .pass-eye {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      border: none; background: transparent; cursor: pointer; font-size: 16px; color: var(--muted); padding: 4px;
+    }
     .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn-primary {
       width: 100%; padding: 11px 12px; border: none; border-radius: 11px;
       background: linear-gradient(90deg, var(--navy), var(--blue));
       color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
     }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-primary:active { transform: scale(0.99); }
     .login-error {
       background: var(--red-soft); color: var(--red); padding: 9px 12px;
       border-radius: 9px; font-size: 12.5px; margin-bottom: 12px; font-weight: 600;
     }
-    .quick-title {
-      margin: 16px 0 9px; text-align: center; font-size: 11px; font-weight: 700;
-      color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase;
+    .login-foot {
+      margin-top: 12px; text-align: center; font-size: 11px; color: var(--muted);
     }
-    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .quick-btn {
-      border: 1.5px solid var(--border); background: #f8fafc; border-radius: 11px;
-      padding: 9px 6px; text-align: center; cursor: pointer;
-    }
-    .quick-btn strong { display: block; font-size: 12px; color: var(--navy); }
-    .quick-btn span { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
-    .quick-btn:hover { border-color: var(--blue); background: var(--blue-soft); }
 
     /* APP SHELL */
     #appShell {
@@ -178,6 +200,39 @@
       text-transform: uppercase; letter-spacing: 0.4px;
     }
 
+    /* Capital Split Cards (KH 2026 vs KD 2025) */
+    .cap-split-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 11px; }
+    .cap-card {
+      background: #fff; border-radius: 13px; padding: 11px 12px;
+      border: 2px solid var(--border); cursor: pointer; transition: all 0.15s ease;
+    }
+    .cap-card.kh26 { border-left: 4px solid var(--blue); }
+    .cap-card.kd25 { border-left: 4px solid var(--purple); }
+    .cap-card.selected.kh26 { border-color: var(--blue); background: #f8fbff; }
+    .cap-card.selected.kd25 { border-color: var(--purple); background: #faf8ff; }
+    .cap-tag {
+      display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 20px;
+      text-transform: uppercase; margin-bottom: 5px;
+    }
+    .cap-tag.kh26 { background: var(--blue-soft); color: var(--blue); }
+    .cap-tag.kd25 { background: var(--purple-soft); color: var(--purple); }
+    .cap-main-num { font-size: 17px; font-weight: 800; color: var(--text); line-height: 1.2; }
+    .cap-sub-line { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+    /* Capital Segmented Switcher */
+    .cap-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: #e2e8f0; padding: 4px; border-radius: 11px; margin-bottom: 10px;
+    }
+    .cap-tab {
+      border: none; background: transparent; color: #475569;
+      padding: 7px 4px; border-radius: 8px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; text-align: center; transition: all 0.15s ease;
+    }
+    .cap-tab.active { background: #fff; color: var(--navy); box-shadow: 0 2px 5px rgba(15,23,42,0.1); }
+    .cap-tab.active.t26 { color: var(--blue); }
+    .cap-tab.active.t25 { color: var(--purple); }
+
     /* Filter Chips */
     .chips-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
     .chips-scroll::-webkit-scrollbar { display: none; }
@@ -201,6 +256,7 @@
     .kpi.amber::before { background: var(--amber); }
     .kpi.red::before { background: var(--red); }
     .kpi.navy::before { background: var(--navy); }
+    .kpi.purple::before { background: var(--purple); }
     .kpi.teal::before { background: var(--teal); }
     .kpi-label { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
     .kpi-val { font-size: 19px; font-weight: 800; color: var(--text); margin: 4px 0 2px; line-height: 1.15; }
@@ -214,7 +270,7 @@
     .delta.flat { background: #f1f5f9; color: var(--muted); }
 
     /* Progress bar & segmented bar */
-    .pbar { height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .pbar { height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 6px; }
     .pbar-fill { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
     .seg-bar { display: flex; height: 11px; border-radius: 99px; overflow: hidden; background: #e2e8f0; margin: 8px 0; gap: 1px; }
     .seg-bar > div { height: 100%; transition: width 0.3s ease; }
@@ -239,6 +295,11 @@
       font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 6px; margin-right: 5px;
     }
     .proj-stt.qt { background: var(--teal-soft); color: var(--teal); }
+    .cap-badge {
+      display: inline-block; font-size: 10px; font-weight: 800; padding: 1.5px 6px; border-radius: 5px; margin-right: 4px;
+    }
+    .cap-badge.b26 { background: var(--blue-soft); color: var(--blue); }
+    .cap-badge.b25 { background: var(--purple-soft); color: var(--purple); }
     .proj-name { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.35; }
     .rate-tag {
       flex-shrink: 0; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 8px; white-space: nowrap;
@@ -298,6 +359,10 @@
     }
     .warn-box {
       background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      border-radius: 10px; padding: 10px 11px; font-size: 12px; line-height: 1.5; margin-bottom: 10px;
+    }
+    .ok-box {
+      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
       border-radius: 10px; padding: 10px 11px; font-size: 12px; line-height: 1.5; margin-bottom: 10px;
     }
 
@@ -361,40 +426,35 @@
       <div class="login-logo"><img src="./icon-192.png" alt="BM Logo" /></div>
       <div class="sub">UBND TỈNH VĨNH LONG</div>
       <h1>BAN QUẢN LÝ DỰ ÁN KHU VỰC BÌNH MINH</h1>
-      <div class="desc">Theo dõi Giải ngân KHV &amp; Quyết toán Dự án hoàn thành 2026</div>
-      <div class="login-badge"><span class="dot"></span> Kết nối Google Sheets · PL01 (144–185) &amp; PL 5.1 (100–152)</div>
+      <div class="desc">Theo dõi Giải ngân KHV 2026 · Vốn kéo dài 2025 &amp; Quyết toán DAHT</div>
+      <div class="login-badge"><span class="dot"></span> <span id="loginAuthBadge">Kết nối Google Sheets · Xác thực mật khẩu</span></div>
     </div>
 
     <div class="login-card">
       <h2>Đăng nhập hệ thống</h2>
+
+      <div class="acc-pick-title">Chọn tài khoản (bắt buộc nhập mật khẩu)</div>
+      <div class="quick-grid" id="loginAccountGrid"></div>
+
+      <div id="selectedAccountHint" class="selected-hint hidden"></div>
       <div id="loginError" class="login-error hidden"></div>
+
       <form id="loginForm">
         <div class="field">
           <label>Tên đăng nhập</label>
-          <input id="inpUser" type="text" placeholder="bossnhan / sepnhi / chuyenvien" autocomplete="username" required />
+          <input id="inpUser" type="text" placeholder="Chọn tài khoản bên trên hoặc nhập tên đăng nhập" autocomplete="username" required />
         </div>
         <div class="field">
           <label>Mật khẩu</label>
-          <input id="inpPass" type="password" placeholder="••••••" autocomplete="current-password" required />
+          <div class="pass-wrap">
+            <input id="inpPass" type="password" placeholder="Nhập mật khẩu do Quản trị viên cấp" autocomplete="current-password" required />
+            <button type="button" class="pass-eye" onclick="togglePassVisibility()" title="Hiện/ẩn mật khẩu">👁</button>
+          </div>
         </div>
-        <button class="btn-primary" type="submit">Đăng nhập</button>
+        <button id="btnLoginSubmit" class="btn-primary" type="submit">🔐 Đăng nhập</button>
       </form>
 
-      <div class="quick-title">Đăng nhập nhanh (Kiểm thử 3 vai trò)</div>
-      <div class="quick-grid">
-        <button class="quick-btn" type="button" onclick="quickLogin('bossnhan')">
-          <strong>bossnhan</strong>
-          <span>Admin toàn quyền</span>
-        </button>
-        <button class="quick-btn" type="button" onclick="quickLogin('sepnhi')">
-          <strong>sepnhi</strong>
-          <span>Lãnh đạo + Đề xuất</span>
-        </button>
-        <button class="quick-btn" type="button" onclick="quickLogin('chuyenvien')">
-          <strong>chuyenvien</strong>
-          <span>Chỉ xem KPI/Biểu đồ</span>
-        </button>
-      </div>
+      <div class="login-foot">Mật khẩu do Quản trị viên (Boss Nhân) cấp và quản lý.</div>
     </div>
   </section>
 
@@ -431,8 +491,19 @@
     <!-- TAB 1: DASHBOARD TỔNG QUAN -->
     <main id="tabDashboard" class="page">
       <div class="section-divider" style="margin-top:2px;">
-        <span>I. Giải ngân Kế hoạch vốn 2026 (PL01 · Dòng 144–185)</span>
+        <span>I. Giải ngân Kế hoạch vốn (PL01 · Dòng 144–185)</span>
       </div>
+
+      <!-- Dedicated Split Summary: KH vốn 2026 vs Vốn kéo dài 2025 -->
+      <div class="cap-split-grid" id="capSplitGrid"></div>
+
+      <!-- 3-way Capital Plan Switcher -->
+      <div class="cap-tabs" id="dashCapTabs">
+        <button class="cap-tab active" data-cap="ALL" onclick="setCapitalFilter('ALL')">Tổng hợp</button>
+        <button class="cap-tab t26" data-cap="2026" onclick="setCapitalFilter('2026')">KH vốn năm 2026</button>
+        <button class="cap-tab t25" data-cap="2025kd" onclick="setCapitalFilter('2025kd')">Vốn kéo dài 2025</button>
+      </div>
+
       <div class="card" style="padding:11px 12px;">
         <div style="font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;">So sánh kỳ báo cáo (Mốc hiện tại: <span id="lblReportDate">18/12/2026</span>)</div>
         <div class="chips-scroll" id="periodChips">
@@ -454,7 +525,17 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h3 class="card-title">Xu hướng giải ngân qua các mốc thời gian</h3>
+            <h3 class="card-title">So sánh Kế hoạch vốn năm 2026 vs Vốn kéo dài năm 2025</h3>
+            <div class="card-sub">Kế hoạch vốn · Đã giải ngân · Ước đến 31/12/2026 (ĐVT: triệu đồng)</div>
+          </div>
+        </div>
+        <div class="chart-box sm"><canvas id="chartCapCompare"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title" id="timelineChartTitle">Xu hướng giải ngân qua các mốc thời gian</h3>
             <div class="card-sub">ĐVT: triệu đồng (30/11 → 16/12 → Hiện tại → Ước 31/12 &amp; 31/01/2027)</div>
           </div>
         </div>
@@ -465,7 +546,7 @@
         <div class="card-header">
           <div>
             <h3 class="card-title">Kế hoạch vốn vs Giải ngân theo Nguồn vốn</h3>
-            <div class="card-sub">Tự động tính lại theo bộ lọc đang chọn (ĐVT: triệu đồng)</div>
+            <div class="card-sub">Tự động tính lại theo loại kế hoạch vốn &amp; bộ lọc đang chọn</div>
           </div>
         </div>
         <div class="chart-box sm"><canvas id="chartSources"></canvas></div>
@@ -485,7 +566,7 @@
         <div class="card-header">
           <div>
             <h3 class="card-title">Đối chiếu giải ngân đa kỳ</h3>
-            <div class="card-sub">So sánh giữa các mốc lịch sử và kế hoạch cuối năm</div>
+            <div class="card-sub" id="compareTableSub">So sánh giữa các mốc lịch sử và kế hoạch cuối năm</div>
           </div>
         </div>
         <div class="tbl-wrap" id="compareTableWrap"></div>
@@ -506,8 +587,13 @@
       <div class="card" id="dashQtSummaryCard"></div>
     </main>
 
-    <!-- TAB 2: GIẢI NGÂN (31 DỰ ÁN) -->
+    <!-- TAB 2: GIẢI NGÂN (TÁCH KH 2026 & KD 2025) -->
     <main id="tabDisbursement" class="page hidden">
+      <div class="cap-tabs" id="gnCapTabs">
+        <button class="cap-tab active" data-cap="ALL" onclick="setCapitalFilter('ALL')">Tổng hợp</button>
+        <button class="cap-tab t26" data-cap="2026" onclick="setCapitalFilter('2026')">KH vốn năm 2026</button>
+        <button class="cap-tab t25" data-cap="2025kd" onclick="setCapitalFilter('2025kd')">Vốn kéo dài 2025</button>
+      </div>
       <div class="search-row">
         <input id="gnSearch" type="search" placeholder="Tìm dự án giải ngân theo tên, STT, tiến độ..." oninput="renderGnProjects()" />
       </div>
@@ -584,45 +670,42 @@
       <div class="card">
         <div class="card-header">
           <div>
+            <h3 class="card-title">Quản lý tài khoản &amp; Mật khẩu</h3>
+            <div class="card-sub">Boss Nhân tự tạo tài khoản, đổi mật khẩu và phân quyền</div>
+          </div>
+          <button class="btn-sm primary" onclick="openUserModal()">+ Thêm User</button>
+        </div>
+        <div id="cloudAuthStatusBox" class="info-box">Đang kiểm tra kết nối quản lý mật khẩu tập trung...</div>
+        <div id="usersList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
             <h3 class="card-title">Cấu hình nguồn Google Sheets trực tiếp</h3>
             <div class="card-sub">Đọc tự động Giải ngân (dòng 144–185) &amp; QTDAHT (dòng 100–152)</div>
           </div>
         </div>
 
-        <div class="info-box">
-          <strong>Đã tích hợp sẵn Cầu nối Google Apps Script (v4.1):</strong> Mọi tài khoản (<code>bossnhan</code>, <code>sepnhi</code>, <code>chuyenvien</code>) mở App sẽ tự động đồng bộ trực tiếp từ 2 file Google Sheets (Giải ngân dòng 144–185 &amp; QTDAHT dòng 100–152) mà không cần cấu hình lại trên từng máy.
-        </div>
         <div id="syncLogBox" class="warn-box hidden"></div>
 
         <form id="sheetConfigForm">
           <div class="field">
             <label>Link Cầu nối Google Apps Script Web App (https://script.google.com/macros/s/.../exec)</label>
-            <input id="cfgGasUrl" type="url" placeholder="Dán link Web App từ script.google.com (tùy chọn nhưng khuyên dùng)" />
+            <input id="cfgGasUrl" type="url" placeholder="Dán link Web App từ script.google.com" />
           </div>
 
           <div style="font-size:12px;font-weight:800;color:var(--navy);margin:10px 0 6px;">1. Nguồn Giải ngân Kế hoạch vốn</div>
-          <div class="field">
-            <label>Link Google Sheet Giải ngân</label>
-            <input id="cfgGnUrl" type="url" required />
-          </div>
-          <div class="field">
-            <label>Tên Sheet</label>
-            <input id="cfgGnSheet" type="text" required />
-          </div>
+          <div class="field"><label>Link Google Sheet Giải ngân</label><input id="cfgGnUrl" type="url" required /></div>
+          <div class="field"><label>Tên Sheet</label><input id="cfgGnSheet" type="text" required /></div>
           <div class="field-row-2">
             <div class="field"><label>Từ dòng</label><input id="cfgGnStart" type="number" min="1" required /></div>
             <div class="field"><label>Đến dòng</label><input id="cfgGnEnd" type="number" min="1" required /></div>
           </div>
 
           <div style="font-size:12px;font-weight:800;color:var(--teal);margin:10px 0 6px;">2. Nguồn Quyết toán Dự án hoàn thành</div>
-          <div class="field">
-            <label>Link Google Sheet QTDAHT</label>
-            <input id="cfgQtUrl" type="url" required />
-          </div>
-          <div class="field">
-            <label>Tên Sheet</label>
-            <input id="cfgQtSheet" type="text" required />
-          </div>
+          <div class="field"><label>Link Google Sheet QTDAHT</label><input id="cfgQtUrl" type="url" required /></div>
+          <div class="field"><label>Tên Sheet</label><input id="cfgQtSheet" type="text" required /></div>
           <div class="field-row-2">
             <div class="field"><label>Từ dòng</label><input id="cfgQtStart" type="number" min="1" required /></div>
             <div class="field"><label>Đến dòng</label><input id="cfgQtEnd" type="number" min="1" required /></div>
@@ -631,7 +714,7 @@
           <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:6px;">
             <button class="btn-sm primary" type="submit">💾 Lưu cấu hình</button>
             <button class="btn-sm green" type="button" onclick="syncFromGoogleSheets(true)">🔄 Đồng bộ ngay</button>
-            <button class="btn-sm amber" type="button" onclick="copyAppsScriptCode()">📋 Sao chép mã Apps Script</button>
+            <button class="btn-sm amber" type="button" onclick="copyAppsScriptCode()">📋 Sao chép mã Apps Script v3</button>
           </div>
         </form>
 
@@ -650,17 +733,6 @@
         </div>
         <input type="file" id="excelFileInput" accept=".xlsx,.xls" style="width:100%;font-size:12.5px;margin-bottom:8px;" />
         <button class="btn-primary" type="button" onclick="importExcelFile()">📥 Đọc &amp; Cập nhật từ file Excel</button>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h3 class="card-title">Quản lý tài khoản &amp; Phân quyền</h3>
-            <div class="card-sub">Cấp User/Mật khẩu, phạm vi nguồn vốn &amp; quyền đề xuất</div>
-          </div>
-          <button class="btn-sm primary" onclick="openUserModal()">+ Thêm User</button>
-        </div>
-        <div id="usersList"></div>
       </div>
 
       <div class="card">
@@ -707,10 +779,10 @@ const DEFAULT_SHEET_CFG = {
   qtEnd: 152
 };
 
-const APPS_SCRIPT_CODE = "const DEFAULT_CFG = {\n  gnId: \"1vSZwMZQtgSWj50bvBzAyPe-srmq474be\",\n  gnGid: \"1219910343\",\n  gnSheet: \"PL01 (GN KH 2026)\",\n  gnStart: 144,\n  gnEnd: 185,\n  qtId: \"1nrts0x2k9X-5ld8wB1_6hVEu3gNAw5z_\",\n  qtGid: \"1896705358\",\n  qtSheet: \"PL 5.1 Danh muc du an QTDAHT\",\n  qtStart: 100,\n  qtEnd: 152\n};\n\nfunction doGet(e) {\n  var p = (e && e.parameter) ? e.parameter : {};\n  var cfg = {\n    gnId: p.gnId || DEFAULT_CFG.gnId,\n    gnGid: p.gnGid || DEFAULT_CFG.gnGid,\n    gnSheet: p.gnSheet || DEFAULT_CFG.gnSheet,\n    gnStart: parseInt(p.gnStart || DEFAULT_CFG.gnStart, 10),\n    gnEnd: parseInt(p.gnEnd || DEFAULT_CFG.gnEnd, 10),\n    qtId: p.qtId || DEFAULT_CFG.qtId,\n    qtGid: p.qtGid || DEFAULT_CFG.qtGid,\n    qtSheet: p.qtSheet || DEFAULT_CFG.qtSheet,\n    qtStart: parseInt(p.qtStart || DEFAULT_CFG.qtStart, 10),\n    qtEnd: parseInt(p.qtEnd || DEFAULT_CFG.qtEnd, 10)\n  };\n\n  var res = {\n    ok: true,\n    syncedAt: Utilities.formatDate(new Date(), \"Asia/Ho_Chi_Minh\", \"dd/MM/yyyy HH:mm\"),\n    gn: null,\n    qt: null,\n    errors: []\n  };\n\n  try {\n    res.gn = readFileRows(cfg.gnId, cfg.gnGid, cfg.gnSheet, cfg.gnStart, cfg.gnEnd, 54, true);\n  } catch (err) {\n    res.errors.push(\"Giải ngân: \" + err.message);\n  }\n\n  try {\n    res.qt = readFileRows(cfg.qtId, cfg.qtGid, cfg.qtSheet, cfg.qtStart, cfg.qtEnd, 13, false);\n  } catch (err) {\n    res.errors.push(\"QTDAHT: \" + err.message);\n  }\n\n  if (res.errors.length === 2) res.ok = false;\n\n  var out = JSON.stringify(res);\n  if (p.callback) {\n    return ContentService.createTextOutput(p.callback + \"(\" + out + \");\")\n      .setMimeType(ContentService.MimeType.JAVASCRIPT);\n  }\n  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction readFileRows(fileId, gid, sheetName, startRow, endRow, maxCols, isGn) {\n  var file = DriveApp.getFileById(fileId);\n  var mime = file.getMimeType();\n\n  if (mime === MimeType.GOOGLE_SHEETS) {\n    var ss = SpreadsheetApp.openById(fileId);\n    return {\n      mode: \"native_sheet\",\n      startRow: startRow,\n      endRow: endRow,\n      rows: extractRangeValues(ss, sheetName, gid, startRow, endRow, maxCols, isGn)\n    };\n  }\n\n  var tempId = null;\n  try {\n    var copyResp = UrlFetchApp.fetch(\n      \"https://www.googleapis.com/drive/v3/files/\" + encodeURIComponent(fileId) + \"/copy?supportsAllDrives=true\",\n      {\n        method: \"post\",\n        contentType: \"application/json\",\n        headers: { Authorization: \"Bearer \" + ScriptApp.getOAuthToken() },\n        payload: JSON.stringify({\n          name: \"_TMP_QLDA_SYNC_\" + Date.now(),\n          mimeType: \"application/vnd.google-apps.spreadsheet\"\n        }),\n        muteHttpExceptions: true\n      }\n    );\n    if (copyResp.getResponseCode() === 200) {\n      tempId = JSON.parse(copyResp.getContentText()).id;\n      var tempSs = SpreadsheetApp.openById(tempId);\n      return {\n        mode: \"xlsx_converted\",\n        startRow: startRow,\n        endRow: endRow,\n        rows: extractRangeValues(tempSs, sheetName, gid, startRow, endRow, maxCols, isGn)\n      };\n    }\n  } finally {\n    if (tempId) {\n      try { DriveApp.getFileById(tempId).setTrashed(true); } catch (e) {}\n    }\n  }\n\n  var url = \"https://docs.google.com/spreadsheets/d/\" + encodeURIComponent(fileId) +\n            \"/export?format=csv&gid=\" + encodeURIComponent(gid);\n  var resp = UrlFetchApp.fetch(url, {\n    headers: { Authorization: \"Bearer \" + ScriptApp.getOAuthToken() },\n    followRedirects: true,\n    muteHttpExceptions: true\n  });\n  var body = resp.getContentText(\"UTF-8\");\n  if (resp.getResponseCode() !== 200 || body.trim().charAt(0) === \"<\") {\n    throw new Error(\"Không đọc được file .xlsx (HTTP \" + resp.getResponseCode() + \")\");\n  }\n  var allRows = Utilities.parseCsv(body);\n  return {\n    mode: \"xlsx_csv_export\",\n    startRow: startRow,\n    endRow: endRow,\n    rows: allRows.slice(Math.max(0, startRow - 1), endRow)\n  };\n}\n\nfunction extractRangeValues(ss, sheetName, gid, startRow, endRow, maxCols, isGn) {\n  var sh = ss.getSheetByName(sheetName);\n  if (!sh) {\n    var sheets = ss.getSheets();\n    for (var i = 0; i < sheets.length; i++) {\n      var nm = sheets[i].getName().trim();\n      if (nm.toLowerCase() === sheetName.trim().toLowerCase() || String(sheets[i].getSheetId()) === String(gid)) {\n        sh = sheets[i];\n        break;\n      }\n    }\n  }\n  if (!sh) throw new Error(\"Không tìm thấy sheet '\" + sheetName + \"'\");\n  var numRows = Math.max(1, endRow - startRow + 1);\n  var numCols = Math.min(maxCols, Math.max(1, sh.getLastColumn()));\n  var raw = sh.getRange(startRow, 1, numRows, numCols).getValues();\n\n  return raw.map(function(row) {\n    return row.map(function(val, colIdx) {\n      if (val instanceof Date) {\n        if (isGn && colIdx === 0) {\n          return Utilities.formatDate(val, \"Asia/Ho_Chi_Minh\", \"d.M\");\n        }\n        return Utilities.formatDate(val, \"Asia/Ho_Chi_Minh\", \"dd/MM/yyyy\");\n      }\n      return val;\n    });\n  });\n}\n\nfunction testSync() {\n  var out = doGet({});\n  var obj = JSON.parse(out.getContent());\n  Logger.log(\"Trạng thái OK: \" + obj.ok + \" | Thời gian: \" + obj.syncedAt);\n  Logger.log(\"Giải ngân: \" + (obj.gn ? obj.gn.rows.length + \" dòng (\" + obj.gn.mode + \")\" : \"LỖI\"));\n  Logger.log(\"QTDAHT: \" + (obj.qt ? obj.qt.rows.length + \" dòng (\" + obj.qt.mode + \")\" : \"LỖI\"));\n  if (obj.errors.length) Logger.log(\"Chi tiết lỗi: \" + obj.errors.join(\" | \"));\n}\n";
+const APPS_SCRIPT_CODE = "/**\n * CẦU NỐI ĐỒNG BỘ GOOGLE SHEETS & QUẢN LÝ TÀI KHOẢN TẬP TRUNG (v3.0)\n * Ban Quản lý dự án khu vực Bình Minh\n *\n * Tính năng mới v3.0:\n * - Đọc trực tiếp 2 file Excel (.xlsx) / Google Sheets: Giải ngân (PL01) & QTDAHT (PL 5.1)\n * - Lưu trữ tài khoản & mật khẩu bảo mật trong PropertiesService (trên tài khoản Google của Boss Nhân)\n * - Xác thực đăng nhập phía máy chủ: mật khẩu KHÔNG bao giờ lộ về trình duyệt hay mã nguồn GitHub\n * - Khi Boss Nhân đổi mật khẩu hoặc tạo/khóa tài khoản trong tab Quản trị, mọi điện thoại áp dụng ngay!\n */\n\nconst DEFAULT_CFG = {\n  gnId: \"1vSZwMZQtgSWj50bvBzAyPe-srmq474be\",\n  gnGid: \"1219910343\",\n  gnSheet: \"PL01 (GN KH 2026)\",\n  gnStart: 144,\n  gnEnd: 185,\n  qtId: \"1nrts0x2k9X-5ld8wB1_6hVEu3gNAw5z_\",\n  qtGid: \"1896705358\",\n  qtSheet: \"PL 5.1 Danh muc du an QTDAHT\",\n  qtStart: 100,\n  qtEnd: 152\n};\n\nconst USERS_PROP_KEY = \"QLDA_BM_USERS_V1\";\n\nconst INITIAL_USERS = [\n  {\n    username: \"bossnhan\",\n    password: \"123456\",\n    fullName: \"Boss Nhân (Võ Hoàng Nhân)\",\n    role: \"admin\",\n    roleLabel: \"Quản trị viên\",\n    canPropose: true,\n    allowedSources: [\"ALL\"],\n    active: true\n  },\n  {\n    username: \"sepnhi\",\n    password: \"123456\",\n    fullName: \"Nguyễn Văn Nhi (Phó Giám đốc)\",\n    role: \"leader\",\n    roleLabel: \"Lãnh đạo\",\n    canPropose: true,\n    allowedSources: [\"ALL\"],\n    active: true\n  },\n  {\n    username: \"chuyenvien\",\n    password: \"123456\",\n    fullName: \"Chuyên viên QLDA\",\n    role: \"viewer\",\n    roleLabel: \"Chỉ xem\",\n    canPropose: false,\n    allowedSources: [\"ALL\"],\n    active: true\n  }\n];\n\nfunction getStoredUsers() {\n  var props = PropertiesService.getScriptProperties();\n  var raw = props.getProperty(USERS_PROP_KEY);\n  if (!raw) {\n    props.setProperty(USERS_PROP_KEY, JSON.stringify(INITIAL_USERS));\n    return JSON.parse(JSON.stringify(INITIAL_USERS));\n  }\n  try {\n    var arr = JSON.parse(raw);\n    if (Array.isArray(arr) && arr.length) return arr;\n  } catch (e) {}\n  return JSON.parse(JSON.stringify(INITIAL_USERS));\n}\n\nfunction saveStoredUsers(users) {\n  PropertiesService.getScriptProperties().setProperty(USERS_PROP_KEY, JSON.stringify(users));\n}\n\nfunction sanitizeUser(u) {\n  return {\n    username: u.username,\n    fullName: u.fullName,\n    role: u.role,\n    roleLabel: u.roleLabel,\n    canPropose: Boolean(u.canPropose || u.role === \"admin\"),\n    allowedSources: Array.isArray(u.allowedSources) ? u.allowedSources : [\"ALL\"],\n    active: u.active !== false\n  };\n}\n\nfunction verifyAdmin(users, adminUser, adminPass) {\n  var target = String(adminUser || \"\").trim().toLowerCase();\n  var pass = String(adminPass || \"\");\n  for (var i = 0; i < users.length; i++) {\n    var u = users[i];\n    if (u.username.toLowerCase() === target && u.password === pass && u.role === \"admin\" && u.active !== false) {\n      return u;\n    }\n  }\n  return null;\n}\n\nfunction makeOutput(obj, callback) {\n  var out = JSON.stringify(obj);\n  if (callback) {\n    return ContentService.createTextOutput(callback + \"(\" + out + \");\")\n      .setMimeType(ContentService.MimeType.JAVASCRIPT);\n  }\n  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction handleAuthAction(action, p) {\n  var users = getStoredUsers();\n\n  if (action === \"listAccounts\") {\n    var pub = users.filter(function(u) { return u.active !== false; }).map(function(u) {\n      return { username: u.username, fullName: u.fullName, role: u.role, roleLabel: u.roleLabel };\n    });\n    return { ok: true, authSupported: true, accounts: pub };\n  }\n\n  if (action === \"login\") {\n    var uname = String(p.u || \"\").trim().toLowerCase();\n    var pass = String(p.p || \"\");\n    var found = null;\n    for (var i = 0; i < users.length; i++) {\n      if (users[i].username.toLowerCase() === uname) { found = users[i]; break; }\n    }\n    if (!found || found.password !== pass) {\n      return { ok: false, authSupported: true, error: \"Sai tên đăng nhập hoặc mật khẩu.\" };\n    }\n    if (found.active === false) {\n      return { ok: false, authSupported: true, error: \"Tài khoản này đã bị quản trị viên khóa.\" };\n    }\n    return { ok: true, authSupported: true, user: sanitizeUser(found) };\n  }\n\n  if (action === \"getUsersAdmin\") {\n    if (!verifyAdmin(users, p.adminUser, p.adminPass)) {\n      return { ok: false, authSupported: true, error: \"Không có quyền Quản trị viên.\" };\n    }\n    return { ok: true, authSupported: true, users: users };\n  }\n\n  if (action === \"saveUsersAdmin\") {\n    if (!verifyAdmin(users, p.adminUser, p.adminPass)) {\n      return { ok: false, authSupported: true, error: \"Xác thực Quản trị viên không hợp lệ.\" };\n    }\n    try {\n      var nextUsers = JSON.parse(p.usersJson || \"[]\");\n      if (!Array.isArray(nextUsers) || !nextUsers.length) {\n        return { ok: false, authSupported: true, error: \"Danh sách tài khoản không hợp lệ.\" };\n      }\n      var hasAdmin = nextUsers.some(function(u) { return u.role === \"admin\" && u.active !== false; });\n      if (!hasAdmin) {\n        return { ok: false, authSupported: true, error: \"Phải giữ ít nhất 1 tài khoản Quản trị viên hoạt động.\" };\n      }\n      saveStoredUsers(nextUsers);\n      return { ok: true, authSupported: true, count: nextUsers.length };\n    } catch (err) {\n      return { ok: false, authSupported: true, error: \"Lỗi lưu danh sách tài khoản: \" + err.message };\n    }\n  }\n\n  return null;\n}\n\nfunction doPost(e) {\n  try {\n    var raw = (e && e.postData && e.postData.contents) ? e.postData.contents : \"{}\";\n    var p = JSON.parse(raw);\n    if (p.action) {\n      var authRes = handleAuthAction(p.action, p);\n      if (authRes) return makeOutput(authRes, null);\n    }\n    return makeOutput({ ok: false, authSupported: true, error: \"Yêu cầu không hợp lệ.\" }, null);\n  } catch (err) {\n    return makeOutput({ ok: false, authSupported: true, error: err.message }, null);\n  }\n}\n\nfunction doGet(e) {\n  var p = (e && e.parameter) ? e.parameter : {};\n  if (p.action) {\n    var authRes = handleAuthAction(p.action, p);\n    if (authRes) return makeOutput(authRes, p.callback);\n  }\n\n  var cfg = {\n    gnId: p.gnId || DEFAULT_CFG.gnId,\n    gnGid: p.gnGid || DEFAULT_CFG.gnGid,\n    gnSheet: p.gnSheet || DEFAULT_CFG.gnSheet,\n    gnStart: parseInt(p.gnStart || DEFAULT_CFG.gnStart, 10),\n    gnEnd: parseInt(p.gnEnd || DEFAULT_CFG.gnEnd, 10),\n    qtId: p.qtId || DEFAULT_CFG.qtId,\n    qtGid: p.qtGid || DEFAULT_CFG.qtGid,\n    qtSheet: p.qtSheet || DEFAULT_CFG.qtSheet,\n    qtStart: parseInt(p.qtStart || DEFAULT_CFG.qtStart, 10),\n    qtEnd: parseInt(p.qtEnd || DEFAULT_CFG.qtEnd, 10)\n  };\n\n  var res = {\n    ok: true,\n    authSupported: true,\n    syncedAt: Utilities.formatDate(new Date(), \"Asia/Ho_Chi_Minh\", \"dd/MM/yyyy HH:mm\"),\n    gn: null,\n    qt: null,\n    errors: []\n  };\n\n  try {\n    res.gn = readFileRows(cfg.gnId, cfg.gnGid, cfg.gnSheet, cfg.gnStart, cfg.gnEnd, 54, true);\n  } catch (err) {\n    res.errors.push(\"Giải ngân: \" + err.message);\n  }\n\n  try {\n    res.qt = readFileRows(cfg.qtId, cfg.qtGid, cfg.qtSheet, cfg.qtStart, cfg.qtEnd, 13, false);\n  } catch (err) {\n    res.errors.push(\"QTDAHT: \" + err.message);\n  }\n\n  if (res.errors.length === 2) res.ok = false;\n  return makeOutput(res, p.callback);\n}\n\nfunction readFileRows(fileId, gid, sheetName, startRow, endRow, maxCols, isGn) {\n  var file = DriveApp.getFileById(fileId);\n  var mime = file.getMimeType();\n\n  if (mime === MimeType.GOOGLE_SHEETS) {\n    var ss = SpreadsheetApp.openById(fileId);\n    return {\n      mode: \"native_sheet\",\n      startRow: startRow,\n      endRow: endRow,\n      rows: extractRangeValues(ss, sheetName, gid, startRow, endRow, maxCols, isGn)\n    };\n  }\n\n  var tempId = null;\n  try {\n    var copyResp = UrlFetchApp.fetch(\n      \"https://www.googleapis.com/drive/v3/files/\" + encodeURIComponent(fileId) + \"/copy?supportsAllDrives=true\",\n      {\n        method: \"post\",\n        contentType: \"application/json\",\n        headers: { Authorization: \"Bearer \" + ScriptApp.getOAuthToken() },\n        payload: JSON.stringify({\n          name: \"_TMP_QLDA_SYNC_\" + Date.now(),\n          mimeType: \"application/vnd.google-apps.spreadsheet\"\n        }),\n        muteHttpExceptions: true\n      }\n    );\n    if (copyResp.getResponseCode() === 200) {\n      tempId = JSON.parse(copyResp.getContentText()).id;\n      var tempSs = SpreadsheetApp.openById(tempId);\n      return {\n        mode: \"xlsx_converted\",\n        startRow: startRow,\n        endRow: endRow,\n        rows: extractRangeValues(tempSs, sheetName, gid, startRow, endRow, maxCols, isGn)\n      };\n    }\n  } finally {\n    if (tempId) {\n      try { DriveApp.getFileById(tempId).setTrashed(true); } catch (e) {}\n    }\n  }\n\n  var url = \"https://docs.google.com/spreadsheets/d/\" + encodeURIComponent(fileId) +\n            \"/export?format=csv&gid=\" + encodeURIComponent(gid);\n  var resp = UrlFetchApp.fetch(url, {\n    headers: { Authorization: \"Bearer \" + ScriptApp.getOAuthToken() },\n    followRedirects: true,\n    muteHttpExceptions: true\n  });\n  var body = resp.getContentText(\"UTF-8\");\n  if (resp.getResponseCode() !== 200 || body.trim().charAt(0) === \"<\") {\n    throw new Error(\"Không đọc được file .xlsx (HTTP \" + resp.getResponseCode() + \")\");\n  }\n  var allRows = Utilities.parseCsv(body);\n  return {\n    mode: \"xlsx_csv_export\",\n    startRow: startRow,\n    endRow: endRow,\n    rows: allRows.slice(Math.max(0, startRow - 1), endRow)\n  };\n}\n\nfunction extractRangeValues(ss, sheetName, gid, startRow, endRow, maxCols, isGn) {\n  var sh = ss.getSheetByName(sheetName);\n  if (!sh) {\n    var sheets = ss.getSheets();\n    for (var i = 0; i < sheets.length; i++) {\n      var nm = sheets[i].getName().trim();\n      if (nm.toLowerCase() === sheetName.trim().toLowerCase() || String(sheets[i].getSheetId()) === String(gid)) {\n        sh = sheets[i];\n        break;\n      }\n    }\n  }\n  if (!sh) throw new Error(\"Không tìm thấy sheet '\" + sheetName + \"'\");\n  var numRows = Math.max(1, endRow - startRow + 1);\n  var numCols = Math.min(maxCols, Math.max(1, sh.getLastColumn()));\n  var raw = sh.getRange(startRow, 1, numRows, numCols).getValues();\n\n  return raw.map(function(row) {\n    return row.map(function(val, colIdx) {\n      if (val instanceof Date) {\n        if (isGn && colIdx === 0) {\n          return Utilities.formatDate(val, \"Asia/Ho_Chi_Minh\", \"d.M\");\n        }\n        return Utilities.formatDate(val, \"Asia/Ho_Chi_Minh\", \"dd/MM/yyyy\");\n      }\n      return val;\n    });\n  });\n}\n\nfunction testSync() {\n  var out = doGet({});\n  var obj = JSON.parse(out.getContent());\n  Logger.log(\"OK: \" + obj.ok + \" | authSupported: \" + obj.authSupported + \" | syncedAt: \" + obj.syncedAt);\n  Logger.log(\"Giải ngân: \" + (obj.gn ? obj.gn.rows.length + \" dòng (\" + obj.gn.mode + \")\" : \"LỖI\"));\n  Logger.log(\"QTDAHT: \" + (obj.qt ? obj.qt.rows.length + \" dòng (\" + obj.qt.mode + \")\" : \"LỖI\"));\n  Logger.log(\"Số tài khoản hiện lưu: \" + getStoredUsers().length);\n  if (obj.errors.length) Logger.log(\"Lỗi: \" + obj.errors.join(\" | \"));\n}\n";
 const DEFAULT_REPORT_DATE = "18/12/2026";
 const DEFAULT_SYNC_TIME = "23/12/2026 09:25 (Từ Google Sheets)";
-const DEFAULT_GN_PROJECTS = [{"id": "GN_149", "sheetRow": 149, "stt": "3.1", "name": "Cải tạo, sửa chữa các hạng mục phụ trợ Trụ sở UBND phường Thành Phước", "source": "Nguồn cân đối ngân sách tỉnh", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 1.0, "uoc_06_12": 0.5, "uoc_13_12": 0.5, "uoc_20_12": 0.5, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_150", "sheetRow": 150, "stt": "3.2", "name": "Cải tạo, sửa chữa các hạng mục phụ trợ trụ sở UBND xã Mỹ Hoà", "source": "Nguồn cân đối ngân sách tỉnh", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 1.0, "uoc_06_12": 0.5, "uoc_13_12": 0.5, "uoc_20_12": 0.5, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_151", "sheetRow": 151, "stt": "3.3", "name": "Cải tạo, sửa chữa các trụ sở làm việc phục vụ hoạt động của UBND phường Đông Thành (mới)", "source": "Nguồn cân đối ngân sách tỉnh", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 55.0, "kh_2026": 55.0, "kh_2025kd": 0.0, "gn_total": 54.2285, "gn_2026": 54.2285, "gn_2025kd": 0.0, "gn_prev": 54.2285, "uoc_30_11": 54.0, "uoc_06_12": 54.2285, "uoc_13_12": 54.2285, "uoc_20_12": 54.2285, "uoc_31_12": 54.2285, "uoc_31_01_27": 54.2285, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.7715, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_152", "sheetRow": 152, "stt": "3.4", "name": "Cải tạo, sửa chữa các trụ sở làm việc phục vụ hoạt động của UBND phường Cái Vồn (mới)", "source": "Nguồn cân đối ngân sách tỉnh", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 1.0, "uoc_06_12": 0.5, "uoc_13_12": 0.5, "uoc_20_12": 0.5, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_153", "sheetRow": 153, "stt": "3.5", "name": "Cải tạo, sửa chữa Trụ sở UBND xã Đông Thành", "source": "Nguồn cân đối ngân sách tỉnh", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 31.0, "kh_2026": 31.0, "kh_2025kd": 0.0, "gn_total": 30.6479, "gn_2026": 30.6479, "gn_2025kd": 0.0, "gn_prev": 30.6479, "uoc_30_11": 31.0, "uoc_06_12": 30.6479, "uoc_13_12": 30.6479, "uoc_20_12": 30.6479, "uoc_31_12": 30.6479, "uoc_31_01_27": 30.6479, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.3521, "reason": "", "note": ""}, {"id": "GN_157", "sheetRow": 157, "stt": "5.1", "name": "Trường Tiểu học Trần Bình Trọng, xã Mỹ Hòa, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 11900.0, "kh_2026": 11900.0, "kh_2025kd": 0.0, "gn_total": 11900.0, "gn_2026": 11900.0, "gn_2025kd": 0.0, "gn_prev": 11788.002, "uoc_30_11": 11267.616, "uoc_06_12": 12000.0, "uoc_13_12": 12000.0, "uoc_20_12": 12000.0, "uoc_31_12": 11900.0, "uoc_31_01_27": 11900.0, "progress": "Đang hoàn thiện chờ nghiệm thu đưa vào sử dụng", "unspent": 0.0, "reason": "", "note": "Đã trình bổ sung kế hoạch vốn 1.078 triệu đồng"}, {"id": "GN_158", "sheetRow": 158, "stt": "5.2", "name": "Trường Tiểu học Mỹ Hòa C, xã Mỹ Hòa, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 4600.0, "kh_2026": 4600.0, "kh_2025kd": 0.0, "gn_total": 4592.4644, "gn_2026": 4592.4644, "gn_2025kd": 0.0, "gn_prev": 4592.4644, "uoc_30_11": 4592.0, "uoc_06_12": 5000.0, "uoc_13_12": 5000.0, "uoc_20_12": 5000.0, "uoc_31_12": 4592.0, "uoc_31_01_27": 4592.0, "progress": "Đã nghiệm thu hoàn thành đưa vào sử dụng", "unspent": 8.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_159", "sheetRow": 159, "stt": "5.3", "name": "Nâng cấp, mở rộng Đường Phan Văn Năm (đoạn từ đường 3 tháng 2 đến đường Nguyễn Văn Thảnh) phường Cái Vồn, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 15000.0, "kh_2026": 15000.0, "kh_2025kd": 0.0, "gn_total": 12385.6926, "gn_2026": 12385.6926, "gn_2025kd": 0.0, "gn_prev": 12385.6926, "uoc_30_11": 10069.6372, "uoc_06_12": 12000.0, "uoc_13_12": 12000.0, "uoc_20_12": 12000.0, "uoc_31_12": 12385.6926, "uoc_31_01_27": 15000.0, "progress": "Đơn vị thi công đang thi công: Thi công lớp CPDD nền đường; Lát gạch vỉa hè ; Lắp trụ, cần đền Khối lượng ước đạt 87%", "unspent": 0.0, "reason": "", "note": "Vướng mặt bằng"}, {"id": "GN_160", "sheetRow": 160, "stt": "5.4", "name": "Đường từ cầu Mộ Địa đến đê bao Sông Hậu", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 3500.0, "kh_2026": 3500.0, "kh_2025kd": 0.0, "gn_total": 3500.0, "gn_2026": 3500.0, "gn_2025kd": 0.0, "gn_prev": 3500.0, "uoc_30_11": 3500.0, "uoc_06_12": 3500.0, "uoc_13_12": 3500.0, "uoc_20_12": 3500.0, "uoc_31_12": 3500.0, "uoc_31_01_27": 3500.0, "progress": "Đã nghiệm thu hoàn thành đưa vào sử dụng", "unspent": 0.0, "reason": "", "note": ""}, {"id": "GN_161", "sheetRow": 161, "stt": "5.5", "name": "Khu tái định cư dân cư thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 8500.0, "kh_2026": 8500.0, "kh_2025kd": 0.0, "gn_total": 1178.898, "gn_2026": 1178.898, "gn_2025kd": 0.0, "gn_prev": 1178.898, "uoc_30_11": 1179.0, "uoc_06_12": 5000.0, "uoc_13_12": 5000.0, "uoc_20_12": 8000.0, "uoc_31_12": 5000.0, "uoc_31_01_27": 8500.0, "progress": "Tập hợp hố ga, cống BTCT, bố trí đến vị trí thi công chuẩn bị đặt hố ga, cống. Hoàn thiện phần đường còn lại Khối lượng ước đạt 95%", "unspent": 0.0, "reason": "", "note": ""}, {"id": "GN_162", "sheetRow": 162, "stt": "5.5b", "name": "Khu tái định cư dân cư thị xã Bình Minh (Hoàn trả ứng trước)", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 96000.0, "kh_2026": 96000.0, "kh_2025kd": 0.0, "gn_total": 96000.0, "gn_2026": 96000.0, "gn_2025kd": 0.0, "gn_prev": 96000.0, "uoc_30_11": 96000.0, "uoc_06_12": 96000.0, "uoc_13_12": 96000.0, "uoc_20_12": 96000.0, "uoc_31_12": 96000.0, "uoc_31_01_27": 96000.0, "progress": "Bố trí hoàn trả ứng trước nguồn Báo và phát thanh, truyền hình Vĩnh Long", "unspent": 0.0, "reason": "", "note": ""}, {"id": "GN_163", "sheetRow": 163, "stt": "5.6", "name": "Kè chống sạt lở bờ sông Cái Vồn Lớn và sông Cái Vồn Nhỏ (đoạn giáp với sông Hậu đến cầu Đông Thành), xã Mỹ Hòa, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 6342.7822, "kh_2026": 0.0, "kh_2025kd": 6342.7822, "gn_total": 4526.8015, "gn_2026": 0.0, "gn_2025kd": 4526.8015, "gn_prev": 4526.8015, "uoc_30_11": 4527.0, "uoc_06_12": 5000.0, "uoc_13_12": 5000.0, "uoc_20_12": 5000.0, "uoc_31_12": 5438.0, "uoc_31_01_27": 5438.0, "progress": "Đã hoàn thành gói thầu xây lắp chờ nghiệm thu đưa vào sử dụng", "unspent": 904.7822, "reason": "Hết nhiệm vụ chi", "note": "Vốn kéo dài năm 2025 sang năm 2026"}, {"id": "GN_165", "sheetRow": 165, "stt": "5.7", "name": "Nâng cấp, mở rộng lộ 72, phường Cái Vồn", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 264.0, "kh_2026": 264.0, "kh_2025kd": 0.0, "gn_total": 263.5623, "gn_2026": 263.5623, "gn_2025kd": 0.0, "gn_prev": 263.5623, "uoc_30_11": 263.5623, "uoc_06_12": 263.5623, "uoc_13_12": 263.5623, "uoc_20_12": 263.5623, "uoc_31_12": 263.5623, "uoc_31_01_27": 263.5623, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.4377, "reason": "", "note": ""}, {"id": "GN_166", "sheetRow": 166, "stt": "5.8", "name": "Đường từ cầu Rạch Tra đến đường dẫn khu công nghiệp Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 0.5, "uoc_13_12": 0.5, "uoc_20_12": 0.5, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_167", "sheetRow": 167, "stt": "5.9", "name": "Gia cố sạt lở bờ sông cặp đường Đông Thành – Hoá Thành, xã Đông Thành (đoạn gần cổng chào)", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 0.5, "uoc_13_12": 0.5, "uoc_20_12": 0.5, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_168", "sheetRow": 168, "stt": "5.10", "name": "Gia cố sạt lở đường cặp bờ sông Giáo Mẹo, xã Đông Thạnh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 11.0, "kh_2026": 11.0, "kh_2025kd": 0.0, "gn_total": 10.213, "gn_2026": 10.213, "gn_2025kd": 0.0, "gn_prev": 10.213, "uoc_30_11": 11.0, "uoc_06_12": 11.0, "uoc_13_12": 11.0, "uoc_20_12": 11.0, "uoc_31_12": 11.0, "uoc_31_01_27": 11.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.0, "reason": "", "note": ""}, {"id": "GN_169", "sheetRow": 169, "stt": "5.11", "name": "Cải tạo, sửa chữa Trường Tiểu học Lê Thánh Tông; Hạng mục: Nhà bảo vệ, cổng, hàng rào, bồn hoa, căn tin, nhà xe, nhà vệ sinh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 4.0, "kh_2026": 4.0, "kh_2025kd": 0.0, "gn_total": 3.2679, "gn_2026": 3.2679, "gn_2025kd": 0.0, "gn_prev": 3.2679, "uoc_30_11": 3.2679, "uoc_06_12": 3.2679, "uoc_13_12": 3.2679, "uoc_20_12": 3.2679, "uoc_31_12": 3.2679, "uoc_31_01_27": 3.2679, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.7321, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_170", "sheetRow": 170, "stt": "5.12", "name": "Cải tạo, sửa chữa Trường THCS Đông Bình", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 0.5, "uoc_13_12": 0.5, "uoc_20_12": 0.5, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_171", "sheetRow": 171, "stt": "5.13", "name": "Cải tạo, nâng cấp Trường Mầm non Sao Mai, xã Đông Thành", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 63.0, "kh_2026": 63.0, "kh_2025kd": 0.0, "gn_total": 62.955, "gn_2026": 62.955, "gn_2025kd": 0.0, "gn_prev": 62.955, "uoc_30_11": 63.0, "uoc_06_12": 63.0, "uoc_13_12": 63.0, "uoc_20_12": 63.0, "uoc_31_12": 63.0, "uoc_31_01_27": 63.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.0, "reason": "", "note": ""}, {"id": "GN_172", "sheetRow": 172, "stt": "5.14", "name": "Cải tạo, nâng cấp Trường Tiểu học Thoại Ngọc Hầu, xã Thuận An", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 31.0, "kh_2026": 31.0, "kh_2025kd": 0.0, "gn_total": 30.81, "gn_2026": 30.81, "gn_2025kd": 0.0, "gn_prev": 30.81, "uoc_30_11": 30.81, "uoc_06_12": 30.81, "uoc_13_12": 30.81, "uoc_20_12": 30.81, "uoc_31_12": 30.81, "uoc_31_01_27": 30.81, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.19, "reason": "", "note": ""}, {"id": "GN_173", "sheetRow": 173, "stt": "5.15", "name": "Cải tạo, sửa chữa Nhà Văn hóa - Thể thao cụm ấp Mỹ An - Mỹ Phước 1 - Mỹ Phước 2 - Mỹ Thới 1 - Mỹ Thới 2, xã Mỹ Hòa", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 0.5, "uoc_13_12": 0.5, "uoc_20_12": 0.5, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_174", "sheetRow": 174, "stt": "5.16", "name": "Cải tạo, nâng cấp công viên nghĩa trang Liệt sĩ thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 104.0, "kh_2026": 104.0, "kh_2025kd": 0.0, "gn_total": 103.6567, "gn_2026": 103.6567, "gn_2025kd": 0.0, "gn_prev": 103.6567, "uoc_30_11": 103.6567, "uoc_06_12": 0.5, "uoc_13_12": 0.5, "uoc_20_12": 0.5, "uoc_31_12": 103.6567, "uoc_31_01_27": 103.6567, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.3433, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_175", "sheetRow": 175, "stt": "5.17", "name": "Hệ thống thoát nước, cấp nước tưới cây công viên truyền hình thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 14.0, "kh_2026": 14.0, "kh_2025kd": 0.0, "gn_total": 13.4848, "gn_2026": 13.4848, "gn_2025kd": 0.0, "gn_prev": 13.4848, "uoc_30_11": 13.4848, "uoc_06_12": 13.4848, "uoc_13_12": 13.4848, "uoc_20_12": 13.4848, "uoc_31_12": 13.4848, "uoc_31_01_27": 13.4848, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5152, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_176", "sheetRow": 176, "stt": "5.18", "name": "Cải tạo, sửa chữa Trường Mầm non Hoa Hồng, điểm khóm 1 và khóm 2, phường Cái Vồn", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 1.0, "uoc_13_12": 1.0, "uoc_20_12": 1.0, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_177", "sheetRow": 177, "stt": "5.19", "name": "Cải tạo, sửa chữa Trường Mầm non Sen Hồng, điểm phụ khóm Đông Thuận", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 1.0, "uoc_13_12": 1.0, "uoc_20_12": 1.0, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_178", "sheetRow": 178, "stt": "5.20", "name": "Cải tạo, sửa chữa Trường Tiểu học Phan Văn Năm, điểm Đông Thạnh C, xã Đông Thạnh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 1.0, "uoc_13_12": 1.0, "uoc_20_12": 1.0, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_179", "sheetRow": 179, "stt": "5.21", "name": "Nâng cấp bờ bao sông Đông Thành (đoạn 2), ấp Mỹ Thới 1, xã Mỹ Hoà", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 1.0, "uoc_13_12": 1.0, "uoc_20_12": 1.0, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_180", "sheetRow": 180, "stt": "5.22", "name": "Tuyến dân cư vùng ngập lũ ấp Thuận Phú B, xã Thuận An, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 72.0, "kh_2026": 72.0, "kh_2025kd": 0.0, "gn_total": 71.743, "gn_2026": 71.743, "gn_2025kd": 0.0, "gn_prev": 71.743, "uoc_30_11": 71.743, "uoc_06_12": 72.0, "uoc_13_12": 72.0, "uoc_20_12": 72.0, "uoc_31_12": 71.743, "uoc_31_01_27": 71.743, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.257, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_181", "sheetRow": 181, "stt": "5.23", "name": "Hệ thống điện chiếu sáng đường Đông Bình - Đông Thành", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 1.0, "uoc_13_12": 1.0, "uoc_20_12": 1.0, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_182", "sheetRow": 182, "stt": "5.24", "name": "Kè chống sạt lở bờ sông Rạch Vồn (đoạn từ cầu Huyện Đội đến Rạch Chùa) thuộc khu vực phường Cái Vồn và phường Thành Phước, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 667.0, "kh_2026": 667.0, "kh_2025kd": 0.0, "gn_total": 0.0, "gn_2026": 0.0, "gn_2025kd": 0.0, "gn_prev": 0.0, "uoc_30_11": 0.0, "uoc_06_12": 0.0, "uoc_13_12": 0.0, "uoc_20_12": 0.0, "uoc_31_12": 666.4636, "uoc_31_01_27": 666.4636, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5364, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_185", "sheetRow": 185, "stt": "7.1", "name": "Kè chống sạt lở bờ sông Cái Vồn Lớn và sông Cái Vồn Nhỏ (đoạn giáp với sông Hậu đến cầu Đông Thành), xã Mỹ Hòa, thị xã Bình Minh", "source": "Nguồn thu khác của địa phương", "subcat": "Dự án chuyển tiếp", "kh_total": 11160.0665, "kh_2026": 0.0, "kh_2025kd": 11160.0665, "gn_total": 8928.2678, "gn_2026": 0.0, "gn_2025kd": 8928.2678, "gn_prev": 8928.2678, "uoc_30_11": 8928.2678, "uoc_06_12": 9000.0, "uoc_13_12": 9000.0, "uoc_20_12": 9000.0, "uoc_31_12": 8950.0, "uoc_31_01_27": 8950.0, "progress": "Đã hoàn thành gói thầu xây lắp chờ nghiệm thu đưa vào sử dụng", "unspent": 2210.0665, "reason": "Hết nhiệm vụ chi", "note": "Vốn kéo dài năm 2025 sang năm 2026"}];
+const DEFAULT_GN_PROJECTS = [{"id": "GN_149", "sheetRow": 149, "stt": "3.1", "name": "Cải tạo, sửa chữa các hạng mục phụ trợ Trụ sở UBND phường Thành Phước", "source": "Nguồn cân đối ngân sách tỉnh", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "gn_prev_2026": 0.5, "gn_prev_2025kd": 0.0, "uoc_30_11": 1.0, "uoc_30_11_2026": 1.0, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 0.5, "uoc_31_12_2026": 0.5, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 0.5, "uoc_31_01_27_2026": 0.5, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "unspent_2026": 0.5, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_150", "sheetRow": 150, "stt": "3.2", "name": "Cải tạo, sửa chữa các hạng mục phụ trợ trụ sở UBND xã Mỹ Hoà", "source": "Nguồn cân đối ngân sách tỉnh", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "gn_prev_2026": 0.5, "gn_prev_2025kd": 0.0, "uoc_30_11": 1.0, "uoc_30_11_2026": 1.0, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 0.5, "uoc_31_12_2026": 0.5, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 0.5, "uoc_31_01_27_2026": 0.5, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "unspent_2026": 0.5, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_151", "sheetRow": 151, "stt": "3.3", "name": "Cải tạo, sửa chữa các trụ sở làm việc phục vụ hoạt động của UBND phường Đông Thành (mới)", "source": "Nguồn cân đối ngân sách tỉnh", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 55.0, "kh_2026": 55.0, "kh_2025kd": 0.0, "gn_total": 54.2285, "gn_2026": 54.2285, "gn_2025kd": 0.0, "gn_prev": 54.2285, "gn_prev_2026": 54.2285, "gn_prev_2025kd": 0.0, "uoc_30_11": 54.0, "uoc_30_11_2026": 54.0, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 54.2285, "uoc_31_12_2026": 54.2285, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 54.2285, "uoc_31_01_27_2026": 54.2285, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.7715, "unspent_2026": 0.7715, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_152", "sheetRow": 152, "stt": "3.4", "name": "Cải tạo, sửa chữa các trụ sở làm việc phục vụ hoạt động của UBND phường Cái Vồn (mới)", "source": "Nguồn cân đối ngân sách tỉnh", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "gn_prev_2026": 0.5, "gn_prev_2025kd": 0.0, "uoc_30_11": 1.0, "uoc_30_11_2026": 1.0, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 0.5, "uoc_31_12_2026": 0.5, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 0.5, "uoc_31_01_27_2026": 0.5, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "unspent_2026": 0.5, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_153", "sheetRow": 153, "stt": "3.5", "name": "Cải tạo, sửa chữa Trụ sở UBND xã Đông Thành", "source": "Nguồn cân đối ngân sách tỉnh", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 31.0, "kh_2026": 31.0, "kh_2025kd": 0.0, "gn_total": 30.6479, "gn_2026": 30.6479, "gn_2025kd": 0.0, "gn_prev": 30.6479, "gn_prev_2026": 30.6479, "gn_prev_2025kd": 0.0, "uoc_30_11": 31.0, "uoc_30_11_2026": 31.0, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 30.6479, "uoc_31_12_2026": 30.6479, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 30.6479, "uoc_31_01_27_2026": 30.6479, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.3521, "unspent_2026": 0.3521, "unspent_2025kd": 0.0, "reason": "", "note": ""}, {"id": "GN_157", "sheetRow": 157, "stt": "5.1", "name": "Trường Tiểu học Trần Bình Trọng, xã Mỹ Hòa, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 11900.0, "kh_2026": 11900.0, "kh_2025kd": 0.0, "gn_total": 11900.0, "gn_2026": 11900.0, "gn_2025kd": 0.0, "gn_prev": 11788.002, "gn_prev_2026": 11788.002, "gn_prev_2025kd": 0.0, "uoc_30_11": 11267.616, "uoc_30_11_2026": 11267.616, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 11900.0, "uoc_31_12_2026": 11900.0, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 11900.0, "uoc_31_01_27_2026": 11900.0, "uoc_31_01_27_2025kd": 0.0, "progress": "Đang hoàn thiện chờ nghiệm thu đưa vào sử dụng", "unspent": 0.0, "unspent_2026": 0.0, "unspent_2025kd": 0.0, "reason": "", "note": "Đã trình bổ sung kế hoạch vốn 1.078 triệu đồng"}, {"id": "GN_158", "sheetRow": 158, "stt": "5.2", "name": "Trường Tiểu học Mỹ Hòa C, xã Mỹ Hòa, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 4600.0, "kh_2026": 4600.0, "kh_2025kd": 0.0, "gn_total": 4592.4644, "gn_2026": 4592.4644, "gn_2025kd": 0.0, "gn_prev": 4592.4644, "gn_prev_2026": 4592.4644, "gn_prev_2025kd": 0.0, "uoc_30_11": 4592.0, "uoc_30_11_2026": 4592.0, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 4592.0, "uoc_31_12_2026": 4592.0, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 4592.0, "uoc_31_01_27_2026": 4592.0, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã nghiệm thu hoàn thành đưa vào sử dụng", "unspent": 8.0, "unspent_2026": 8.0, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_159", "sheetRow": 159, "stt": "5.3", "name": "Nâng cấp, mở rộng Đường Phan Văn Năm (đoạn từ đường 3 tháng 2 đến đường Nguyễn Văn Thảnh) phường Cái Vồn, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 15000.0, "kh_2026": 15000.0, "kh_2025kd": 0.0, "gn_total": 12385.6926, "gn_2026": 12385.6926, "gn_2025kd": 0.0, "gn_prev": 12385.6926, "gn_prev_2026": 12385.6926, "gn_prev_2025kd": 0.0, "uoc_30_11": 10069.6372, "uoc_30_11_2026": 10069.6372, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 12385.6926, "uoc_31_12_2026": 12385.6926, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 15000.0, "uoc_31_01_27_2026": 15000.0, "uoc_31_01_27_2025kd": 0.0, "progress": "Đơn vị thi công đang thi công: Thi công lớp CPDD nền đường; Lát gạch vỉa hè ; Lắp trụ, cần đền Khối lượng ước đạt 87%", "unspent": 0.0, "unspent_2026": 0.0, "unspent_2025kd": 0.0, "reason": "", "note": "Vướng mặt bằng"}, {"id": "GN_160", "sheetRow": 160, "stt": "5.4", "name": "Đường từ cầu Mộ Địa đến đê bao Sông Hậu", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 3500.0, "kh_2026": 3500.0, "kh_2025kd": 0.0, "gn_total": 3500.0, "gn_2026": 3500.0, "gn_2025kd": 0.0, "gn_prev": 3500.0, "gn_prev_2026": 3500.0, "gn_prev_2025kd": 0.0, "uoc_30_11": 3500.0, "uoc_30_11_2026": 3500.0, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 3500.0, "uoc_31_12_2026": 3500.0, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 3500.0, "uoc_31_01_27_2026": 3500.0, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã nghiệm thu hoàn thành đưa vào sử dụng", "unspent": 0.0, "unspent_2026": 0.0, "unspent_2025kd": 0.0, "reason": "", "note": ""}, {"id": "GN_161", "sheetRow": 161, "stt": "5.5", "name": "Khu tái định cư dân cư thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 8500.0, "kh_2026": 8500.0, "kh_2025kd": 0.0, "gn_total": 1178.898, "gn_2026": 1178.898, "gn_2025kd": 0.0, "gn_prev": 1178.898, "gn_prev_2026": 1178.898, "gn_prev_2025kd": 0.0, "uoc_30_11": 1179.0, "uoc_30_11_2026": 1179.0, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 5000.0, "uoc_31_12_2026": 5000.0, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 8500.0, "uoc_31_01_27_2026": 8500.0, "uoc_31_01_27_2025kd": 0.0, "progress": "Tập hợp hố ga, cống BTCT, bố trí đến vị trí thi công chuẩn bị đặt hố ga, cống. Hoàn thiện phần đường còn lại Khối lượng ước đạt 95%", "unspent": 0.0, "unspent_2026": 0.0, "unspent_2025kd": 0.0, "reason": "", "note": ""}, {"id": "GN_162", "sheetRow": 162, "stt": "5.5b", "name": "Khu tái định cư dân cư thị xã Bình Minh (Hoàn trả ứng trước)", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 96000.0, "kh_2026": 96000.0, "kh_2025kd": 0.0, "gn_total": 96000.0, "gn_2026": 96000.0, "gn_2025kd": 0.0, "gn_prev": 96000.0, "gn_prev_2026": 96000.0, "gn_prev_2025kd": 0.0, "uoc_30_11": 96000.0, "uoc_30_11_2026": 96000.0, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 96000.0, "uoc_31_12_2026": 96000.0, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 96000.0, "uoc_31_01_27_2026": 96000.0, "uoc_31_01_27_2025kd": 0.0, "progress": "Bố trí hoàn trả ứng trước nguồn Báo và phát thanh, truyền hình Vĩnh Long", "unspent": 0.0, "unspent_2026": 0.0, "unspent_2025kd": 0.0, "reason": "", "note": ""}, {"id": "GN_163", "sheetRow": 163, "stt": "5.6", "name": "Kè chống sạt lở bờ sông Cái Vồn Lớn và sông Cái Vồn Nhỏ (đoạn giáp với sông Hậu đến cầu Đông Thành), xã Mỹ Hòa, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 6342.7822, "kh_2026": 0.0, "kh_2025kd": 6342.7822, "gn_total": 4526.8015, "gn_2026": 0.0, "gn_2025kd": 4526.8015, "gn_prev": 4526.8015, "gn_prev_2026": 0.0, "gn_prev_2025kd": 4526.8015, "uoc_30_11": 4527.0, "uoc_30_11_2026": 0.0, "uoc_30_11_2025kd": 4527.0, "uoc_31_12": 5438.0, "uoc_31_12_2026": 0.0, "uoc_31_12_2025kd": 5438.0, "uoc_31_01_27": 5438.0, "uoc_31_01_27_2026": 0.0, "uoc_31_01_27_2025kd": 5438.0, "progress": "Đã hoàn thành gói thầu xây lắp chờ nghiệm thu đưa vào sử dụng", "unspent": 904.7822, "unspent_2026": 0.0, "unspent_2025kd": 904.7822, "reason": "Hết nhiệm vụ chi", "note": "Vốn kéo dài năm 2025 sang năm 2026"}, {"id": "GN_165", "sheetRow": 165, "stt": "5.7", "name": "Nâng cấp, mở rộng lộ 72, phường Cái Vồn", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 264.0, "kh_2026": 264.0, "kh_2025kd": 0.0, "gn_total": 263.5623, "gn_2026": 263.5623, "gn_2025kd": 0.0, "gn_prev": 263.5623, "gn_prev_2026": 263.5623, "gn_prev_2025kd": 0.0, "uoc_30_11": 263.5623, "uoc_30_11_2026": 263.5623, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 263.5623, "uoc_31_12_2026": 263.5623, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 263.5623, "uoc_31_01_27_2026": 263.5623, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.4377, "unspent_2026": 0.4377, "unspent_2025kd": 0.0, "reason": "", "note": ""}, {"id": "GN_166", "sheetRow": 166, "stt": "5.8", "name": "Đường từ cầu Rạch Tra đến đường dẫn khu công nghiệp Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "gn_prev_2026": 0.5, "gn_prev_2025kd": 0.0, "uoc_30_11": 0.5, "uoc_30_11_2026": 0.5, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 0.5, "uoc_31_12_2026": 0.5, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 0.5, "uoc_31_01_27_2026": 0.5, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "unspent_2026": 0.5, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_167", "sheetRow": 167, "stt": "5.9", "name": "Gia cố sạt lở bờ sông cặp đường Đông Thành – Hoá Thành, xã Đông Thành (đoạn gần cổng chào)", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "gn_prev_2026": 0.5, "gn_prev_2025kd": 0.0, "uoc_30_11": 0.5, "uoc_30_11_2026": 0.5, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 0.5, "uoc_31_12_2026": 0.5, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 0.5, "uoc_31_01_27_2026": 0.5, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "unspent_2026": 0.5, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_168", "sheetRow": 168, "stt": "5.10", "name": "Gia cố sạt lở đường cặp bờ sông Giáo Mẹo, xã Đông Thạnh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 11.0, "kh_2026": 11.0, "kh_2025kd": 0.0, "gn_total": 10.213, "gn_2026": 10.213, "gn_2025kd": 0.0, "gn_prev": 10.213, "gn_prev_2026": 10.213, "gn_prev_2025kd": 0.0, "uoc_30_11": 11.0, "uoc_30_11_2026": 11.0, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 11.0, "uoc_31_12_2026": 11.0, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 11.0, "uoc_31_01_27_2026": 11.0, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.0, "unspent_2026": 0.0, "unspent_2025kd": 0.0, "reason": "", "note": ""}, {"id": "GN_169", "sheetRow": 169, "stt": "5.11", "name": "Cải tạo, sửa chữa Trường Tiểu học Lê Thánh Tông; Hạng mục: Nhà bảo vệ, cổng, hàng rào, bồn hoa, căn tin, nhà xe, nhà vệ sinh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 4.0, "kh_2026": 4.0, "kh_2025kd": 0.0, "gn_total": 3.2679, "gn_2026": 3.2679, "gn_2025kd": 0.0, "gn_prev": 3.2679, "gn_prev_2026": 3.2679, "gn_prev_2025kd": 0.0, "uoc_30_11": 3.2679, "uoc_30_11_2026": 3.2679, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 3.2679, "uoc_31_12_2026": 3.2679, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 3.2679, "uoc_31_01_27_2026": 3.2679, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.7321, "unspent_2026": 0.7321, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_170", "sheetRow": 170, "stt": "5.12", "name": "Cải tạo, sửa chữa Trường THCS Đông Bình", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "gn_prev_2026": 0.5, "gn_prev_2025kd": 0.0, "uoc_30_11": 0.5, "uoc_30_11_2026": 0.5, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 0.5, "uoc_31_12_2026": 0.5, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 0.5, "uoc_31_01_27_2026": 0.5, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "unspent_2026": 0.5, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_171", "sheetRow": 171, "stt": "5.13", "name": "Cải tạo, nâng cấp Trường Mầm non Sao Mai, xã Đông Thành", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 63.0, "kh_2026": 63.0, "kh_2025kd": 0.0, "gn_total": 62.955, "gn_2026": 62.955, "gn_2025kd": 0.0, "gn_prev": 62.955, "gn_prev_2026": 62.955, "gn_prev_2025kd": 0.0, "uoc_30_11": 63.0, "uoc_30_11_2026": 63.0, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 63.0, "uoc_31_12_2026": 63.0, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 63.0, "uoc_31_01_27_2026": 63.0, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.0, "unspent_2026": 0.0, "unspent_2025kd": 0.0, "reason": "", "note": ""}, {"id": "GN_172", "sheetRow": 172, "stt": "5.14", "name": "Cải tạo, nâng cấp Trường Tiểu học Thoại Ngọc Hầu, xã Thuận An", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 31.0, "kh_2026": 31.0, "kh_2025kd": 0.0, "gn_total": 30.81, "gn_2026": 30.81, "gn_2025kd": 0.0, "gn_prev": 30.81, "gn_prev_2026": 30.81, "gn_prev_2025kd": 0.0, "uoc_30_11": 30.81, "uoc_30_11_2026": 30.81, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 30.81, "uoc_31_12_2026": 30.81, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 30.81, "uoc_31_01_27_2026": 30.81, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.19, "unspent_2026": 0.19, "unspent_2025kd": 0.0, "reason": "", "note": ""}, {"id": "GN_173", "sheetRow": 173, "stt": "5.15", "name": "Cải tạo, sửa chữa Nhà Văn hóa - Thể thao cụm ấp Mỹ An - Mỹ Phước 1 - Mỹ Phước 2 - Mỹ Thới 1 - Mỹ Thới 2, xã Mỹ Hòa", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "gn_prev_2026": 0.5, "gn_prev_2025kd": 0.0, "uoc_30_11": 0.5, "uoc_30_11_2026": 0.5, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 0.5, "uoc_31_12_2026": 0.5, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 0.5, "uoc_31_01_27_2026": 0.5, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "unspent_2026": 0.5, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_174", "sheetRow": 174, "stt": "5.16", "name": "Cải tạo, nâng cấp công viên nghĩa trang Liệt sĩ thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 104.0, "kh_2026": 104.0, "kh_2025kd": 0.0, "gn_total": 103.6567, "gn_2026": 103.6567, "gn_2025kd": 0.0, "gn_prev": 103.6567, "gn_prev_2026": 103.6567, "gn_prev_2025kd": 0.0, "uoc_30_11": 103.6567, "uoc_30_11_2026": 103.6567, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 103.6567, "uoc_31_12_2026": 103.6567, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 103.6567, "uoc_31_01_27_2026": 103.6567, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.3433, "unspent_2026": 0.3433, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_175", "sheetRow": 175, "stt": "5.17", "name": "Hệ thống thoát nước, cấp nước tưới cây công viên truyền hình thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 14.0, "kh_2026": 14.0, "kh_2025kd": 0.0, "gn_total": 13.4848, "gn_2026": 13.4848, "gn_2025kd": 0.0, "gn_prev": 13.4848, "gn_prev_2026": 13.4848, "gn_prev_2025kd": 0.0, "uoc_30_11": 13.4848, "uoc_30_11_2026": 13.4848, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 13.4848, "uoc_31_12_2026": 13.4848, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 13.4848, "uoc_31_01_27_2026": 13.4848, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5152, "unspent_2026": 0.5152, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_176", "sheetRow": 176, "stt": "5.18", "name": "Cải tạo, sửa chữa Trường Mầm non Hoa Hồng, điểm khóm 1 và khóm 2, phường Cái Vồn", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "gn_prev_2026": 0.5, "gn_prev_2025kd": 0.0, "uoc_30_11": 0.5, "uoc_30_11_2026": 0.5, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 0.5, "uoc_31_12_2026": 0.5, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 0.5, "uoc_31_01_27_2026": 0.5, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "unspent_2026": 0.5, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_177", "sheetRow": 177, "stt": "5.19", "name": "Cải tạo, sửa chữa Trường Mầm non Sen Hồng, điểm phụ khóm Đông Thuận", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "gn_prev_2026": 0.5, "gn_prev_2025kd": 0.0, "uoc_30_11": 0.5, "uoc_30_11_2026": 0.5, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 0.5, "uoc_31_12_2026": 0.5, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 0.5, "uoc_31_01_27_2026": 0.5, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "unspent_2026": 0.5, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_178", "sheetRow": 178, "stt": "5.20", "name": "Cải tạo, sửa chữa Trường Tiểu học Phan Văn Năm, điểm Đông Thạnh C, xã Đông Thạnh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "gn_prev_2026": 0.5, "gn_prev_2025kd": 0.0, "uoc_30_11": 0.5, "uoc_30_11_2026": 0.5, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 0.5, "uoc_31_12_2026": 0.5, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 0.5, "uoc_31_01_27_2026": 0.5, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "unspent_2026": 0.5, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_179", "sheetRow": 179, "stt": "5.21", "name": "Nâng cấp bờ bao sông Đông Thành (đoạn 2), ấp Mỹ Thới 1, xã Mỹ Hoà", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "gn_prev_2026": 0.5, "gn_prev_2025kd": 0.0, "uoc_30_11": 0.5, "uoc_30_11_2026": 0.5, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 0.5, "uoc_31_12_2026": 0.5, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 0.5, "uoc_31_01_27_2026": 0.5, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "unspent_2026": 0.5, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_180", "sheetRow": 180, "stt": "5.22", "name": "Tuyến dân cư vùng ngập lũ ấp Thuận Phú B, xã Thuận An, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 72.0, "kh_2026": 72.0, "kh_2025kd": 0.0, "gn_total": 71.743, "gn_2026": 71.743, "gn_2025kd": 0.0, "gn_prev": 71.743, "gn_prev_2026": 71.743, "gn_prev_2025kd": 0.0, "uoc_30_11": 71.743, "uoc_30_11_2026": 71.743, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 71.743, "uoc_31_12_2026": 71.743, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 71.743, "uoc_31_01_27_2026": 71.743, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.257, "unspent_2026": 0.257, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_181", "sheetRow": 181, "stt": "5.23", "name": "Hệ thống điện chiếu sáng đường Đông Bình - Đông Thành", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "gn_prev_2026": 0.5, "gn_prev_2025kd": 0.0, "uoc_30_11": 0.5, "uoc_30_11_2026": 0.5, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 0.5, "uoc_31_12_2026": 0.5, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 0.5, "uoc_31_01_27_2026": 0.5, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "unspent_2026": 0.5, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_182", "sheetRow": 182, "stt": "5.24", "name": "Kè chống sạt lở bờ sông Rạch Vồn (đoạn từ cầu Huyện Đội đến Rạch Chùa) thuộc khu vực phường Cái Vồn và phường Thành Phước, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 667.0, "kh_2026": 667.0, "kh_2025kd": 0.0, "gn_total": 0.0, "gn_2026": 0.0, "gn_2025kd": 0.0, "gn_prev": 0.0, "gn_prev_2026": 0.0, "gn_prev_2025kd": 0.0, "uoc_30_11": 0.0, "uoc_30_11_2026": 0.0, "uoc_30_11_2025kd": 0.0, "uoc_31_12": 666.4636, "uoc_31_12_2026": 666.4636, "uoc_31_12_2025kd": 0.0, "uoc_31_01_27": 666.4636, "uoc_31_01_27_2026": 666.4636, "uoc_31_01_27_2025kd": 0.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5364, "unspent_2026": 0.5364, "unspent_2025kd": 0.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_185", "sheetRow": 185, "stt": "7.1", "name": "Kè chống sạt lở bờ sông Cái Vồn Lớn và sông Cái Vồn Nhỏ (đoạn giáp với sông Hậu đến cầu Đông Thành), xã Mỹ Hòa, thị xã Bình Minh", "source": "Nguồn thu khác của địa phương", "subcat": "Dự án chuyển tiếp", "kh_total": 11160.0665, "kh_2026": 0.0, "kh_2025kd": 11160.0665, "gn_total": 8928.2678, "gn_2026": 0.0, "gn_2025kd": 8928.2678, "gn_prev": 8928.2678, "gn_prev_2026": 0.0, "gn_prev_2025kd": 8928.2678, "uoc_30_11": 8928.2678, "uoc_30_11_2026": 0.0, "uoc_30_11_2025kd": 8928.2678, "uoc_31_12": 8950.0, "uoc_31_12_2026": 0.0, "uoc_31_12_2025kd": 8950.0, "uoc_31_01_27": 8950.0, "uoc_31_01_27_2026": 0.0, "uoc_31_01_27_2025kd": 8950.0, "progress": "Đã hoàn thành gói thầu xây lắp chờ nghiệm thu đưa vào sử dụng", "unspent": 2210.0665, "unspent_2026": 0.0, "unspent_2025kd": 2210.0665, "reason": "Hết nhiệm vụ chi", "note": "Vốn kéo dài năm 2025 sang năm 2026"}];
 const DEFAULT_QT_PROJECTS = [{"id": "QT_102", "sheetRow": 102, "stt": "1", "name": "Nâng cấp, mở rộng lộ 72, phường Cái Vồn", "status": "approved", "decision": "495/QĐ-UBND ngày 26/01/2026", "submission": "", "month": 1, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_103", "sheetRow": 103, "stt": "2", "name": "Cải tạo, sửa chữa các trụ sở làm việc phục vụ hoạt động của UBND phường Đông Thành (mới)", "status": "approved", "decision": "1766/QĐ-UBND ngày 24/3/2026", "submission": "", "month": 3, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_104", "sheetRow": 104, "stt": "3", "name": "Cải tạo, sửa chữa các trụ sở làm việc phục vụ hoạt động của UBND phường Cái Vồn (mới)", "status": "approved", "decision": "2362/QĐ-UBND ngày 07/4/2026", "submission": "", "month": 4, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_105", "sheetRow": 105, "stt": "4", "name": "Cải tạo, nâng cấp Trường Mầm non Sao Mai, xã Đông Thành", "status": "approved", "decision": "1848/QĐ-UBND ngày 27/3/2026", "submission": "", "month": 3, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_106", "sheetRow": 106, "stt": "5", "name": "Gia cố sạt lở bờ sông cặp đường Đông Thành – Hoá Thành, xã Đông Thành (đoạn gần cổng chào)", "status": "approved", "decision": "2363/QĐ-UBND ngày 07/4/2026", "submission": "", "month": 4, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_107", "sheetRow": 107, "stt": "6", "name": "Cải tạo, sửa chữa các hạng mục phụ trợ trụ sở UBND xã Mỹ Hoà", "status": "approved", "decision": "1736/QĐ-UBND ngày 20/3/2026", "submission": "", "month": 3, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_108", "sheetRow": 108, "stt": "7", "name": "Cải tạo, sửa chữa các hạng mục phụ trợ Trụ sở UBND phường Thành Phước", "status": "approved", "decision": "1321/QĐ-UBND ngày 26/02/2026", "submission": "", "month": 2, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_109", "sheetRow": 109, "stt": "8", "name": "Cải tạo, sửa chữa Nhà Văn hóa - Thể thao cụm ấp Mỹ An - Mỹ Phước 1 - Mỹ Phước 2 - Mỹ Thới 1 - Mỹ Thới 2, xã Mỹ Hòa", "status": "approved", "decision": "1659/QĐ-UBND ngày 17/3/2026", "submission": "", "month": 3, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_110", "sheetRow": 110, "stt": "9", "name": "Cải tạo, sửa chữa Trường THCS Đông Bình", "status": "approved", "decision": "1657/QĐ-UBND ngày 17/3/2026", "submission": "", "month": 3, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_111", "sheetRow": 111, "stt": "10", "name": "Cải tạo, nâng cấp công viên nghĩa trang Liệt sĩ thị xã Bình Minh", "status": "approved", "decision": "1767/QĐ-UBND ngày 24/3/2026", "submission": "", "month": 3, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_112", "sheetRow": 112, "stt": "11", "name": "Hệ thống thoát nước, cấp nước tưới cây công viên truyền hình thị xã Bình Minh", "status": "approved", "decision": "1320/QĐ-UBND ngày 26/02/2026", "submission": "", "month": 2, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_113", "sheetRow": 113, "stt": "12", "name": "Cải tạo, sửa chữa Trường Tiểu học Lê Thánh Tông; Hạng mục: Nhà bảo vệ, cổng, hàng rào, bồn hoa, căn tin, nhà xe, nhà vệ sinh", "status": "approved", "decision": "611/QĐ-UBND ngày 03/02/2026", "submission": "", "month": 2, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_114", "sheetRow": 114, "stt": "13", "name": "Đường từ cầu Rạch Tra đến đường dẫn khu công nghiệp Bình Minh", "status": "approved", "decision": "1668/QĐ-UBND ngày 17/3/2026", "submission": "", "month": 3, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_115", "sheetRow": 115, "stt": "14", "name": "Cải tạo, nâng cấp Trường Tiểu học Thoại Ngọc Hầu, xã Thuận An", "status": "approved", "decision": "2757/QĐ-UBND ngày 21/4/2026", "submission": "", "month": 4, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_116", "sheetRow": 116, "stt": "15", "name": "Hệ thống điện chiếu sáng đường Đông Bình - Đông Thành", "status": "approved", "decision": "3201/QĐ-UBND ngày 15/5/2026", "submission": "", "month": 5, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_117", "sheetRow": 117, "stt": "16", "name": "Cải tạo, sửa chữa Trường Mầm non Hoa Hồng, điểm khóm 1 và khóm 2, phường Cái Vồn", "status": "approved", "decision": "3219/QĐ-UBND ngày 18/5/2026", "submission": "", "month": 5, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_118", "sheetRow": 118, "stt": "17", "name": "Cải tạo, sửa chữa Trường Mầm non Sen Hồng, điểm phụ khóm Đông Thuận", "status": "approved", "decision": "3368/QĐ-UBND ngày 23/5/2026", "submission": "", "month": 5, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_119", "sheetRow": 119, "stt": "18", "name": "Cải tạo, sửa chữa Trường Tiểu học Phan Văn Năm, điểm Đông Thạnh C, xã Đông Thạnh.", "status": "approved", "decision": "3660/QĐ-UBND ngày 08/6/2026", "submission": "", "month": 6, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_120", "sheetRow": 120, "stt": "19", "name": "Nâng cấp bờ bao sông Đông Thành (đoạn 2), ấp Mỹ Thới 1, xã Mỹ Hòa", "status": "approved", "decision": "3657/QĐ-UBND ngày 08/6/2026", "submission": "", "month": 6, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_121", "sheetRow": 121, "stt": "20", "name": "Đầu tư xây dựng xưởng, đầu tư thiết bị, máy móc, dụng cụ xưởng sơ chế, chế biến trái cây, nông sản của Hợp tác xã rau an toàn Nắng Xanh, xã Thuận An, thị xã Bình Minh", "status": "approved", "decision": "4311/QĐ-UBND ngày 07/7/2026", "submission": "", "month": 7, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_122", "sheetRow": 122, "stt": "21", "name": "Tuyến dân cư vùng ngập lũ ấp Thuận Phú B, xã Thuận An, thị xã Bình Minh", "status": "approved", "decision": "4309/QĐ-UBND ngày 07/7/2026", "submission": "", "month": 7, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_123", "sheetRow": 123, "stt": "22", "name": "Kè chống sạt lở bờ sông Rạch Vồn ( đoạn từ cầu Huyện Đội đến Rạch Chùa ) thuộc khu vực phường Cái Vồn và phường Thành Phước, thị xã Bình Minh", "status": "approved", "decision": "4309/QĐ-UBND ngày 08/8/2026", "submission": "", "month": 8, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_124", "sheetRow": 124, "stt": "23", "name": "Đầu tư xây dựng xưởng, đầu tư thiết bị, máy móc, dụng cụ xưởng sơ chế, chế biến trái cây, nông sản của Hợp tác xã nông nghiệp và dịch vụ Đông Thành, xã Đông Thành, thị xã Bình Minh", "status": "approved", "decision": "7781/QĐ-UBND ngày 07/12/2026", "submission": "", "month": 12, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_127", "sheetRow": 127, "stt": "1", "name": "Điểm trung chuyển rác thị xã Bình Minh", "status": "submitted", "decision": "", "submission": "61/TTr-BQLDA, ngày 17/9/2026", "month": 9, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_128", "sheetRow": 128, "stt": "2", "name": "Cầu xã Đông Thạnh, thị xã Bình Minh", "status": "submitted", "decision": "", "submission": "63/TTr-BQLDA, ngày 29/10/2026", "month": 10, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_129", "sheetRow": 129, "stt": "3", "name": "Mở rộng Trường Tiểu học Thoại Ngọc Hầu, thị xã Bình Minh", "status": "submitted", "decision": "", "submission": "67/TTr-BQLDA, ngày 03/12/2026", "month": 12, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_130", "sheetRow": 130, "stt": "4", "name": "Lắp đặt đèn nghệ thuật Quốc lộ 54 (Đoạn từ Tỉnh lộ 909 đến UBND xã Đông Thành)", "status": "submitted", "decision": "", "submission": "68/TTr-BQLDA, ngày 03/12/2026", "month": 12, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_131", "sheetRow": 131, "stt": "5", "name": "Lắp đặt trang trí đèn nghệ thuật trên cầu Đông Thành, xã Đông Thành", "status": "submitted", "decision": "", "submission": "69/TTr-BQLDA, ngày 03/12/2026", "month": 12, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_132", "sheetRow": 132, "stt": "6", "name": "Trường Tiểu học Mỹ Hoà C, xã Mỹ Hoà, thị xã Bình Minh", "status": "submitted", "decision": "", "submission": "71/TTr-BQLDA ngày 10/12/2026", "month": 12, "isBefore2026": true, "isIn2026": false, "issue": "Dự án chưa trình phê duyệt quyết toán chi phí bồi thường, hỗ trợ, tái định", "ntbgDate": "", "note": ""}, {"id": "QT_133", "sheetRow": 133, "stt": "7", "name": "Mua sắm trang thiết bị phục vụ cho hoạt động sản xuất kinh doanh", "status": "submitted", "decision": "", "submission": "72/TTr-BQLDA ngày 10/12/2026", "month": 12, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": "Dự kiến trình thẩm tra, phê duyệt QTDAHT ngày 11/12/2026"}, {"id": "QT_135", "sheetRow": 135, "stt": "1", "name": "Trung tâm Văn hoá - Thể thao truyền hình thị xã Bình Minh", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "Dự án chưa trình phê duyệt quyết toán chi phí bồi thường, hỗ trợ, tái định", "ntbgDate": "", "note": ""}, {"id": "QT_136", "sheetRow": 136, "stt": "2", "name": "Công viên truyền hình thị xã Bình Minh", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "Dự án chưa trình phê duyệt quyết toán chi phí bồi thường, hỗ trợ, tái định", "ntbgDate": "", "note": ""}, {"id": "QT_137", "sheetRow": 137, "stt": "3", "name": "Điểm trung chuyển rác thị xã Bình Minh, Hạng mục: Đường vào", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "Dự án chưa trình phê duyệt quyết toán chi phí bồi thường, hỗ trợ, tái định", "ntbgDate": "", "note": ""}, {"id": "QT_138", "sheetRow": 138, "stt": "4", "name": "Cầu Mộ Địa, xã Mỹ Hoà, thị xã Bình Minh", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "Dự án chưa trình phê duyệt quyết toán chi phí bồi thường, hỗ trợ, tái định", "ntbgDate": "", "note": ""}, {"id": "QT_139", "sheetRow": 139, "stt": "5", "name": "Cầu Miễu Bà 2, xã Thuận An", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "Dự án chưa trình phê duyệt quyết toán chi phí bồi thường, hỗ trợ, tái định", "ntbgDate": "", "note": ""}, {"id": "QT_140", "sheetRow": 140, "stt": "6", "name": "Đường từ cầu Mộ Địa đến đê bao sông Hậu", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "Dự án chưa trình phê duyệt quyết toán chi phí bồi thường, hỗ trợ, tái định", "ntbgDate": "", "note": ""}, {"id": "QT_141", "sheetRow": 141, "stt": "7", "name": "Kè chống sạt lở bờ sông Cái Vồn Lớn và sông Cái Vồn Nhỏ (đoạn từ giáp với sông Hậu đến cầu Đông Thành), xã Mỹ Hòa, thị xã Bình Minh", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "Đang lập hồ sơ quyết toán", "ntbgDate": "", "note": ""}, {"id": "QT_142", "sheetRow": 142, "stt": "8", "name": "Đường từ cầu Ngã Tư đến đường tỉnh 910, xã Thuận An, thị xã Bình Minh", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": false, "isIn2026": true, "issue": "Dự án chưa trình phê duyệt quyết toán chi phí bồi thường, hỗ trợ, tái định", "ntbgDate": "", "note": ""}, {"id": "QT_143", "sheetRow": 143, "stt": "9", "name": "Dự án Trường Tiểu học Trần Bình Trọng, xã Mỹ Hòa, thị xã Bình Minh", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": false, "isIn2026": true, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_144", "sheetRow": 144, "stt": "10", "name": "Cải tạo, sửa chữa nhà vệ sinh và nhà xe trong Trung tâm hành chính thị xã Bình Minh", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_145", "sheetRow": 145, "stt": "11", "name": "Đường đan cặp sông Đông Thành", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_146", "sheetRow": 146, "stt": "12", "name": "Cầu Rạch Củi", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_147", "sheetRow": 147, "stt": "13", "name": "Nâng cấp các dốc cầu thuộc xã Đông Thành, xã Đông Thạnh, xã Đông Bình, xã Thuận An", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_148", "sheetRow": 148, "stt": "14", "name": "Đường đan cặp kênh Cống Càng Cua", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_149", "sheetRow": 149, "stt": "15", "name": "Lắp đặt đèn nghệ thuật Quốc lộ 1A (qua địa bàn xã Thuận An)", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_150", "sheetRow": 150, "stt": "16", "name": "Trồng cây xanh đường 3/2, đường vào khu công nghiệp Bình Minh và vòng xoay đường du lịch Mỹ Hòa", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_151", "sheetRow": 151, "stt": "17", "name": "Trồng cây xanh và lắp trụ đèn chiếu sáng Mỹ Hòa - Thuận An - Đông Thuận", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_152", "sheetRow": 152, "stt": "18", "name": "Lắp đặt 2 trụ chỉ giới địa lý", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}];
 
 const DEFAULT_USERS = [
@@ -758,26 +830,32 @@ const DEFAULT_PROPOSALS = [
 ];
 
 const STORAGE_KEYS = {
-  gn: "qlda_bm_v4_gn",
-  qt: "qlda_bm_v4_qt",
+  gn: "qlda_bm_v42_gn",
+  qt: "qlda_bm_v42_qt",
   users: "qlda_bm_v4_users",
+  publicAccounts: "qlda_bm_v42_pubacc",
   proposals: "qlda_bm_v4_proposals",
   sheetCfg: "qlda_bm_v4_sheetcfg",
   snapshots: "qlda_bm_v4_snapshots",
-  session: "qlda_bm_v4_session",
-  syncMeta: "qlda_bm_v4_syncmeta"
+  session: "qlda_bm_v42_session",
+  syncMeta: "qlda_bm_v42_syncmeta"
 };
 
 let state = {
   gnProjects: [],
   qtProjects: [],
   users: [],
+  publicAccounts: [],
   proposals: [],
   sheetCfg: { ...DEFAULT_SHEET_CFG },
   snapshots: [],
   syncMeta: { reportDate: DEFAULT_REPORT_DATE, syncedAt: DEFAULT_SYNC_TIME, mode: "snapshot" },
+  cloudAuthActive: false,
+  adminPassSession: "",
   currentUser: null,
+  selectedLoginUser: "",
   activeTab: "dashboard",
+  capitalFilter: "ALL", // ALL | 2026 | 2025kd
   period: "day",
   sourceFilter: "ALL",
   subcatFilter: "ALL",
@@ -819,29 +897,55 @@ async function triggerInstall() {
 }
 document.getElementById("btnTriggerInstall").addEventListener("click", triggerInstall);
 
+// Ensure every GN project has split 2026 / 2025kd milestone fields
+function normalizeGnProject(p) {
+  const isOnly25 = (p.kh_2025kd > 0 && !(p.kh_2026 > 0));
+  const split = (tot, v26, v25) => {
+    if (v26 !== undefined && v25 !== undefined) return [Number(v26) || 0, Number(v25) || 0];
+    return isOnly25 ? [0, Number(tot) || 0] : [Number(tot) || 0, 0];
+  };
+  const [gp26, gp25] = split(p.gn_prev !== undefined ? p.gn_prev : p.gn_total, p.gn_prev_2026, p.gn_prev_2025kd);
+  const [u30_26, u30_25] = split(p.uoc_30_11, p.uoc_30_11_2026, p.uoc_30_11_2025kd);
+  const [u31_26, u31_25] = split(p.uoc_31_12, p.uoc_31_12_2026, p.uoc_31_12_2025kd);
+  const [u01_26, u01_25] = split(p.uoc_31_01_27, p.uoc_31_01_27_2026, p.uoc_31_01_27_2025kd);
+  const [un26, un25] = split(p.unspent, p.unspent_2026, p.unspent_2025kd);
+  return Object.assign({}, p, {
+    gn_prev_2026: gp26, gn_prev_2025kd: gp25,
+    uoc_30_11_2026: u30_26, uoc_30_11_2025kd: u30_25,
+    uoc_31_12_2026: u31_26, uoc_31_12_2025kd: u31_25,
+    uoc_31_01_27_2026: u01_26, uoc_31_01_27_2025kd: u01_25,
+    unspent_2026: un26, unspent_2025kd: un25
+  });
+}
+
 // Persistence
 function loadState() {
   try {
-    state.gnProjects = JSON.parse(localStorage.getItem(STORAGE_KEYS.gn)) || JSON.parse(JSON.stringify(DEFAULT_GN_PROJECTS));
+    const rawGn = JSON.parse(localStorage.getItem(STORAGE_KEYS.gn)) || JSON.parse(JSON.stringify(DEFAULT_GN_PROJECTS));
+    state.gnProjects = rawGn.map(normalizeGnProject);
     state.qtProjects = JSON.parse(localStorage.getItem(STORAGE_KEYS.qt)) || JSON.parse(JSON.stringify(DEFAULT_QT_PROJECTS));
     state.users = JSON.parse(localStorage.getItem(STORAGE_KEYS.users)) || JSON.parse(JSON.stringify(DEFAULT_USERS));
+    state.publicAccounts = JSON.parse(localStorage.getItem(STORAGE_KEYS.publicAccounts)) || state.users.filter(u => u.active).map(u => ({
+      username: u.username, fullName: u.fullName, role: u.role, roleLabel: u.roleLabel
+    }));
     state.proposals = JSON.parse(localStorage.getItem(STORAGE_KEYS.proposals)) || JSON.parse(JSON.stringify(DEFAULT_PROPOSALS));
     const savedCfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.sheetCfg) || "{}");
     state.sheetCfg = Object.assign({}, DEFAULT_SHEET_CFG, savedCfg);
-    if (!state.sheetCfg.gasUrl || !state.sheetCfg.gasUrl.trim()) {
-      state.sheetCfg.gasUrl = DEFAULT_SHEET_CFG.gasUrl;
-    }
+    if (!state.sheetCfg.gasUrl || !state.sheetCfg.gasUrl.trim()) state.sheetCfg.gasUrl = DEFAULT_SHEET_CFG.gasUrl;
     state.snapshots = JSON.parse(localStorage.getItem(STORAGE_KEYS.snapshots)) || [];
     state.syncMeta = Object.assign({ reportDate: DEFAULT_REPORT_DATE, syncedAt: DEFAULT_SYNC_TIME, mode: "snapshot" }, JSON.parse(localStorage.getItem(STORAGE_KEYS.syncMeta) || "{}"));
-    const savedUser = localStorage.getItem(STORAGE_KEYS.session);
-    if (savedUser) {
-      const found = state.users.find(u => u.username === savedUser && u.active);
-      if (found) state.currentUser = found;
+
+    const savedSess = JSON.parse(sessionStorage.getItem(STORAGE_KEYS.session) || "null");
+    if (savedSess && savedSess.user) {
+      state.currentUser = savedSess.user;
+      state.adminPassSession = savedSess.adminPass || "";
+      state.cloudAuthActive = Boolean(savedSess.cloudAuthActive);
     }
   } catch (e) {
-    state.gnProjects = JSON.parse(JSON.stringify(DEFAULT_GN_PROJECTS));
+    state.gnProjects = JSON.parse(JSON.stringify(DEFAULT_GN_PROJECTS)).map(normalizeGnProject);
     state.qtProjects = JSON.parse(JSON.stringify(DEFAULT_QT_PROJECTS));
     state.users = JSON.parse(JSON.stringify(DEFAULT_USERS));
+    state.publicAccounts = state.users.map(u => ({ username: u.username, fullName: u.fullName, role: u.role, roleLabel: u.roleLabel }));
     state.proposals = JSON.parse(JSON.stringify(DEFAULT_PROPOSALS));
     state.sheetCfg = { ...DEFAULT_SHEET_CFG };
   }
@@ -851,10 +955,23 @@ function saveState() {
   localStorage.setItem(STORAGE_KEYS.gn, JSON.stringify(state.gnProjects));
   localStorage.setItem(STORAGE_KEYS.qt, JSON.stringify(state.qtProjects));
   localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(state.users));
+  localStorage.setItem(STORAGE_KEYS.publicAccounts, JSON.stringify(state.publicAccounts));
   localStorage.setItem(STORAGE_KEYS.proposals, JSON.stringify(state.proposals));
   localStorage.setItem(STORAGE_KEYS.sheetCfg, JSON.stringify(state.sheetCfg));
   localStorage.setItem(STORAGE_KEYS.snapshots, JSON.stringify(state.snapshots.slice(-60)));
   localStorage.setItem(STORAGE_KEYS.syncMeta, JSON.stringify(state.syncMeta));
+}
+
+function saveSession() {
+  if (!state.currentUser) {
+    sessionStorage.removeItem(STORAGE_KEYS.session);
+    return;
+  }
+  sessionStorage.setItem(STORAGE_KEYS.session, JSON.stringify({
+    user: state.currentUser,
+    adminPass: state.adminPassSession,
+    cloudAuthActive: state.cloudAuthActive
+  }));
 }
 
 function recordDailySnapshot() {
@@ -862,10 +979,11 @@ function recordDailySnapshot() {
   const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
   const kh = state.gnProjects.reduce((a, p) => a + p.kh_total, 0);
   const gn = state.gnProjects.reduce((a, p) => a + p.gn_total, 0);
-  const qtApp = state.qtProjects.filter(p => p.status === "approved").length;
-  const qtSub = state.qtProjects.filter(p => p.status === "submitted").length;
-  const qtPen = state.qtProjects.filter(p => p.status === "pending").length;
-  const entry = { date: key, kh, gn, qtApp, qtSub, qtPen };
+  const kh26 = state.gnProjects.reduce((a, p) => a + p.kh_2026, 0);
+  const gn26 = state.gnProjects.reduce((a, p) => a + p.gn_2026, 0);
+  const kd25 = state.gnProjects.reduce((a, p) => a + p.kh_2025kd, 0);
+  const gn25 = state.gnProjects.reduce((a, p) => a + p.gn_2025kd, 0);
+  const entry = { date: key, kh, gn, kh26, gn26, kd25, gn25 };
   const idx = state.snapshots.findIndex(s => s.date === key);
   if (idx >= 0) state.snapshots[idx] = entry;
   else state.snapshots.push(entry);
@@ -897,14 +1015,12 @@ function showToast(msg) {
   clearTimeout(window.__toastTimer);
   window.__toastTimer = setTimeout(() => t.classList.add("hidden"), 3400);
 }
-
 function parseSheetNum(val) {
   if (typeof val === "number") return isNaN(val) ? 0 : val;
   if (val === null || val === undefined) return 0;
   let s = String(val).trim();
   if (!s || s === "-" || s === "—" || s.startsWith("#")) return 0;
   s = s.replace(/\s+/g, "").replace(/%/g, "");
-  // Handle Google Sheets English thousand commas ("158,331" or "12,385.69") vs Vietnamese ("12.385,69")
   if (s.includes(",") && s.includes(".")) {
     if (s.lastIndexOf(",") > s.lastIndexOf(".")) s = s.replace(/\./g, "").replace(",", ".");
     else s = s.replace(/,/g, "");
@@ -916,11 +1032,254 @@ function parseSheetNum(val) {
   const n = parseFloat(s);
   return isNaN(n) ? 0 : n;
 }
-
 function extractSheetInfo(url) {
   const idMatch = String(url || "").match(/\/d\/([a-zA-Z0-9_-]+)/);
   const gidMatch = String(url || "").match(/[?&#]gid=(\d+)/);
   return { id: idMatch ? idMatch[1] : "", gid: gidMatch ? gidMatch[1] : "0" };
+}
+
+// ==========================================
+// GAS NETWORK LAYER (Fetch + JSONP Fallback)
+// ==========================================
+function getGasUrl() {
+  return (state.sheetCfg.gasUrl && state.sheetCfg.gasUrl.trim()) ? state.sheetCfg.gasUrl.trim() : DEFAULT_SHEET_CFG.gasUrl;
+}
+
+function fetchGasJsonp(baseUrl, queryString) {
+  return new Promise((resolve, reject) => {
+    const cbName = "gasCb_" + Math.random().toString(36).slice(2, 10);
+    const script = document.createElement("script");
+    const timer = setTimeout(() => { cleanup(); reject(new Error("Quá thời gian kết nối Apps Script (20s)")); }, 20000);
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[cbName];
+      if (script.parentNode) script.parentNode.removeChild(script);
+    }
+    window[cbName] = (data) => { cleanup(); resolve(data); };
+    script.onerror = () => { cleanup(); reject(new Error("Không tải được dữ liệu từ Apps Script")); };
+    const sep = baseUrl.includes("?") ? "&" : "?";
+    script.src = `${baseUrl}${sep}${queryString}&callback=${cbName}&_t=${Date.now()}`;
+    document.head.appendChild(script);
+  });
+}
+
+async function callGasGet(paramsObj) {
+  const baseUrl = getGasUrl();
+  if (!baseUrl || !baseUrl.startsWith("http")) throw new Error("Chưa cấu hình link Apps Script");
+  const qs = new URLSearchParams(paramsObj).toString();
+  try {
+    const resp = await fetch(`${baseUrl}?${qs}&_t=${Date.now()}`, { method: "GET", redirect: "follow" });
+    const txt = await resp.text();
+    return JSON.parse(txt);
+  } catch (e) {
+    return await fetchGasJsonp(baseUrl, qs);
+  }
+}
+
+async function callGasPost(payloadObj) {
+  const baseUrl = getGasUrl();
+  if (!baseUrl || !baseUrl.startsWith("http")) throw new Error("Chưa cấu hình link Apps Script");
+  try {
+    const resp = await fetch(baseUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payloadObj),
+      redirect: "follow"
+    });
+    const txt = await resp.text();
+    return JSON.parse(txt);
+  } catch (e) {
+    // Fallback to GET/JSONP if browser blocks POST redirect
+    return await callGasGet(payloadObj);
+  }
+}
+
+// ==========================================
+// LOGIN SCREEN & CLOUD PASSWORD AUTH
+// ==========================================
+function renderLoginAccounts() {
+  const grid = document.getElementById("loginAccountGrid");
+  if (!grid) return;
+  const list = state.publicAccounts && state.publicAccounts.length
+    ? state.publicAccounts
+    : state.users.filter(u => u.active).map(u => ({ username: u.username, fullName: u.fullName, role: u.role, roleLabel: u.roleLabel }));
+
+  grid.innerHTML = list.map(acc => `
+    <button class="quick-btn ${state.selectedLoginUser === acc.username ? "selected" : ""}" type="button" onclick="selectLoginAccount('${esc(acc.username).replace(/'/g, "\\'")}', '${esc(acc.roleLabel || acc.role).replace(/'/g, "\\'")}')">
+      <strong>${esc(acc.username)}</strong>
+      <span>${esc(acc.roleLabel || acc.role)}</span>
+    </button>
+  `).join("");
+}
+
+function selectLoginAccount(uname, roleLabel) {
+  state.selectedLoginUser = uname;
+  document.getElementById("inpUser").value = uname;
+  const passEl = document.getElementById("inpPass");
+  passEl.value = ""; // Bắt buộc nhập mật khẩu, không tự điền sẵn
+  document.getElementById("loginError").classList.add("hidden");
+  const hint = document.getElementById("selectedAccountHint");
+  hint.innerHTML = `Đã chọn tài khoản <strong>${esc(uname)}</strong> (${esc(roleLabel)}). Vui lòng nhập mật khẩu để đăng nhập.`;
+  hint.classList.remove("hidden");
+  renderLoginAccounts();
+  passEl.focus();
+}
+
+function togglePassVisibility() {
+  const inp = document.getElementById("inpPass");
+  inp.type = inp.type === "password" ? "text" : "password";
+}
+
+async function loadCloudAccountsForLogin() {
+  try {
+    const data = await callGasGet({ action: "listAccounts" });
+    if (data && data.authSupported && Array.isArray(data.accounts) && data.accounts.length) {
+      state.cloudAuthActive = true;
+      state.publicAccounts = data.accounts;
+      localStorage.setItem(STORAGE_KEYS.publicAccounts, JSON.stringify(data.accounts));
+      renderLoginAccounts();
+      const badge = document.getElementById("loginAuthBadge");
+      if (badge) badge.textContent = "🔒 Quản lý mật khẩu tập trung (Cloud) · Google Sheets";
+    }
+  } catch (e) {
+    // Silent fallback to local account list
+  }
+}
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const username = document.getElementById("inpUser").value.trim();
+  const password = document.getElementById("inpPass").value;
+  if (!username || !password) return;
+
+  const btn = document.getElementById("btnLoginSubmit");
+  const errEl = document.getElementById("loginError");
+  errEl.classList.add("hidden");
+  btn.disabled = true;
+  btn.textContent = "⏳ Đang xác thực...";
+
+  try {
+    let authedUser = null;
+    let usedCloud = false;
+
+    // 1. Thử xác thực tập trung qua Apps Script v3
+    try {
+      const resp = await callGasGet({ action: "login", u: username, p: password });
+      if (resp && resp.authSupported === true) {
+        usedCloud = true;
+        state.cloudAuthActive = true;
+        if (!resp.ok) {
+          errEl.textContent = resp.error || "Sai tên đăng nhập hoặc mật khẩu.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        authedUser = resp.user;
+      }
+    } catch (netErr) {
+      usedCloud = false;
+    }
+
+    // 2. Fallback xác thực cục bộ nếu Apps Script chưa nâng lên v3 hoặc máy ngoại tuyến
+    if (!usedCloud) {
+      const localFound = state.users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+      if (!localFound) {
+        errEl.textContent = "Sai tên đăng nhập hoặc mật khẩu.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (!localFound.active) {
+        errEl.textContent = "Tài khoản này đã bị quản trị viên khóa.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      authedUser = {
+        username: localFound.username,
+        fullName: localFound.fullName,
+        role: localFound.role,
+        roleLabel: localFound.roleLabel,
+        canPropose: Boolean(localFound.canPropose || localFound.role === "admin"),
+        allowedSources: localFound.allowedSources || ["ALL"],
+        active: true
+      };
+    }
+
+    state.currentUser = authedUser;
+    state.adminPassSession = (authedUser.role === "admin") ? password : "";
+    state.sourceFilter = "ALL";
+    state.subcatFilter = "ALL";
+    state.capitalFilter = "ALL";
+    state.activeTab = "dashboard";
+    saveSession();
+    document.getElementById("inpPass").value = "";
+    enterApp();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🔐 Đăng nhập";
+  }
+});
+
+function logout() {
+  state.currentUser = null;
+  state.adminPassSession = "";
+  saveSession();
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("loginScreen").classList.remove("hidden");
+  document.getElementById("inpPass").value = "";
+  renderLoginAccounts();
+}
+
+async function fetchAdminUsersFromCloud() {
+  if (!state.currentUser || state.currentUser.role !== "admin" || !state.adminPassSession) return;
+  try {
+    const resp = await callGasGet({
+      action: "getUsersAdmin",
+      adminUser: state.currentUser.username,
+      adminPass: state.adminPassSession
+    });
+    if (resp && resp.authSupported) {
+      state.cloudAuthActive = true;
+      if (resp.ok && Array.isArray(resp.users)) {
+        state.users = resp.users;
+        state.publicAccounts = resp.users.filter(u => u.active !== false).map(u => ({
+          username: u.username, fullName: u.fullName, role: u.role, roleLabel: u.roleLabel
+        }));
+        saveState();
+        saveSession();
+        if (state.activeTab === "admin") renderAdmin();
+      }
+    }
+  } catch (e) {}
+}
+
+async function persistUsersToCloud() {
+  state.publicAccounts = state.users.filter(u => u.active !== false).map(u => ({
+    username: u.username, fullName: u.fullName, role: u.role, roleLabel: u.roleLabel
+  }));
+  saveState();
+  if (!state.currentUser || state.currentUser.role !== "admin" || !state.adminPassSession) return { synced: false };
+
+  try {
+    const resp = await callGasPost({
+      action: "saveUsersAdmin",
+      adminUser: state.currentUser.username,
+      adminPass: state.adminPassSession,
+      usersJson: JSON.stringify(state.users)
+    });
+    if (resp && resp.authSupported && resp.ok) {
+      state.cloudAuthActive = true;
+      // Nếu Boss Nhân tự đổi mật khẩu của chính mình thì cập nhật lại session
+      const me = state.users.find(u => u.username.toLowerCase() === state.currentUser.username.toLowerCase());
+      if (me) state.adminPassSession = me.password;
+      saveSession();
+      return { synced: true };
+    }
+    if (resp && resp.authSupported && !resp.ok) {
+      return { synced: false, error: resp.error };
+    }
+    return { synced: false, needV3: true };
+  } catch (err) {
+    return { synced: false, error: err.message };
+  }
 }
 
 // ==========================================
@@ -930,7 +1289,7 @@ function parseGnRowsFromSheet(rows, startRow) {
   const parsed = [];
   let curSrc = "", curSub = "", lastNm = "", lastSt = "";
   const prevByStt = {};
-  state.gnProjects.forEach(p => { prevByStt[p.stt] = p.gn_total; });
+  state.gnProjects.forEach(p => { prevByStt[p.stt] = p; });
 
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i] || [];
@@ -955,7 +1314,10 @@ function parseGnRowsFromSheet(rows, startRow) {
       if (!nm && lastNm) { nm = lastNm + " (Hoàn trả ứng trước)"; stt = lastSt + "b"; }
       else { lastNm = nm; lastSt = stt; }
       const gnVal = parseSheetNum(r[5]);
-      parsed.push({
+      const gn26 = parseSheetNum(r[6]);
+      const gn25 = parseSheetNum(r[7]);
+      const prev = prevByStt[stt];
+      parsed.push(normalizeGnProject({
         id: `GN_${sheetRow}`,
         sheetRow,
         stt: stt || String(parsed.length + 1),
@@ -966,20 +1328,27 @@ function parseGnRowsFromSheet(rows, startRow) {
         kh_2026: parseSheetNum(r[3]),
         kh_2025kd: parseSheetNum(r[4]),
         gn_total: gnVal,
-        gn_2026: parseSheetNum(r[6]),
-        gn_2025kd: parseSheetNum(r[7]),
-        gn_prev: prevByStt[stt] !== undefined ? prevByStt[stt] : gnVal,
+        gn_2026: gn26,
+        gn_2025kd: gn25,
+        gn_prev: prev ? prev.gn_total : gnVal,
+        gn_prev_2026: prev ? prev.gn_2026 : gn26,
+        gn_prev_2025kd: prev ? prev.gn_2025kd : gn25,
         uoc_30_11: parseSheetNum(r[20]),
-        uoc_06_12: parseSheetNum(r[23]),
-        uoc_13_12: parseSheetNum(r[26]),
-        uoc_20_12: parseSheetNum(r[29]),
+        uoc_30_11_2026: parseSheetNum(r[21]),
+        uoc_30_11_2025kd: parseSheetNum(r[22]),
         uoc_31_12: parseSheetNum(r[32]),
+        uoc_31_12_2026: parseSheetNum(r[33]),
+        uoc_31_12_2025kd: parseSheetNum(r[34]),
         uoc_31_01_27: parseSheetNum(r[44]),
+        uoc_31_01_27_2026: parseSheetNum(r[45]),
+        uoc_31_01_27_2025kd: parseSheetNum(r[46]),
         progress: String(r[47] || "").trim(),
         unspent: parseSheetNum(r[48]),
+        unspent_2026: parseSheetNum(r[49]),
+        unspent_2025kd: parseSheetNum(r[50]),
         reason: String(r[51] || "").trim(),
         note: String(r[52] || "").trim()
-      });
+      }));
     }
   }
   return parsed;
@@ -1029,53 +1398,6 @@ function parseQtRowsFromSheet(rows, startRow) {
   return parsed;
 }
 
-// Direct JSONP loader for native Google Sheets (zero CORS issues!)
-function fetchGvizJsonp(fileId, gid, rangeStr) {
-  return new Promise((resolve, reject) => {
-    const cbName = "gvizCb_" + Math.random().toString(36).slice(2, 9);
-    const script = document.createElement("script");
-    const timer = setTimeout(() => { cleanup(); reject(new Error("Quá thời gian phản hồi từ Google Sheets")); }, 9000);
-    function cleanup() {
-      clearTimeout(timer);
-      delete window[cbName];
-      if (script.parentNode) script.parentNode.removeChild(script);
-    }
-    window[cbName] = (resp) => {
-      cleanup();
-      if (!resp || resp.status === "error" || !resp.table) {
-        reject(new Error("File là .xlsx hoặc chưa chia sẻ dạng Google Sheets gốc"));
-        return;
-      }
-      const rows = (resp.table.rows || []).map(row => (row.c || []).map(cell => {
-        if (!cell) return "";
-        return (cell.v !== undefined && cell.v !== null) ? cell.v : (cell.f || "");
-      }));
-      resolve(rows);
-    };
-    script.onerror = () => { cleanup(); reject(new Error("Không thể tải trực tiếp qua gviz (file đang là .xlsx)")); };
-    script.src = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(fileId)}/gviz/tq?gid=${encodeURIComponent(gid)}&range=${encodeURIComponent(rangeStr)}&tqx=out:json;responseHandler:${cbName}`;
-    document.head.appendChild(script);
-  });
-}
-
-function fetchGasJsonp(baseUrl, queryString) {
-  return new Promise((resolve, reject) => {
-    const cbName = "gasCb_" + Math.random().toString(36).slice(2, 10);
-    const script = document.createElement("script");
-    const timer = setTimeout(() => { cleanup(); reject(new Error("Quá thời gian kết nối Apps Script (20s)")); }, 20000);
-    function cleanup() {
-      clearTimeout(timer);
-      delete window[cbName];
-      if (script.parentNode) script.parentNode.removeChild(script);
-    }
-    window[cbName] = (data) => { cleanup(); resolve(data); };
-    script.onerror = () => { cleanup(); reject(new Error("Không tải được dữ liệu từ Apps Script (kiểm tra quyền 'Bất kỳ ai')")); };
-    const sep = baseUrl.includes("?") ? "&" : "?";
-    script.src = `${baseUrl}${sep}${queryString}&callback=${cbName}&_t=${Date.now()}`;
-    document.head.appendChild(script);
-  });
-}
-
 function setSyncLog(msg, isError = false) {
   const box = document.getElementById("syncLogBox");
   if (!box) return;
@@ -1111,77 +1433,51 @@ async function syncFromGoogleSheets(manual = false) {
   const btn = document.getElementById("btnTopSync");
   if (btn) { btn.classList.add("syncing"); btn.textContent = "⏳ Đang tải..."; }
   const cfg = state.sheetCfg;
-  const gasUrl = (cfg.gasUrl && cfg.gasUrl.trim()) ? cfg.gasUrl.trim() : DEFAULT_SHEET_CFG.gasUrl;
   const gnInfo = extractSheetInfo(cfg.gnUrl);
   const qtInfo = extractSheetInfo(cfg.qtUrl);
-  let gnUpdated = 0, qtUpdated = 0, modeUsed = "", scriptErrors = [];
+  let gnUpdated = 0, qtUpdated = 0, scriptErrors = [];
 
   try {
-    if (gasUrl && gasUrl.startsWith("http")) {
-      const qs = new URLSearchParams({
-        gnId: gnInfo.id, gnGid: gnInfo.gid, gnSheet: cfg.gnSheet, gnStart: cfg.gnStart, gnEnd: cfg.gnEnd,
-        qtId: qtInfo.id, qtGid: qtInfo.gid, qtSheet: cfg.qtSheet, qtStart: cfg.qtStart, qtEnd: cfg.qtEnd
-      });
-      let data = null;
-      try {
-        const resp = await fetch(`${gasUrl}?${qs.toString()}&_t=${Date.now()}`, { method: "GET", redirect: "follow" });
-        const text = await resp.text();
-        data = JSON.parse(text);
-        modeUsed = "Apps Script Live";
-      } catch (fetchErr) {
-        data = await fetchGasJsonp(gasUrl, qs.toString());
-        modeUsed = "Apps Script JSONP";
-      }
+    const data = await callGasGet({
+      gnId: gnInfo.id, gnGid: gnInfo.gid, gnSheet: cfg.gnSheet, gnStart: cfg.gnStart, gnEnd: cfg.gnEnd,
+      qtId: qtInfo.id, qtGid: qtInfo.gid, qtSheet: cfg.qtSheet, qtStart: cfg.qtStart, qtEnd: cfg.qtEnd
+    });
 
-      if (data && Array.isArray(data.errors) && data.errors.length) {
-        scriptErrors = data.errors;
-      }
-      if (data && data.gn && data.gn.rows && data.gn.rows.length) {
-        const parsedGn = parseGnRowsFromSheet(data.gn.rows, Number(cfg.gnStart));
-        if (parsedGn.length) { state.gnProjects = parsedGn; gnUpdated = parsedGn.length; }
-      }
-      if (data && data.qt && data.qt.rows && data.qt.rows.length) {
-        const parsedQt = parseQtRowsFromSheet(data.qt.rows, Number(cfg.qtStart));
-        if (parsedQt.length) { state.qtProjects = parsedQt; qtUpdated = parsedQt.length; }
-      }
-    } else {
-      const [gnRows, qtRows] = await Promise.all([
-        fetchGvizJsonp(gnInfo.id, gnInfo.gid, `A${cfg.gnStart}:BA${cfg.gnEnd}`),
-        fetchGvizJsonp(qtInfo.id, qtInfo.gid, `A${cfg.qtStart}:M${cfg.qtEnd}`)
-      ]);
-      const parsedGn = parseGnRowsFromSheet(gnRows, Number(cfg.gnStart));
-      const parsedQt = parseQtRowsFromSheet(qtRows, Number(cfg.qtStart));
+    if (data && data.authSupported) state.cloudAuthActive = true;
+    if (data && Array.isArray(data.errors) && data.errors.length) scriptErrors = data.errors;
+    if (data && data.gn && data.gn.rows && data.gn.rows.length) {
+      const parsedGn = parseGnRowsFromSheet(data.gn.rows, Number(cfg.gnStart));
       if (parsedGn.length) { state.gnProjects = parsedGn; gnUpdated = parsedGn.length; }
+    }
+    if (data && data.qt && data.qt.rows && data.qt.rows.length) {
+      const parsedQt = parseQtRowsFromSheet(data.qt.rows, Number(cfg.qtStart));
       if (parsedQt.length) { state.qtProjects = parsedQt; qtUpdated = parsedQt.length; }
-      modeUsed = "Google Sheets JSONP";
     }
 
     if (gnUpdated > 0 || qtUpdated > 0) {
       const now = new Date();
       const dStr = `${String(now.getDate()).padStart(2,"0")}/${String(now.getMonth()+1).padStart(2,"0")}/${now.getFullYear()}`;
       const tStr = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
-      state.syncMeta = { reportDate: dStr, syncedAt: `${dStr} ${tStr} (${modeUsed})`, mode: "live" };
+      state.syncMeta = { reportDate: dStr, syncedAt: `${dStr} ${tStr} (Apps Script Live)`, mode: "live" };
       recordDailySnapshot();
       saveState();
       refreshCurrentView();
       const errNote = scriptErrors.length ? ` · Lưu ý: ${scriptErrors.join("; ")}` : "";
-      setSyncLog(`<strong>Đồng bộ thành công (${dStr} ${tStr}):</strong> Đã tải <strong>${gnUpdated}</strong> dự án Giải ngân &amp; <strong>${qtUpdated}</strong> dự án QTDAHT qua ${modeUsed}.${errNote}`, scriptErrors.length > 0);
+      setSyncLog(`<strong>Đồng bộ thành công (${dStr} ${tStr}):</strong> Giải ngân: <strong>${gnUpdated}</strong> DA · QTDAHT: <strong>${qtUpdated}</strong> DA.${errNote}`, scriptErrors.length > 0);
       showToast(`Đồng bộ thành công! Giải ngân: ${gnUpdated} DA · QTDAHT: ${qtUpdated} DA.`);
     } else {
-      const detail = scriptErrors.length ? scriptErrors.join(" | ") : "Không trích xuất được dòng dự án hợp lệ trong vùng dòng cấu hình.";
-      throw new Error(detail);
+      throw new Error(scriptErrors.length ? scriptErrors.join(" | ") : "Không trích xuất được dòng dự án hợp lệ.");
     }
   } catch (err) {
-    const errMsg = err && err.message ? err.message : "Lỗi kết nối không xác định";
+    const errMsg = err && err.message ? err.message : "Lỗi kết nối";
     setSyncLog(`<strong>Chưa đồng bộ được:</strong> ${esc(errMsg)}`, true);
-    if (manual) {
-      showToast(`Lỗi đồng bộ: ${errMsg}`);
-    }
+    if (manual) showToast(`Lỗi đồng bộ: ${errMsg}`);
   } finally {
     if (btn) { btn.classList.remove("syncing"); btn.textContent = "🔄 Đồng bộ"; }
     updateSyncBanner();
   }
 }
+
 function updateSyncBanner() {
   const txtEl = document.getElementById("syncStatusText");
   const dotEl = document.getElementById("syncDot");
@@ -1192,39 +1488,60 @@ function updateSyncBanner() {
 }
 
 // ==========================================
-// AUTH & NAVIGATION
+// CAPITAL PLAN SPLIT HELPERS (KH 2026 vs KD 2025)
 // ==========================================
-function quickLogin(uname) {
-  document.getElementById("inpUser").value = uname;
-  document.getElementById("inpPass").value = "123456";
-  doLogin(uname, "123456");
+function getProjCap(p, mode) {
+  if (mode === "2026") {
+    return {
+      kh: p.kh_2026 || 0,
+      gn: p.gn_2026 || 0,
+      gnPrev: p.gn_prev_2026 !== undefined ? p.gn_prev_2026 : (p.gn_2026 || 0),
+      uoc3011: p.uoc_30_11_2026 || 0,
+      uoc3112: p.uoc_31_12_2026 || 0,
+      uoc3101: p.uoc_31_01_27_2026 || 0,
+      unspent: p.unspent_2026 || 0
+    };
+  }
+  if (mode === "2025kd") {
+    return {
+      kh: p.kh_2025kd || 0,
+      gn: p.gn_2025kd || 0,
+      gnPrev: p.gn_prev_2025kd !== undefined ? p.gn_prev_2025kd : (p.gn_2025kd || 0),
+      uoc3011: p.uoc_30_11_2025kd || 0,
+      uoc3112: p.uoc_31_12_2025kd || 0,
+      uoc3101: p.uoc_31_01_27_2025kd || 0,
+      unspent: p.unspent_2025kd || 0
+    };
+  }
+  return {
+    kh: p.kh_total || 0,
+    gn: p.gn_total || 0,
+    gnPrev: p.gn_prev !== undefined ? p.gn_prev : (p.gn_total || 0),
+    uoc3011: p.uoc_30_11 || 0,
+    uoc3112: p.uoc_31_12 || 0,
+    uoc3101: p.uoc_31_01_27 || 0,
+    unspent: p.unspent || 0
+  };
 }
-document.getElementById("loginForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  doLogin(document.getElementById("inpUser").value.trim(), document.getElementById("inpPass").value.trim());
-});
 
-function doLogin(username, password) {
-  const errEl = document.getElementById("loginError");
-  const user = state.users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
-  if (!user) { errEl.textContent = "Sai tên đăng nhập hoặc mật khẩu."; errEl.classList.remove("hidden"); return; }
-  if (!user.active) { errEl.textContent = "Tài khoản này đã bị quản trị viên khóa."; errEl.classList.remove("hidden"); return; }
-  errEl.classList.add("hidden");
-  state.currentUser = user;
+function capModeLabel(mode) {
+  if (mode === "2026") return "Kế hoạch vốn năm 2026";
+  if (mode === "2025kd") return "Kế hoạch vốn kéo dài năm 2025";
+  return "Tổng hợp (KH 2026 + Kéo dài 2025)";
+}
+
+function setCapitalFilter(mode) {
+  state.capitalFilter = mode;
+  document.querySelectorAll(".cap-tab").forEach(b => b.classList.toggle("active", b.dataset.cap === mode));
   state.sourceFilter = "ALL";
-  state.subcatFilter = "ALL";
-  state.activeTab = "dashboard";
-  localStorage.setItem(STORAGE_KEYS.session, user.username);
-  enterApp();
+  buildSourceFilters();
+  if (state.activeTab === "dashboard") renderDashboard();
+  if (state.activeTab === "disbursement") renderGnProjects();
 }
 
-function logout() {
-  state.currentUser = null;
-  localStorage.removeItem(STORAGE_KEYS.session);
-  document.getElementById("appShell").classList.add("hidden");
-  document.getElementById("loginScreen").classList.remove("hidden");
-}
-
+// ==========================================
+// APP NAVIGATION & SCOPING
+// ==========================================
 function enterApp() {
   document.getElementById("loginScreen").classList.add("hidden");
   document.getElementById("appShell").classList.remove("hidden");
@@ -1234,9 +1551,8 @@ function enterApp() {
   buildNav();
   buildSourceFilters();
   switchTab("dashboard");
-  if (state.sheetCfg.gasUrl && state.sheetCfg.gasUrl.startsWith("http")) {
-    syncFromGoogleSheets(false);
-  }
+  syncFromGoogleSheets(false);
+  if (state.currentUser.role === "admin") fetchAdminUsersFromCloud();
 }
 
 function canUserPropose() {
@@ -1247,8 +1563,14 @@ function getScopedGnProjects() {
   if (!u || !u.allowedSources || u.allowedSources.includes("ALL")) return state.gnProjects;
   return state.gnProjects.filter(p => u.allowedSources.includes(p.source));
 }
+function getCapScopedGnProjects(mode = state.capitalFilter) {
+  const scoped = getScopedGnProjects();
+  if (mode === "2026") return scoped.filter(p => p.kh_2026 > 0 || p.gn_2026 > 0);
+  if (mode === "2025kd") return scoped.filter(p => p.kh_2025kd > 0 || p.gn_2025kd > 0);
+  return scoped;
+}
 function getFilteredGnProjects() {
-  return getScopedGnProjects().filter(p => {
+  return getCapScopedGnProjects(state.capitalFilter).filter(p => {
     if (state.sourceFilter !== "ALL" && p.source !== state.sourceFilter) return false;
     if (state.subcatFilter !== "ALL" && p.subcat !== state.subcatFilter) return false;
     return true;
@@ -1281,6 +1603,7 @@ function switchTab(tabId) {
     const el = document.getElementById(map[k]);
     if (el) el.classList.toggle("hidden", k !== tabId);
   });
+  document.querySelectorAll(".cap-tab").forEach(b => b.classList.toggle("active", b.dataset.cap === state.capitalFilter));
   buildNav();
   refreshCurrentView();
   window.scrollTo({ top: 0, behavior: "instant" });
@@ -1297,10 +1620,10 @@ function refreshCurrentView() {
 }
 
 // ==========================================
-// TAB 1: DASHBOARD (GN + QTDAHT OVERVIEW)
+// TAB 1: DASHBOARD (KH 2026 & KD 2025 SPLIT)
 // ==========================================
 function buildSourceFilters() {
-  const scoped = getScopedGnProjects();
+  const scoped = getCapScopedGnProjects(state.capitalFilter);
   const sources = [...new Set(scoped.map(p => p.source))];
   const wrap = document.getElementById("sourceFilterChips");
   if (!wrap) return;
@@ -1322,18 +1645,13 @@ function setSubcatFilter(sc) {
   renderDashboard();
 }
 
-function computeGnMetrics(list) {
-  const kh = list.reduce((a, p) => a + p.kh_total, 0);
-  const kh26 = list.reduce((a, p) => a + p.kh_2026, 0);
-  const kh25 = list.reduce((a, p) => a + p.kh_2025kd, 0);
-  const gn = list.reduce((a, p) => a + p.gn_total, 0);
-  const gn26 = list.reduce((a, p) => a + p.gn_2026, 0);
-  const gn25 = list.reduce((a, p) => a + p.gn_2025kd, 0);
-  const gnPrev = list.reduce((a, p) => a + (p.gn_prev !== undefined ? p.gn_prev : p.gn_total), 0);
-  const uoc3011 = list.reduce((a, p) => a + p.uoc_30_11, 0);
-  const uoc3112 = list.reduce((a, p) => a + p.uoc_31_12, 0);
-  const uoc3101 = list.reduce((a, p) => a + p.uoc_31_01_27, 0);
-  const unspent = list.reduce((a, p) => a + p.unspent, 0);
+function computeGnMetrics(list, mode = state.capitalFilter) {
+  let kh = 0, gn = 0, gnPrev = 0, uoc3011 = 0, uoc3112 = 0, uoc3101 = 0, unspent = 0;
+  list.forEach(p => {
+    const c = getProjCap(p, mode);
+    kh += c.kh; gn += c.gn; gnPrev += c.gnPrev;
+    uoc3011 += c.uoc3011; uoc3112 += c.uoc3112; uoc3101 += c.uoc3101; unspent += c.unspent;
+  });
 
   const monthGain = gn - uoc3011;
   const gnPrevWeek = gn - Math.max(0, monthGain * 0.45);
@@ -1342,8 +1660,7 @@ function computeGnMetrics(list) {
   const baseRate = kh > 0 ? (baseGn / kh) * 100 : 0;
 
   return {
-    count: list.length, kh, kh26, kh25, gn, gn26, gn25,
-    rate, remain: Math.max(0, kh - gn),
+    count: list.length, kh, gn, rate, remain: Math.max(0, kh - gn),
     uoc3011, gnPrev, gnPrevWeek, uoc3112, uoc3101, unspent,
     diffVal: gn - baseGn, diffRate: rate - baseRate,
     rate3112: kh > 0 ? (uoc3112 / kh) * 100 : 0,
@@ -1352,19 +1669,52 @@ function computeGnMetrics(list) {
 }
 
 function renderDashboard() {
+  // Always compute separate KH 2026 & KD 2025 summary cards
+  const scopedAll = getScopedGnProjects();
+  const m26 = computeGnMetrics(scopedAll.filter(p => p.kh_2026 > 0 || p.gn_2026 > 0), "2026");
+  const m25 = computeGnMetrics(scopedAll.filter(p => p.kh_2025kd > 0 || p.gn_2025kd > 0), "2025kd");
+
+  document.getElementById("capSplitGrid").innerHTML = `
+    <div class="cap-card kh26 ${state.capitalFilter === "2026" ? "selected" : ""}" onclick="setCapitalFilter(state.capitalFilter === '2026' ? 'ALL' : '2026')">
+      <span class="cap-tag kh26">KH vốn năm 2026 (${m26.count} DA)</span>
+      <div class="cap-main-num">${fmtNum(m26.kh, 2)} <span style="font-size:11px;font-weight:600;color:var(--muted);">trđ</span></div>
+      <div class="cap-sub-line">GN: <strong style="color:var(--green);">${fmtNum(m26.gn, 2)}</strong> (<strong>${fmtPct(m26.rate)}</strong>)</div>
+      <div class="pbar"><div class="pbar-fill" style="width:${Math.min(100, m26.rate)}%;background:var(--blue);"></div></div>
+      <div class="cap-sub-line">Ước 31/12: <strong>${fmtPct(m26.rate3112)}</strong> · Không hết: ${fmtNum(m26.unspent, 2)}</div>
+    </div>
+    <div class="cap-card kd25 ${state.capitalFilter === "2025kd" ? "selected" : ""}" onclick="setCapitalFilter(state.capitalFilter === '2025kd' ? 'ALL' : '2025kd')">
+      <span class="cap-tag kd25">Vốn kéo dài 2025 (${m25.count} DA)</span>
+      <div class="cap-main-num">${fmtNum(m25.kh, 2)} <span style="font-size:11px;font-weight:600;color:var(--muted);">trđ</span></div>
+      <div class="cap-sub-line">GN: <strong style="color:var(--purple);">${fmtNum(m25.gn, 2)}</strong> (<strong>${fmtPct(m25.rate)}</strong>)</div>
+      <div class="pbar"><div class="pbar-fill" style="width:${Math.min(100, m25.rate)}%;background:var(--purple);"></div></div>
+      <div class="cap-sub-line">Ước 31/12: <strong>${fmtPct(m25.rate3112)}</strong> · Không hết: ${fmtNum(m25.unspent, 2)}</div>
+    </div>
+  `;
+
+  // Update tab counts
+  const allCnt = scopedAll.length;
+  document.querySelectorAll(".cap-tab").forEach(b => {
+    if (b.dataset.cap === "ALL") b.textContent = `Tổng hợp (${allCnt})`;
+    if (b.dataset.cap === "2026") b.textContent = `KH năm 2026 (${m26.count})`;
+    if (b.dataset.cap === "2025kd") b.textContent = `Kéo dài 2025 (${m25.count})`;
+    b.classList.toggle("active", b.dataset.cap === state.capitalFilter);
+  });
+
   const list = getFilteredGnProjects();
-  const m = computeGnMetrics(list);
+  const m = computeGnMetrics(list, state.capitalFilter);
   const periodLabel = state.period === "month" ? "vs 30/11" : state.period === "week" ? "vs tuần trước" : "vs kỳ trước";
   const sign = m.diffVal >= 0 ? "+" : "";
   const deltaCls = m.diffVal > 0.01 ? "up" : m.diffVal < -0.01 ? "down" : "flat";
   const arrow = m.diffVal > 0.01 ? "▲" : m.diffVal < -0.01 ? "▼" : "●";
+  const kpiAccent = state.capitalFilter === "2025kd" ? "purple" : "navy";
+  const kpiTitle = state.capitalFilter === "2026" ? "KH vốn năm 2026" : state.capitalFilter === "2025kd" ? "Vốn kéo dài 2025" : "Tổng KH vốn (26 + KD25)";
 
   document.getElementById("kpiGrid").innerHTML = `
-    <div class="kpi navy">
-      <div class="kpi-label">Kế hoạch vốn 2026</div>
+    <div class="kpi ${kpiAccent}">
+      <div class="kpi-label">${kpiTitle}</div>
       <div class="kpi-val">${fmtNum(m.kh, 2)}</div>
       <div class="kpi-sub">trđ · ${m.count} danh mục</div>
-      <div class="kpi-sub">KH26: ${fmtNum(m.kh26, 0)} · KD25: ${fmtNum(m.kh25, 0)}</div>
+      <div class="kpi-sub">${state.capitalFilter === "ALL" ? `KH26: ${fmtNum(m26.kh, 0)} · KD25: ${fmtNum(m25.kh, 0)}` : `Phạm vi: ${capModeLabel(state.capitalFilter)}`}</div>
     </div>
     <div class="kpi green">
       <div class="kpi-label">Lũy kế giải ngân</div>
@@ -1386,9 +1736,11 @@ function renderDashboard() {
     </div>
   `;
 
-  renderGnCharts(list, m);
+  document.getElementById("timelineChartTitle").textContent = `Xu hướng giải ngân — ${capModeLabel(state.capitalFilter)}`;
+  document.getElementById("compareTableSub").textContent = `Phạm vi: ${capModeLabel(state.capitalFilter)} (ĐVT: triệu đồng)`;
 
-  // Compare Table
+  renderGnCharts(list, m, m26, m25);
+
   const cmpRows = [
     { label: "Ước tháng trước (30/11/2026)", val: m.uoc3011 },
     { label: "Ước tuần trước", val: m.gnPrevWeek },
@@ -1413,27 +1765,30 @@ function renderDashboard() {
     </table>
   `;
 
-  // Focus projects
+  // Focus projects (<85% under current capital mode)
   const focus = [...list]
-    .filter(p => p.kh_total > 0 && (p.gn_total / p.kh_total) * 100 < 85)
-    .sort((a, b) => (b.kh_total - b.gn_total) - (a.kh_total - a.gn_total))
+    .map(p => ({ p, c: getProjCap(p, state.capitalFilter) }))
+    .filter(x => x.c.kh > 0 && (x.c.gn / x.c.kh) * 100 < 85)
+    .sort((a, b) => (b.c.kh - b.c.gn) - (a.c.kh - a.c.gn))
     .slice(0, 6);
-  document.getElementById("focusList").innerHTML = focus.length ? focus.map(p => {
-    const r = p.kh_total > 0 ? (p.gn_total / p.kh_total) * 100 : 0;
+
+  document.getElementById("focusList").innerHTML = focus.length ? focus.map(({ p, c }) => {
+    const r = c.kh > 0 ? (c.gn / c.kh) * 100 : 0;
+    const capTag = p.kh_2025kd > 0 && !(p.kh_2026 > 0) ? `<span class="cap-badge b25">KD 2025</span>` : `<span class="cap-badge b26">KH 2026</span>`;
     return `
       <div onclick="openGnDetail('${p.id}')" style="padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer;">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-          <div style="font-size:12.5px;font-weight:700;line-height:1.35;"><span class="proj-stt">${esc(p.stt)}</span>${esc(p.name)}</div>
+          <div style="font-size:12.5px;font-weight:700;line-height:1.35;"><span class="proj-stt">${esc(p.stt)}</span>${capTag}${esc(p.name)}</div>
           <span class="rate-tag ${r < 50 ? "rate-low" : "rate-mid"}">${fmtPct(r)}</span>
         </div>
         <div style="font-size:11px;color:var(--muted);margin-top:4px;">
-          KH: <strong>${fmtNum(p.kh_total, 1)}</strong> · GN: <strong>${fmtNum(p.gn_total, 1)}</strong> · Còn: <strong style="color:var(--red);">${fmtNum(p.kh_total - p.gn_total, 1)} trđ</strong>
+          KH: <strong>${fmtNum(c.kh, 1)}</strong> · GN: <strong>${fmtNum(c.gn, 1)}</strong> · Còn: <strong style="color:var(--red);">${fmtNum(c.kh - c.gn, 1)} trđ</strong>
         </div>
       </div>
     `;
   }).join("") : `<div class="card-sub">Không có dự án dưới 85% trong bộ lọc hiện tại.</div>`;
 
-  // QTDAHT Summary Card on Dashboard
+  // QTDAHT Summary Card
   const qtTot = state.qtProjects.length;
   const qtApp = state.qtProjects.filter(x => x.status === "approved").length;
   const qtSub = state.qtProjects.filter(x => x.status === "submitted").length;
@@ -1449,9 +1804,9 @@ function renderDashboard() {
       <span style="font-size:12px;font-weight:800;color:var(--green);">Đã duyệt ${fmtPct(pApp)}</span>
     </div>
     <div class="seg-bar">
-      <div style="width:${pApp}%;background:var(--green);" title="Đã phê duyệt"></div>
-      <div style="width:${pSub}%;background:var(--blue);" title="Đã trình thẩm tra"></div>
-      <div style="width:${pPen}%;background:var(--amber);" title="Chưa trình"></div>
+      <div style="width:${pApp}%;background:var(--green);"></div>
+      <div style="width:${pSub}%;background:var(--blue);"></div>
+      <div style="width:${pPen}%;background:var(--amber);"></div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;text-align:center;">
       <div style="background:var(--green-soft);border-radius:9px;padding:7px 4px;">
@@ -1477,9 +1832,32 @@ function destroyChart(key) {
   if (state.charts[key]) { state.charts[key].destroy(); delete state.charts[key]; }
 }
 
-function renderGnCharts(list, m) {
+function renderGnCharts(list, m, m26, m25) {
   if (typeof Chart === "undefined") return;
+
+  // Chart 0: KH 2026 vs KD 2025 comparison
+  destroyChart("capCompare");
+  state.charts.capCompare = new Chart(document.getElementById("chartCapCompare").getContext("2d"), {
+    type: "bar",
+    data: {
+      labels: [`KH vốn năm 2026 (${fmtPct(m26.rate)})`, `Vốn kéo dài 2025 (${fmtPct(m25.rate)})`],
+      datasets: [
+        { label: "Kế hoạch vốn", data: [Math.round(m26.kh), Math.round(m25.kh)], backgroundColor: "#cbd5e1", borderRadius: 6 },
+        { label: "Đã giải ngân", data: [Math.round(m26.gn), Math.round(m25.gn)], backgroundColor: ["#1d4ed8", "#7c3aed"], borderRadius: 6 },
+        { label: "Ước 31/12/2026", data: [Math.round(m26.uoc3112), Math.round(m25.uoc3112)], backgroundColor: "#059669", borderRadius: 6 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } },
+      scales: { y: { ticks: { font: { size: 10 }, callback: v => Number(v).toLocaleString("vi-VN") } } }
+    }
+  });
+
+  // Chart 1: Timeline
   destroyChart("timeline");
+  const lineCol = state.capitalFilter === "2025kd" ? "#7c3aed" : "#1d4ed8";
+  const fillCol = state.capitalFilter === "2025kd" ? "rgba(124,58,237,0.12)" : "rgba(29,78,216,0.12)";
   state.charts.timeline = new Chart(document.getElementById("chartTimeline").getContext("2d"), {
     type: "line",
     data: {
@@ -1488,7 +1866,7 @@ function renderGnCharts(list, m) {
         {
           label: "Giải ngân lũy kế (trđ)",
           data: [m.uoc3011, m.gnPrevWeek, m.gnPrev, m.gn, m.uoc3112, m.uoc3101].map(v => Math.round(v * 100) / 100),
-          borderColor: "#1d4ed8", backgroundColor: "rgba(29,78,216,0.12)",
+          borderColor: lineCol, backgroundColor: fillCol,
           fill: true, tension: 0.3, pointRadius: 4, pointBackgroundColor: "#0f2952", borderWidth: 2.5
         },
         {
@@ -1508,12 +1886,14 @@ function renderGnCharts(list, m) {
     }
   });
 
+  // Chart 2: By Source
   destroyChart("sources");
   const srcMap = {};
   list.forEach(p => {
+    const c = getProjCap(p, state.capitalFilter);
     const k = shortSource(p.source);
     if (!srcMap[k]) srcMap[k] = { kh: 0, gn: 0 };
-    srcMap[k].kh += p.kh_total; srcMap[k].gn += p.gn_total;
+    srcMap[k].kh += c.kh; srcMap[k].gn += c.gn;
   });
   const srcLabels = Object.keys(srcMap);
   state.charts.sources = new Chart(document.getElementById("chartSources").getContext("2d"), {
@@ -1532,13 +1912,15 @@ function renderGnCharts(list, m) {
     }
   });
 
+  // Chart 3: Status Doughnut
   destroyChart("status");
   let high = 0, mid = 0, low = 0;
   list.forEach(p => {
-    const r = p.kh_total > 0 ? (p.gn_total / p.kh_total) * 100 : 0;
+    const c = getProjCap(p, state.capitalFilter);
+    const r = c.kh > 0 ? (c.gn / c.kh) * 100 : 0;
     if (r >= 95) high++; else if (r >= 70) mid++; else low++;
   });
-  document.getElementById("chartStatusSub").textContent = `Tổng cộng ${list.length} dự án đang hiển thị`;
+  document.getElementById("chartStatusSub").textContent = `Tổng cộng ${list.length} dự án (${capModeLabel(state.capitalFilter)})`;
   state.charts.status = new Chart(document.getElementById("chartStatus").getContext("2d"), {
     type: "doughnut",
     data: {
@@ -1564,27 +1946,34 @@ function setGnStatus(st, btn) {
 
 function renderGnProjects() {
   const q = (document.getElementById("gnSearch").value || "").trim().toLowerCase();
-  const list = getScopedGnProjects().filter(p => {
-    const r = p.kh_total > 0 ? (p.gn_total / p.kh_total) * 100 : 0;
+  const baseList = getCapScopedGnProjects(state.capitalFilter);
+  const list = baseList.filter(p => {
+    const c = getProjCap(p, state.capitalFilter);
+    const r = c.kh > 0 ? (c.gn / c.kh) * 100 : 0;
     if (state.gnStatusFilter === "LOW" && r >= 80) return false;
     if (state.gnStatusFilter === "MID" && (r < 80 || r >= 99.99)) return false;
     if (state.gnStatusFilter === "DONE" && r < 99.99) return false;
-    if (state.gnStatusFilter === "UNSPENT" && p.unspent <= 0) return false;
+    if (state.gnStatusFilter === "UNSPENT" && c.unspent <= 0) return false;
     if (q && !`${p.stt} ${p.name} ${p.source} ${p.progress} ${p.note} ${p.reason}`.toLowerCase().includes(q)) return false;
     return true;
   });
 
-  document.getElementById("gnCountInfo").textContent = `Hiển thị ${list.length} / ${getScopedGnProjects().length} danh mục dự án (PL01 · dòng ${state.sheetCfg.gnStart}–${state.sheetCfg.gnEnd})`;
+  document.getElementById("gnCountInfo").textContent = `Hiển thị ${list.length} / ${baseList.length} dự án · ${capModeLabel(state.capitalFilter)}`;
   const allowProp = canUserPropose();
 
   document.getElementById("gnProjectsList").innerHTML = list.map(p => {
-    const r = p.kh_total > 0 ? (p.gn_total / p.kh_total) * 100 : 0;
+    const c = getProjCap(p, state.capitalFilter);
+    const r = c.kh > 0 ? (c.gn / c.kh) * 100 : 0;
     const rCls = r >= 95 ? "rate-high" : r >= 70 ? "rate-mid" : "rate-low";
     const barColor = r >= 95 ? "var(--green)" : r >= 70 ? "var(--amber)" : "var(--red)";
+    const badges = [
+      p.kh_2026 > 0 ? `<span class="cap-badge b26">KH 2026</span>` : "",
+      p.kh_2025kd > 0 ? `<span class="cap-badge b25">Kéo dài 2025</span>` : ""
+    ].join("");
     return `
       <div class="proj-item" onclick="openGnDetail('${p.id}')">
         <div class="proj-top">
-          <div class="proj-name"><span class="proj-stt">${esc(p.stt)}</span>${esc(p.name)}</div>
+          <div class="proj-name"><span class="proj-stt">${esc(p.stt)}</span>${badges}${esc(p.name)}</div>
           <span class="rate-tag ${rCls}">${fmtPct(r)}</span>
         </div>
         <div class="proj-meta">
@@ -1594,9 +1983,9 @@ function renderGnProjects() {
         </div>
         <div class="pbar"><div class="pbar-fill" style="width:${Math.min(100, r)}%;background:${barColor};"></div></div>
         <div class="proj-nums">
-          <div><span>KH vốn 2026</span><strong>${fmtNum(p.kh_total, 2)}</strong></div>
-          <div><span>Đã giải ngân</span><strong>${fmtNum(p.gn_total, 2)}</strong></div>
-          <div><span>Ước 31/12</span><strong>${fmtNum(p.uoc_31_12, 2)}</strong></div>
+          <div><span>${state.capitalFilter === "2025kd" ? "Vốn KD 2025" : state.capitalFilter === "2026" ? "KH vốn 2026" : "Kế hoạch vốn"}</span><strong>${fmtNum(c.kh, 2)}</strong></div>
+          <div><span>Đã giải ngân</span><strong>${fmtNum(c.gn, 2)}</strong></div>
+          <div><span>Ước 31/12</span><strong>${fmtNum(c.uoc3112, 2)}</strong></div>
         </div>
         ${allowProp ? `
           <div class="proj-actions" onclick="event.stopPropagation()">
@@ -1611,22 +2000,24 @@ function renderGnProjects() {
 function openGnDetail(pid) {
   const p = state.gnProjects.find(x => x.id === pid);
   if (!p) return;
-  const r = p.kh_total > 0 ? (p.gn_total / p.kh_total) * 100 : 0;
+  const rTot = p.kh_total > 0 ? (p.gn_total / p.kh_total) * 100 : 0;
+  const r26 = p.kh_2026 > 0 ? (p.gn_2026 / p.kh_2026) * 100 : 0;
+  const r25 = p.kh_2025kd > 0 ? (p.gn_2025kd / p.kh_2025kd) * 100 : 0;
+
   document.getElementById("modalTitle").textContent = `Giải ngân · Dự án ${p.stt} (Dòng ${p.sheetRow})`;
   document.getElementById("modalBody").innerHTML = `
     <div style="font-size:14px;font-weight:800;color:var(--navy);line-height:1.4;margin-bottom:6px;">${esc(p.name)}</div>
     <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">${esc(p.source)} · ${esc(p.subcat)}</div>
     <div class="tbl-wrap">
       <table>
-        <tr><th>Chỉ tiêu (ĐVT: triệu đồng)</th><th class="num">Giá trị</th></tr>
-        <tr><td>Kế hoạch vốn 2026 (Tổng)</td><td class="num"><strong>${fmtNum(p.kh_total, 2)}</strong></td></tr>
-        <tr><td>&nbsp;&nbsp;• Vốn KH 2026</td><td class="num">${fmtNum(p.kh_2026, 2)}</td></tr>
-        <tr><td>&nbsp;&nbsp;• Vốn 2025 kéo dài</td><td class="num">${fmtNum(p.kh_2025kd, 2)}</td></tr>
-        <tr><td>Lũy kế giải ngân (${esc(state.syncMeta.reportDate)})</td><td class="num"><strong style="color:var(--green);">${fmtNum(p.gn_total, 2)} (${fmtPct(r)})</strong></td></tr>
-        <tr><td>Ước giải ngân 30/11/2026</td><td class="num">${fmtNum(p.uoc_30_11, 2)}</td></tr>
-        <tr><td>Ước giải ngân 31/12/2026</td><td class="num"><strong>${fmtNum(p.uoc_31_12, 2)}</strong></td></tr>
-        <tr><td>Ước giải ngân 31/01/2027</td><td class="num">${fmtNum(p.uoc_31_01_27, 2)}</td></tr>
-        <tr><td>Vốn còn lại không hết</td><td class="num" style="color:${p.unspent > 0 ? "var(--red)" : "var(--muted)"};">${fmtNum(p.unspent, 2)}</td></tr>
+        <tr><th>Chỉ tiêu (ĐVT: trđ)</th><th class="num">KH 2026</th><th class="num">KD 2025</th><th class="num">Tổng cộng</th></tr>
+        <tr><td><strong>Kế hoạch vốn</strong></td><td class="num">${fmtNum(p.kh_2026, 2)}</td><td class="num">${fmtNum(p.kh_2025kd, 2)}</td><td class="num"><strong>${fmtNum(p.kh_total, 2)}</strong></td></tr>
+        <tr><td><strong>Lũy kế giải ngân</strong></td><td class="num" style="color:var(--blue);">${fmtNum(p.gn_2026, 2)}</td><td class="num" style="color:var(--purple);">${fmtNum(p.gn_2025kd, 2)}</td><td class="num"><strong style="color:var(--green);">${fmtNum(p.gn_total, 2)}</strong></td></tr>
+        <tr><td><strong>Tỷ lệ giải ngân</strong></td><td class="num">${p.kh_2026 > 0 ? fmtPct(r26) : "—"}</td><td class="num">${p.kh_2025kd > 0 ? fmtPct(r25) : "—"}</td><td class="num"><strong>${fmtPct(rTot)}</strong></td></tr>
+        <tr><td>Ước đến 30/11</td><td class="num">${fmtNum(p.uoc_30_11_2026, 2)}</td><td class="num">${fmtNum(p.uoc_30_11_2025kd, 2)}</td><td class="num">${fmtNum(p.uoc_30_11, 2)}</td></tr>
+        <tr><td>Ước đến 31/12</td><td class="num">${fmtNum(p.uoc_31_12_2026, 2)}</td><td class="num">${fmtNum(p.uoc_31_12_2025kd, 2)}</td><td class="num"><strong>${fmtNum(p.uoc_31_12, 2)}</strong></td></tr>
+        <tr><td>Ước đến 31/01/27</td><td class="num">${fmtNum(p.uoc_31_01_27_2026, 2)}</td><td class="num">${fmtNum(p.uoc_31_01_27_2025kd, 2)}</td><td class="num">${fmtNum(p.uoc_31_01_27, 2)}</td></tr>
+        <tr><td>Vốn không hết</td><td class="num">${fmtNum(p.unspent_2026, 2)}</td><td class="num">${fmtNum(p.unspent_2025kd, 2)}</td><td class="num" style="color:${p.unspent > 0 ? "var(--red)" : "var(--muted)"};">${fmtNum(p.unspent, 2)}</td></tr>
       </table>
     </div>
     <div style="margin-top:11px;font-size:12.5px;line-height:1.5;">
@@ -1665,7 +2056,6 @@ function renderQtSection() {
   const all = state.qtProjects;
   const filtered = getFilteredQtProjects();
   const base = state.qtFilter === "ALL" && !(document.getElementById("qtSearch")?.value || "").trim() ? all : filtered;
-
   const tot = base.length;
   const app = base.filter(x => x.status === "approved").length;
   const sub = base.filter(x => x.status === "submitted").length;
@@ -1736,7 +2126,6 @@ function renderQtProjects() {
   const list = getFilteredQtProjects();
   const allowProp = canUserPropose();
   document.getElementById("qtCountInfo").textContent = `Hiển thị ${list.length} / ${state.qtProjects.length} dự án QTDAHT`;
-
   document.getElementById("qtProjectsList").innerHTML = list.map(p => {
     const stMap = {
       approved: { txt: "Đã phê duyệt", cls: "rate-high" },
@@ -1883,9 +2272,7 @@ function submitProposal(module, proj, changes, reason) {
     author: state.currentUser.username, authorName: state.currentUser.fullName,
     createdAt: ts, status: "pending", changes, reason, adminNote: ""
   });
-  saveState();
-  closeModal();
-  buildNav();
+  saveState(); closeModal(); buildNav();
   showToast("Đã gửi đề xuất chỉnh sửa thành công!");
   if (state.activeTab === "proposals") renderProposals();
 }
@@ -1942,20 +2329,21 @@ function approveProposal(id) {
   } else {
     const proj = state.gnProjects.find(p => p.id === pr.projectId);
     if (proj) {
+      const isOnly25 = (proj.kh_2025kd > 0 && !(proj.kh_2026 > 0));
       Object.keys(pr.changes).forEach(k => {
         proj[k] = pr.changes[k].new;
         if (k === "gn_total") {
-          if (proj.kh_2025kd > 0 && proj.kh_2026 === 0) proj.gn_2025kd = pr.changes[k].new;
-          else proj.gn_2026 = pr.changes[k].new;
+          if (isOnly25) proj.gn_2025kd = pr.changes[k].new; else proj.gn_2026 = pr.changes[k].new;
+        }
+        if (k === "uoc_31_12") {
+          if (isOnly25) proj.uoc_31_12_2025kd = pr.changes[k].new; else proj.uoc_31_12_2026 = pr.changes[k].new;
         }
       });
     }
   }
   pr.status = "approved";
   pr.adminNote = "Boss Nhân đã duyệt và áp dụng trực tiếp vào dữ liệu hệ thống.";
-  saveState();
-  buildNav();
-  renderProposals();
+  saveState(); buildNav(); renderProposals();
   showToast("Đã duyệt! Toàn bộ KPI và biểu đồ đã tự động tính lại.");
 }
 
@@ -1966,14 +2354,12 @@ function rejectProposal(id) {
   if (note === null) return;
   pr.status = "rejected";
   pr.adminNote = note || "Không phê duyệt điều chỉnh.";
-  saveState();
-  buildNav();
-  renderProposals();
+  saveState(); buildNav(); renderProposals();
   showToast("Đã từ chối đề xuất.");
 }
 
 // ==========================================
-// TAB 5: ADMIN & GOOGLE SHEETS CONFIG
+// TAB 5: ADMIN & CLOUD PASSWORD MANAGEMENT
 // ==========================================
 function renderAdmin() {
   const cfg = state.sheetCfg;
@@ -1990,6 +2376,15 @@ function renderAdmin() {
   document.getElementById("lnkOpenQt").href = cfg.qtUrl;
   document.getElementById("snapshotCountInfo").textContent = `Đã lưu ${state.snapshots.length} mốc lịch sử đồng bộ trên máy.`;
 
+  const authBox = document.getElementById("cloudAuthStatusBox");
+  if (state.cloudAuthActive) {
+    authBox.className = "ok-box";
+    authBox.innerHTML = `<strong>🔒 Quản lý mật khẩu tập trung (Cloud) đang BẬT:</strong> Mọi thay đổi mật khẩu, thêm mới hoặc khóa tài khoản tại đây sẽ lưu bảo mật trên Google Apps Script và có hiệu lực ngay lập tức trên <strong>tất cả điện thoại</strong>.`;
+  } else {
+    authBox.className = "warn-box";
+    authBox.innerHTML = `<strong>⚠ Đang dùng chế độ mật khẩu cục bộ:</strong> Để mật khẩu Boss Nhân đổi tại đây đồng bộ xuống mọi điện thoại khác (Sếp Nhi, Chuyên viên), hãy bấm <strong>📋 Sao chép mã Apps Script v3</strong> bên dưới, dán đè vào dự án trên <code>script.google.com</code> → chọn <em>Triển khai → Quản lý các bản triển khai → Chỉnh sửa → Phiên bản mới</em>.`;
+  }
+
   document.getElementById("usersList").innerHTML = state.users.map(u => {
     const scopeTxt = u.allowedSources.includes("ALL") ? "Toàn bộ nguồn vốn" : u.allowedSources.map(shortSource).join(", ");
     return `
@@ -2002,9 +2397,9 @@ function renderAdmin() {
             <span style="color:${u.active ? "var(--green)" : "var(--red)"};font-weight:700;">${u.active ? "Đang hoạt động" : "Đã khóa"}</span>
           </div>
         </div>
-        <div style="display:flex;gap:5px;flex-shrink:0;">
-          <button class="btn-sm" onclick="openUserModal('${u.username}')">Sửa</button>
-          ${u.username !== "bossnhan" ? `<button class="btn-sm ${u.active ? "red" : "green"}" onclick="toggleUserActive('${u.username}')">${u.active ? "Khóa" : "Mở"}</button>` : ""}
+        <div style="display:flex;gap:5px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;">
+          <button class="btn-sm" onclick="openUserModal('${esc(u.username).replace(/'/g, "\\'")}')">🔑 Sửa / MK</button>
+          ${u.username !== "bossnhan" ? `<button class="btn-sm ${u.active ? "red" : "green"}" onclick="toggleUserActive('${esc(u.username).replace(/'/g, "\\'")}')">${u.active ? "Khóa" : "Mở"}</button>` : ""}
         </div>
       </div>
     `;
@@ -2024,16 +2419,15 @@ document.getElementById("sheetConfigForm").addEventListener("submit", (e) => {
     qtStart: parseInt(document.getElementById("cfgQtStart").value, 10) || 100,
     qtEnd: parseInt(document.getElementById("cfgQtEnd").value, 10) || 152
   };
-  saveState();
-  renderAdmin();
+  saveState(); renderAdmin();
   showToast("Đã lưu cấu hình nguồn Google Sheets!");
 });
 
 function copyAppsScriptCode() {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(APPS_SCRIPT_CODE).then(() => showToast("Đã sao chép mã GoogleAppsScript_Sync.gs! Dán vào script.google.com để triển khai."));
+    navigator.clipboard.writeText(APPS_SCRIPT_CODE).then(() => showToast("Đã sao chép mã Apps Script v3! Dán đè vào script.google.com và cập nhật Phiên bản mới."));
   } else {
-    prompt("Sao chép mã Apps Script:", APPS_SCRIPT_CODE);
+    prompt("Sao chép mã Apps Script v3:", APPS_SCRIPT_CODE);
   }
 }
 
@@ -2053,7 +2447,6 @@ function importExcelFile() {
         const allRows = XLSX.utils.sheet_to_json(wb.Sheets[gnSheetName], { header: 1, raw: true });
         let start = Math.max(1, Number(state.sheetCfg.gnStart) || 144);
         let end = Number(state.sheetCfg.gnEnd) || 185;
-        // Auto-locate Binh Minh row if row indices shifted
         const foundIdx = allRows.findIndex(r => r && r[1] && String(r[1]).toLowerCase().includes("ban quản lý dự án khu vực bình minh"));
         if (foundIdx >= 0) { start = foundIdx + 1; end = Math.min(allRows.length, foundIdx + 48); }
         const parsed = parseGnRowsFromSheet(allRows.slice(start - 1, end), start);
@@ -2072,9 +2465,7 @@ function importExcelFile() {
       const now = new Date();
       const dStr = `${String(now.getDate()).padStart(2,"0")}/${String(now.getMonth()+1).padStart(2,"0")}/${now.getFullYear()}`;
       state.syncMeta = { reportDate: dStr, syncedAt: `${dStr} (Nhập từ Excel)`, mode: "live" };
-      recordDailySnapshot();
-      saveState();
-      refreshCurrentView();
+      recordDailySnapshot(); saveState(); refreshCurrentView();
       showToast("Đã cập nhật thành công! " + updatedMsg.join(" · "));
     } catch (err) {
       showToast("Lỗi đọc file Excel: " + err.message);
@@ -2086,12 +2477,12 @@ function importExcelFile() {
 function openUserModal(editUsername) {
   const existing = editUsername ? state.users.find(u => u.username === editUsername) : null;
   const allSources = [...new Set(state.gnProjects.map(p => p.source))];
-  document.getElementById("modalTitle").textContent = existing ? `Chỉnh sửa: ${existing.username}` : "Tạo tài khoản người dùng mới";
+  document.getElementById("modalTitle").textContent = existing ? `Quản lý tài khoản: ${existing.username}` : "Tạo tài khoản người dùng mới";
   document.getElementById("modalBody").innerHTML = `
     <form id="userForm">
-      <div class="field"><label>Tên đăng nhập *</label><input id="ufUser" value="${esc(existing ? existing.username : "")}" ${existing ? "readonly style='background:#e2e8f0'" : ""} required /></div>
-      <div class="field"><label>Mật khẩu *</label><input id="ufPass" value="${esc(existing ? existing.password : "123456")}" required /></div>
-      <div class="field"><label>Họ tên hiển thị *</label><input id="ufName" value="${esc(existing ? existing.fullName : "")}" required /></div>
+      <div class="field"><label>Tên đăng nhập *</label><input id="ufUser" value="${esc(existing ? existing.username : "")}" ${existing ? "readonly style='background:#e2e8f0'" : ""} placeholder="VD: anhthu, danh..." required /></div>
+      <div class="field"><label>Mật khẩu đăng nhập *</label><input id="ufPass" type="text" value="${esc(existing ? existing.password : "")}" placeholder="Nhập mật khẩu Boss Nhân muốn cấp" required /></div>
+      <div class="field"><label>Họ tên hiển thị *</label><input id="ufName" value="${esc(existing ? existing.fullName : "")}" placeholder="VD: Phạm Nguyễn Anh Thư" required /></div>
       <div class="field">
         <label>Vai trò</label>
         <select id="ufRole" ${existing && existing.username === "bossnhan" ? "disabled" : ""}>
@@ -2111,11 +2502,14 @@ function openUserModal(editUsername) {
         <input type="checkbox" id="ufPropose" style="width:auto;" ${existing ? (existing.canPropose ? "checked" : "") : ""} />
         <label for="ufPropose" style="margin:0;">Cho phép gửi Đề xuất chỉnh sửa nội dung</label>
       </div>
-      <button class="btn-primary" type="submit">Lưu tài khoản</button>
+      <div style="display:flex;gap:8px;">
+        <button id="btnSaveUser" class="btn-primary" type="submit">💾 Lưu tài khoản &amp; Mật khẩu</button>
+        ${existing && existing.username !== "bossnhan" ? `<button type="button" class="btn-sm red" onclick="deleteUser('${esc(existing.username).replace(/'/g, "\\'")}')">Xóa</button>` : ""}
+      </div>
     </form>
   `;
   document.getElementById("ufRole").onchange = (e) => { document.getElementById("ufPropose").checked = (e.target.value !== "viewer"); };
-  document.getElementById("userForm").onsubmit = (e) => {
+  document.getElementById("userForm").onsubmit = async (e) => {
     e.preventDefault();
     const uname = document.getElementById("ufUser").value.trim();
     const pass = document.getElementById("ufPass").value.trim();
@@ -2124,6 +2518,8 @@ function openUserModal(editUsername) {
     const scope = document.getElementById("ufScope").value;
     const canPropose = role === "admin" ? true : document.getElementById("ufPropose").checked;
     const roleLabel = role === "admin" ? "Quản trị viên" : role === "leader" ? "Lãnh đạo" : "Chỉ xem";
+
+    if (!pass) { showToast("Mật khẩu không được để trống!"); return; }
     if (existing) {
       existing.password = pass; existing.fullName = fname;
       if (existing.username !== "bossnhan") existing.role = role;
@@ -2132,16 +2528,33 @@ function openUserModal(editUsername) {
       if (state.users.some(u => u.username.toLowerCase() === uname.toLowerCase())) { showToast("Tên đăng nhập đã tồn tại!"); return; }
       state.users.push({ username: uname, password: pass, fullName: fname, role, roleLabel, canPropose, allowedSources: [scope], active: true });
     }
-    saveState(); closeModal(); renderAdmin(); showToast("Đã lưu tài khoản!");
+
+    const btn = document.getElementById("btnSaveUser");
+    btn.disabled = true; btn.textContent = "⏳ Đang lưu...";
+    const res = await persistUsersToCloud();
+    closeModal(); renderAdmin();
+    if (res.synced) showToast("Đã lưu & đồng bộ mật khẩu lên Cloud cho mọi điện thoại!");
+    else if (res.needV3) showToast("Đã lưu trên máy này! Cập nhật Apps Script v3 để đồng bộ sang máy khác.");
+    else showToast("Đã lưu cục bộ" + (res.error ? ` (Cloud: ${res.error})` : "."));
   };
   openModal();
 }
 
-function toggleUserActive(uname) {
+async function toggleUserActive(uname) {
   const u = state.users.find(x => x.username === uname);
   if (!u) return;
-  u.active = !u.active; saveState(); renderAdmin();
-  showToast(u.active ? `Đã mở khóa ${uname}` : `Đã khóa ${uname}`);
+  u.active = !u.active;
+  const res = await persistUsersToCloud();
+  renderAdmin();
+  showToast((u.active ? `Đã mở khóa ${uname}` : `Đã khóa ${uname}`) + (res.synced ? " (Đã đồng bộ Cloud)" : ""));
+}
+
+async function deleteUser(uname) {
+  if (!confirm(`Xóa vĩnh viễn tài khoản "${uname}"?`)) return;
+  state.users = state.users.filter(u => u.username !== uname);
+  const res = await persistUsersToCloud();
+  closeModal(); renderAdmin();
+  showToast(`Đã xóa tài khoản ${uname}` + (res.synced ? " (Đã đồng bộ Cloud)" : ""));
 }
 
 function exportJsonBackup() {
@@ -2153,18 +2566,22 @@ function exportJsonBackup() {
 }
 
 function resetAllData() {
-  if (!confirm("Khôi phục toàn bộ dữ liệu gốc (Giải ngân + Quyết toán DAHT) và tài khoản mặc định?")) return;
-  Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+  if (!confirm("Khôi phục toàn bộ số liệu gốc (Giải ngân + Quyết toán DAHT) trên máy này?")) return;
+  localStorage.removeItem(STORAGE_KEYS.gn);
+  localStorage.removeItem(STORAGE_KEYS.qt);
+  localStorage.removeItem(STORAGE_KEYS.proposals);
+  localStorage.removeItem(STORAGE_KEYS.syncMeta);
   loadState();
-  state.currentUser = state.users[0];
-  localStorage.setItem(STORAGE_KEYS.session, state.currentUser.username);
-  enterApp();
-  showToast("Đã khôi phục dữ liệu gốc!");
+  refreshCurrentView();
+  showToast("Đã khôi phục số liệu gốc!");
 }
 
-// Copy combined daily report (Giải ngân + Quyết toán DAHT)
+// Copy combined daily report (Separated KH 2026 & KD 2025 + QTDAHT)
 function copyDailyReport() {
-  const m = computeGnMetrics(getFilteredGnProjects());
+  const scoped = getScopedGnProjects();
+  const mAll = computeGnMetrics(scoped, "ALL");
+  const m26 = computeGnMetrics(scoped.filter(p => p.kh_2026 > 0 || p.gn_2026 > 0), "2026");
+  const m25 = computeGnMetrics(scoped.filter(p => p.kh_2025kd > 0 || p.gn_2025kd > 0), "2025kd");
   const qtTot = state.qtProjects.length;
   const qtApp = state.qtProjects.filter(x => x.status === "approved").length;
   const qtSub = state.qtProjects.filter(x => x.status === "submitted").length;
@@ -2176,23 +2593,24 @@ function copyDailyReport() {
     `Đơn vị: Ban Quản lý dự án khu vực Bình Minh`,
     `Cập nhật: ${state.syncMeta.syncedAt}`,
     `================================`,
-    `I. GIẢI NGÂN KẾ HOẠCH VỐN 2026 (${m.count} danh mục):`,
-    `- Tổng KH vốn 2026: ${fmtNum(m.kh, 2)} trđ (KH26: ${fmtNum(m.kh26, 2)} | KD25: ${fmtNum(m.kh25, 2)})`,
-    `- Lũy kế giải ngân: ${fmtNum(m.gn, 2)} trđ — Đạt ${fmtPct(m.rate)}`,
-    `  + So với 30/11/2026: ${m.gn - m.uoc3011 >= 0 ? "+" : ""}${fmtNum(m.gn - m.uoc3011, 2)} trđ`,
-    `- Ước giải ngân 31/12/2026: ${fmtNum(m.uoc3112, 2)} trđ (${fmtPct(m.rate3112)})`,
-    `- Ước giải ngân 31/01/2027: ${fmtNum(m.uoc3101, 2)} trđ (${fmtPct(m.rate3101)})`,
-    `- Vốn còn lại chưa GN: ${fmtNum(m.remain, 2)} trđ (hết nhiệm vụ chi: ${fmtNum(m.unspent, 2)} trđ)`,
+    `I. GIẢI NGÂN KẾ HOẠCH VỐN (${mAll.count} danh mục):`,
+    `- Tổng KH vốn: ${fmtNum(mAll.kh, 2)} trđ | Lũy kế GN: ${fmtNum(mAll.gn, 2)} trđ (${fmtPct(mAll.rate)})`,
+    `  1. Kế hoạch vốn năm 2026 (${m26.count} DA):`,
+    `     • KH vốn: ${fmtNum(m26.kh, 2)} trđ | Đã GN: ${fmtNum(m26.gn, 2)} trđ (${fmtPct(m26.rate)})`,
+    `     • Ước 31/12: ${fmtNum(m26.uoc3112, 2)} trđ (${fmtPct(m26.rate3112)}) | Không hết: ${fmtNum(m26.unspent, 2)} trđ`,
+    `  2. Kế hoạch vốn kéo dài năm 2025 (${m25.count} DA):`,
+    `     • KH vốn: ${fmtNum(m25.kh, 2)} trđ | Đã GN: ${fmtNum(m25.gn, 2)} trđ (${fmtPct(m25.rate)})`,
+    `     • Ước 31/12: ${fmtNum(m25.uoc3112, 2)} trđ (${fmtPct(m25.rate3112)}) | Không hết: ${fmtNum(m25.unspent, 2)} trđ`,
     ``,
     `II. QUYẾT TOÁN DỰ ÁN HOÀN THÀNH (${qtTot} dự án):`,
     `- Đã phê duyệt QTDAHT: ${qtApp}/${qtTot} dự án (${fmtPct(qtTot ? qtApp/qtTot*100 : 0)})`,
     `- Đã trình thẩm tra, chờ phê duyệt: ${qtSub} dự án`,
     `- Hoàn thành chưa trình thẩm tra: ${qtPen} dự án`,
-    `- Dự án có khó khăn, vướng mắc (chủ yếu GPMB): ${qtIss} dự án`
+    `- Dự án có vướng mắc (chủ yếu GPMB): ${qtIss} dự án`
   ].join("\n");
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => showToast("Đã sao chép Báo cáo tổng hợp Giải ngân + QTDAHT!"));
+    navigator.clipboard.writeText(text).then(() => showToast("Đã sao chép Báo cáo tách riêng KH 2026 & Kéo dài 2025 + QTDAHT!"));
   } else {
     prompt("Sao chép nội dung báo cáo:", text);
   }
@@ -2203,6 +2621,8 @@ function closeModal() { document.getElementById("modalBg").classList.add("hidden
 
 // Init
 loadState();
+renderLoginAccounts();
+loadCloudAccountsForLogin();
 if (state.currentUser) enterApp();
 </script>
 </body>
