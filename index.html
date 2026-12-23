@@ -431,7 +431,7 @@
       <div class="sub">UBND TỈNH VĨNH LONG</div>
       <h1>BAN QUẢN LÝ DỰ ÁN KHU VỰC BÌNH MINH</h1>
       <div class="desc">Theo dõi Giải ngân KHV 2026 · Vốn kéo dài 2025 &amp; Quyết toán DAHT</div>
-      <div class="login-badge"><span class="dot"></span> <span id="loginAuthBadge">Phiên bản v4.5 · Báo cáo Word/Excel &amp; Lưu trữ ngày</span></div>
+      <div class="login-badge"><span class="dot"></span> <span id="loginAuthBadge">Phiên bản v4.6 · Báo cáo Word/Excel &amp; Lưu trữ ngày</span></div>
     </div>
 
     <div class="login-card">
@@ -1432,7 +1432,7 @@ async function loadCloudAccountsForLogin() {
       localStorage.setItem(STORAGE_KEYS.publicAccounts, JSON.stringify(data.accounts));
       renderLoginAccounts();
       const badge = document.getElementById("loginAuthBadge");
-      if (badge) badge.textContent = "🔒 Phiên bản v4.5 · Mật khẩu Cloud & Báo cáo Word/Excel";
+      if (badge) badge.textContent = "🔒 Phiên bản v4.6 · Mật khẩu Cloud & Báo cáo Word/Excel";
     }
   } catch (e) {}
 }
@@ -2625,60 +2625,68 @@ function exportReportToWord(dateKey, gnList, qtList, wantGn, wantQt) {
 
     sectionsHtml += `
       <p style="font-weight:bold;margin:10pt 0 4pt 0;">${toRoman(romanIdx++)}. TÌNH HÌNH GIẢI NGÂN KẾ HOẠCH VỐN (ĐVT: triệu đồng)</p>
-      <p style="text-indent:1cm;margin:3pt 0;text-align:justify;">Tổng số danh mục dự án theo dõi: <b>${mAll.count}</b> danh mục (gồm ${m26.count} danh mục thuộc Kế hoạch vốn năm 2026 và ${m25.count} danh mục thuộc Kế hoạch vốn kéo dài năm 2025). Tổng kế hoạch vốn được giao là <b>${fmtNum(mAll.kh, 2)}</b> triệu đồng; lũy kế giải ngân đến ngày ${displayDate} đạt <b>${fmtNum(mAll.gn, 2)}</b> triệu đồng, đạt tỷ lệ <b>${fmtPct(mAll.rate)}</b> kế hoạch.</p>
+      <p style="text-indent:1.0cm;margin:3pt 0;text-align:justify;">Tổng số danh mục dự án theo dõi: <b>${mAll.count}</b> danh mục (gồm ${m26.count} danh mục thuộc Kế hoạch vốn năm 2026 và ${m25.count} danh mục thuộc Kế hoạch vốn kéo dài năm 2025). Tổng kế hoạch vốn được giao là <b>${fmtNum(mAll.kh, 2)}</b> triệu đồng; lũy kế giải ngân đến ngày ${displayDate} đạt <b>${fmtNum(mAll.gn, 2)}</b> triệu đồng, đạt tỷ lệ <b>${fmtPct(mAll.rate)}</b> kế hoạch.</p>
 
       <p style="font-weight:bold;margin:6pt 0 4pt 0;">1. Bảng tổng hợp tách theo loại kế hoạch vốn</p>
       <table class="data-tbl">
-        <tr>
-          <th style="width:30%;">Loại kế hoạch vốn</th>
-          <th style="width:10%;">Số DA</th>
-          <th style="width:15%;">Kế hoạch vốn</th>
-          <th style="width:15%;">Lũy kế giải ngân</th>
-          <th style="width:10%;">Tỷ lệ</th>
-          <th style="width:12%;">Ước 31/12</th>
-          <th style="width:8%;">Không hết</th>
-        </tr>
-        <tr>
-          <td>Kế hoạch vốn năm 2026</td>
-          <td style="text-align:center;">${m26.count}</td>
-          <td style="text-align:right;">${fmtNum(m26.kh, 2)}</td>
-          <td style="text-align:right;">${fmtNum(m26.gn, 2)}</td>
-          <td style="text-align:right;">${fmtPct(m26.rate)}</td>
-          <td style="text-align:right;">${fmtNum(m26.uoc3112, 2)}</td>
-          <td style="text-align:right;">${fmtNum(m26.unspent, 2)}</td>
-        </tr>
-        <tr>
-          <td>Kế hoạch vốn kéo dài năm 2025</td>
-          <td style="text-align:center;">${m25.count}</td>
-          <td style="text-align:right;">${fmtNum(m25.kh, 2)}</td>
-          <td style="text-align:right;">${fmtNum(m25.gn, 2)}</td>
-          <td style="text-align:right;">${fmtPct(m25.rate)}</td>
-          <td style="text-align:right;">${fmtNum(m25.uoc3112, 2)}</td>
-          <td style="text-align:right;">${fmtNum(m25.unspent, 2)}</td>
-        </tr>
-        <tr style="font-weight:bold;">
-          <td>Tổng cộng</td>
-          <td style="text-align:center;">${mAll.count}</td>
-          <td style="text-align:right;">${fmtNum(mAll.kh, 2)}</td>
-          <td style="text-align:right;">${fmtNum(mAll.gn, 2)}</td>
-          <td style="text-align:right;">${fmtPct(mAll.rate)}</td>
-          <td style="text-align:right;">${fmtNum(mAll.uoc3112, 2)}</td>
-          <td style="text-align:right;">${fmtNum(mAll.unspent, 2)}</td>
-        </tr>
+        <thead>
+          <tr>
+            <th style="width:28%;">Loại kế hoạch vốn</th>
+            <th style="width:8%;">Số DA</th>
+            <th style="width:14%;">Kế hoạch vốn</th>
+            <th style="width:15%;">Lũy kế giải ngân</th>
+            <th style="width:10%;">Tỷ lệ</th>
+            <th style="width:13%;">Ước 31/12</th>
+            <th style="width:12%;">Không hết</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Kế hoạch vốn năm 2026</td>
+            <td style="text-align:center;">${m26.count}</td>
+            <td style="text-align:right;">${fmtNum(m26.kh, 2)}</td>
+            <td style="text-align:right;">${fmtNum(m26.gn, 2)}</td>
+            <td style="text-align:right;">${fmtPct(m26.rate)}</td>
+            <td style="text-align:right;">${fmtNum(m26.uoc3112, 2)}</td>
+            <td style="text-align:right;">${fmtNum(m26.unspent, 2)}</td>
+          </tr>
+          <tr>
+            <td>Kế hoạch vốn kéo dài năm 2025</td>
+            <td style="text-align:center;">${m25.count}</td>
+            <td style="text-align:right;">${fmtNum(m25.kh, 2)}</td>
+            <td style="text-align:right;">${fmtNum(m25.gn, 2)}</td>
+            <td style="text-align:right;">${fmtPct(m25.rate)}</td>
+            <td style="text-align:right;">${fmtNum(m25.uoc3112, 2)}</td>
+            <td style="text-align:right;">${fmtNum(m25.unspent, 2)}</td>
+          </tr>
+          <tr style="font-weight:bold;">
+            <td><b>Tổng cộng</b></td>
+            <td style="text-align:center;"><b>${mAll.count}</b></td>
+            <td style="text-align:right;"><b>${fmtNum(mAll.kh, 2)}</b></td>
+            <td style="text-align:right;"><b>${fmtNum(mAll.gn, 2)}</b></td>
+            <td style="text-align:right;"><b>${fmtPct(mAll.rate)}</b></td>
+            <td style="text-align:right;"><b>${fmtNum(mAll.uoc3112, 2)}</b></td>
+            <td style="text-align:right;"><b>${fmtNum(mAll.unspent, 2)}</b></td>
+          </tr>
+        </tbody>
       </table>
 
       <p style="font-weight:bold;margin:8pt 0 4pt 0;">2. Chi tiết giải ngân theo danh mục dự án</p>
       <table class="data-tbl">
-        <tr>
-          <th style="width:6%;">STT</th>
-          <th style="width:36%;">Tên dự án</th>
-          <th style="width:12%;">Loại vốn</th>
-          <th style="width:12%;">KH vốn</th>
-          <th style="width:12%;">Đã giải ngân</th>
-          <th style="width:9%;">Tỷ lệ</th>
-          <th style="width:13%;">Ước 31/12</th>
-        </tr>
-        ${gnRowsHtml}
+        <thead>
+          <tr>
+            <th style="width:6%;">STT</th>
+            <th style="width:36%;">Tên dự án</th>
+            <th style="width:12%;">Loại vốn</th>
+            <th style="width:12%;">KH vốn</th>
+            <th style="width:12%;">Đã giải ngân</th>
+            <th style="width:9%;">Tỷ lệ</th>
+            <th style="width:13%;">Ước 31/12</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${gnRowsHtml}
+        </tbody>
       </table>
     `;
   }
@@ -2700,91 +2708,145 @@ function exportReportToWord(dateKey, gnList, qtList, wantGn, wantQt) {
 
     sectionsHtml += `
       <p style="font-weight:bold;margin:12pt 0 4pt 0;">${toRoman(romanIdx++)}. CÔNG TÁC QUYẾT TOÁN DỰ ÁN HOÀN THÀNH</p>
-      <p style="text-indent:1cm;margin:3pt 0;text-align:justify;">Tổng số dự án thuộc diện theo dõi quyết toán dự án hoàn thành: <b>${qtTot}</b> dự án. Trong đó: đã phê duyệt quyết toán <b>${qtApp.length}</b> dự án (đạt <b>${fmtPct(qtTot ? qtApp.length / qtTot * 100 : 0)}</b>); đã trình thẩm tra, chờ phê duyệt <b>${qtSub.length}</b> dự án; đã hoàn thành nhưng chưa trình thẩm tra, phê duyệt <b>${qtPen.length}</b> dự án; số dự án còn khó khăn, vướng mắc là <b>${qtIss.length}</b> dự án.</p>
+      <p style="text-indent:1.0cm;margin:3pt 0;text-align:justify;">Tổng số dự án thuộc diện theo dõi quyết toán dự án hoàn thành: <b>${qtTot}</b> dự án. Trong đó: đã phê duyệt quyết toán <b>${qtApp.length}</b> dự án (đạt <b>${fmtPct(qtTot ? qtApp.length / qtTot * 100 : 0)}</b>); đã trình thẩm tra, chờ phê duyệt <b>${qtSub.length}</b> dự án; đã hoàn thành nhưng chưa trình thẩm tra, phê duyệt <b>${qtPen.length}</b> dự án; số dự án còn khó khăn, vướng mắc là <b>${qtIss.length}</b> dự án.</p>
 
       <table class="data-tbl" style="margin-bottom:8pt;">
-        <tr>
-          <th style="width:55%;">Nội dung tình hình QTDAHT</th>
-          <th style="width:20%;">Số lượng (dự án)</th>
-          <th style="width:25%;">Tỷ lệ (%)</th>
-        </tr>
-        <tr><td>Đã phê duyệt quyết toán dự án hoàn thành</td><td style="text-align:center;">${qtApp.length}</td><td style="text-align:right;">${fmtPct(qtTot ? qtApp.length / qtTot * 100 : 0)}</td></tr>
-        <tr><td>Đã trình thẩm tra, phê duyệt QTDAHT (chờ phê duyệt)</td><td style="text-align:center;">${qtSub.length}</td><td style="text-align:right;">${fmtPct(qtTot ? qtSub.length / qtTot * 100 : 0)}</td></tr>
-        <tr><td>Đã hoàn thành nhưng chưa trình thẩm tra, phê duyệt</td><td style="text-align:center;">${qtPen.length}</td><td style="text-align:right;">${fmtPct(qtTot ? qtPen.length / qtTot * 100 : 0)}</td></tr>
-        <tr style="font-weight:bold;"><td>Tổng cộng danh mục theo dõi</td><td style="text-align:center;">${qtTot}</td><td style="text-align:right;">100,00%</td></tr>
+        <thead>
+          <tr>
+            <th style="width:55%;">Nội dung tình hình QTDAHT</th>
+            <th style="width:20%;">Số lượng (dự án)</th>
+            <th style="width:25%;">Tỷ lệ (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Đã phê duyệt quyết toán dự án hoàn thành</td><td style="text-align:center;">${qtApp.length}</td><td style="text-align:right;">${fmtPct(qtTot ? qtApp.length / qtTot * 100 : 0)}</td></tr>
+          <tr><td>Đã trình thẩm tra, phê duyệt QTDAHT (chờ phê duyệt)</td><td style="text-align:center;">${qtSub.length}</td><td style="text-align:right;">${fmtPct(qtTot ? qtSub.length / qtTot * 100 : 0)}</td></tr>
+          <tr><td>Đã hoàn thành nhưng chưa trình thẩm tra, phê duyệt</td><td style="text-align:center;">${qtPen.length}</td><td style="text-align:right;">${fmtPct(qtTot ? qtPen.length / qtTot * 100 : 0)}</td></tr>
+          <tr style="font-weight:bold;"><td><b>Tổng cộng danh mục theo dõi</b></td><td style="text-align:center;"><b>${qtTot}</b></td><td style="text-align:right;"><b>100,00%</b></td></tr>
+        </tbody>
       </table>
 
       <p style="font-weight:bold;margin:6pt 0 4pt 0;">Danh mục chi tiết các dự án quyết toán hoàn thành</p>
       <table class="data-tbl">
-        <tr>
-          <th style="width:6%;">STT</th>
-          <th style="width:41%;">Tên dự án</th>
-          <th style="width:16%;">Trạng thái</th>
-          <th style="width:19%;">Số QĐ / Tờ trình</th>
-          <th style="width:18%;">Vướng mắc / Ghi chú</th>
-        </tr>
-        ${buildQtRows(qtApp, "Đã phê duyệt")}
-        ${buildQtRows(qtSub, "Đã trình thẩm tra")}
-        ${buildQtRows(qtPen, "Chưa trình QT")}
+        <thead>
+          <tr>
+            <th style="width:6%;">STT</th>
+            <th style="width:41%;">Tên dự án</th>
+            <th style="width:16%;">Trạng thái</th>
+            <th style="width:19%;">Số QĐ / Tờ trình</th>
+            <th style="width:18%;">Vướng mắc / Ghi chú</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${buildQtRows(qtApp, "Đã phê duyệt")}
+          ${buildQtRows(qtSub, "Đã trình thẩm tra")}
+          ${buildQtRows(qtPen, "Chưa trình QT")}
+        </tbody>
       </table>
     `;
   }
 
-  const wordHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+  const wordHtml = `<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
 <head>
   <meta charset="utf-8" />
   <title>Báo cáo Ban QLDA khu vực Bình Minh</title>
+  <!--[if gte mso 9]><xml>
+    <w:WordDocument>
+      <w:View>Print</w:View>
+      <w:Zoom>100</w:Zoom>
+      <w:DoNotOptimizeForBrowser/>
+    </w:WordDocument>
+  </xml><![endif]-->
   <style>
-    @page Section1 { size: 21.0cm 29.7cm; margin: 2.0cm 1.5cm 2.0cm 3.0cm; mso-header-margin: 1.0cm; mso-footer-margin: 1.0cm; }
-    div.Section1 { page: Section1; }
-    body, p, td, th, div { font-family: "Times New Roman", serif; font-size: 13pt; color: #000000; line-height: 1.25; }
+    @page WordSection1 {
+      size: 21.0cm 29.7cm;
+      margin: 2.0cm 1.5cm 2.0cm 3.0cm;
+      mso-header-margin: 1.0cm;
+      mso-footer-margin: 1.0cm;
+      mso-title-page: yes;
+      mso-paper-source: 0;
+    }
+    div.WordSection1 { page: WordSection1; }
+    body, p, td, th, div {
+      font-family: "Times New Roman", serif;
+      font-size: 13pt;
+      color: #000000;
+      line-height: 1.25;
+    }
+    p.hdr-line { margin: 0; padding: 0; text-align: center; color: #000000; }
     table.hdr-tbl { width: 100%; border-collapse: collapse; border: none; margin-bottom: 10pt; }
     table.hdr-tbl td { border: none; vertical-align: top; text-align: center; padding: 0; }
+    table.rule-tbl { margin: 0 auto; border-collapse: collapse; border: none; }
+    table.rule-tbl td { border: none; border-bottom: 1.0pt solid #000000; height: 4pt; font-size: 1pt; line-height: 1pt; padding: 0; }
     table.data-tbl { width: 100%; border-collapse: collapse; margin-top: 4pt; }
-    table.data-tbl th, table.data-tbl td { border: 0.5pt solid #000000; padding: 4pt 5pt; font-size: 11pt; color: #000000; background: #ffffff; }
+    table.data-tbl thead { display: table-header-group; }
+    table.data-tbl tr { page-break-inside: avoid; }
+    table.data-tbl th, table.data-tbl td {
+      border: 0.5pt solid #000000;
+      padding: 4pt 5pt;
+      font-size: 11pt;
+      color: #000000;
+      background: #ffffff;
+      vertical-align: middle;
+    }
     table.data-tbl th { font-weight: bold; text-align: center; }
+    table.sig-tbl { width: 100%; border-collapse: collapse; border: none; margin-top: 16pt; page-break-inside: avoid; }
+    table.sig-tbl td { border: none; vertical-align: top; padding: 0; }
   </style>
 </head>
 <body>
-<div class="Section1">
-  <table class="hdr-tbl">
+<div class="WordSection1">
+  <table class="hdr-tbl" border="0" cellspacing="0" cellpadding="0">
     <tr>
-      <td style="width:43%;">
-        <div style="font-size:12pt;">UBND TỈNH VĨNH LONG</div>
-        <div style="font-size:12pt;font-weight:bold;">BAN QUẢN LÝ DỰ ÁN</div>
-        <div style="font-size:12pt;font-weight:bold;">KHU VỰC BÌNH MINH</div>
-        <div style="font-size:12pt;">________________</div>
-        <div style="font-size:12pt;margin-top:4pt;">Số: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/BC-BQLDA</div>
+      <td style="width:39.4%;">
+        <p class="hdr-line" style="font-size:13pt;">BAN QUẢN LÝ DỰ ÁN DD&amp;CN</p>
+        <p class="hdr-line" style="font-size:13pt;">TỈNH VĨNH LONG</p>
+        <p class="hdr-line" style="font-size:13pt;font-weight:bold;">BAN QUẢN LÝ DỰ ÁN</p>
+        <p class="hdr-line" style="font-size:13pt;font-weight:bold;">KHU VỰC BÌNH MINH</p>
+        <table class="rule-tbl" align="center" border="0" cellspacing="0" cellpadding="0" style="width:80pt;margin-top:2pt;">
+          <tr><td>&nbsp;</td></tr>
+        </table>
       </td>
-      <td style="width:57%;">
-        <div style="font-size:12pt;font-weight:bold;">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
-        <div style="font-size:13pt;font-weight:bold;">Độc lập - Tự do - Hạnh phúc</div>
-        <div style="font-size:12pt;">________________________</div>
-        <div style="font-size:12pt;font-style:italic;margin-top:4pt;">Vĩnh Long, ngày ${dd} tháng ${mm} năm ${yyyy}</div>
+      <td style="width:60.6%;">
+        <p class="hdr-line" style="font-size:12pt;font-weight:bold;">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
+        <p class="hdr-line" style="font-size:13pt;font-weight:bold;">Độc lập - Tự do - Hạnh phúc</p>
+        <table class="rule-tbl" align="center" border="0" cellspacing="0" cellpadding="0" style="width:157pt;margin-top:2pt;">
+          <tr><td>&nbsp;</td></tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td style="width:39.4%;padding-top:10pt;">
+        <p class="hdr-line" style="font-size:12pt;">Số: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/BC-BQLDA</p>
+      </td>
+      <td style="width:60.6%;padding-top:10pt;">
+        <p class="hdr-line" style="font-size:12pt;font-style:italic;">Bình Minh, ngày ${dd} tháng ${mm} năm ${yyyy}</p>
       </td>
     </tr>
   </table>
 
   <div style="text-align:center;margin:10pt 0 12pt 0;">
-    <div style="font-size:14pt;font-weight:bold;">BÁO CÁO</div>
-    <div style="font-size:13pt;font-weight:bold;margin-top:3pt;">${esc(subtitle)}</div>
-    <div style="font-size:12pt;font-style:italic;margin-top:2pt;">(Số liệu lưu trữ tính đến ngày ${displayDate})</div>
+    <p style="margin:0;text-align:center;font-size:14pt;font-weight:bold;">BÁO CÁO</p>
+    <p style="margin:3pt 0 0 0;text-align:center;font-size:13pt;font-weight:bold;">${esc(subtitle)}</p>
+    <p style="margin:2pt 0 0 0;text-align:center;font-size:12pt;font-style:italic;">(Số liệu lưu trữ tính đến ngày ${displayDate})</p>
   </div>
 
   ${sectionsHtml}
 
-  <table class="hdr-tbl" style="margin-top:18pt;">
+  <table class="sig-tbl" border="0" cellspacing="0" cellpadding="0">
     <tr>
-      <td style="width:48%;text-align:left;font-size:11pt;">
-        <div style="font-weight:bold;font-style:italic;">Nơi nhận:</div>
-        <div>- Ban Giám đốc (để báo cáo);</div>
-        <div>- Các bộ phận chuyên môn;</div>
-        <div>- Lưu: VT, QLDA.</div>
+      <td style="width:48%;text-align:left;">
+        <p style="margin:0;font-size:12pt;font-weight:bold;font-style:italic;">Nơi nhận:</p>
+        <p style="margin:0;font-size:11pt;">- Ban Giám đốc (để báo cáo);</p>
+        <p style="margin:0;font-size:11pt;">- Các bộ phận chuyên môn;</p>
+        <p style="margin:0;font-size:11pt;">- Lưu: VT, QLDA.</p>
       </td>
       <td style="width:52%;text-align:center;">
-        <div style="font-size:13pt;font-weight:bold;">PHÓ GIÁM ĐỐC PHỤ TRÁCH</div>
-        <div style="height:56pt;"></div>
-        <div style="font-size:13pt;font-weight:bold;">Nguyễn Văn Nhi</div>
+        <p style="margin:0;text-align:center;font-size:13pt;font-weight:bold;">PHÓ GIÁM ĐỐC PHỤ TRÁCH</p>
+        <p style="margin:0;text-align:center;font-size:13pt;">&nbsp;</p>
+        <p style="margin:0;text-align:center;font-size:13pt;">&nbsp;</p>
+        <p style="margin:0;text-align:center;font-size:13pt;">&nbsp;</p>
+        <p style="margin:0;text-align:center;font-size:13pt;font-weight:bold;">Nguyễn Văn Nhi</p>
       </td>
     </tr>
   </table>
