@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>QLDA Bình Minh - Giải ngân & Quyết toán 2026</title>
+  <meta name="description" content="Theo dõi Giải ngân KHV 2026 và Quyết toán Dự án hoàn thành — Ban QLDA khu vực Bình Minh" />
+  <meta name="theme-color" content="#0f2952" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="QLDA Bình Minh" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --navy: #0f2952;
+      --navy-dark: #091a38;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --gold: #f59e0b;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg); color: var(--text);
+      min-height: 100%; overflow-x: hidden;
+    }
+    .hidden { display: none !important; }
+
+    /* Install Banner */
+    #installBanner {
+      background: linear-gradient(90deg, #0b2247, #1e40af);
+      color: #fff; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+    #installBanner button.btn-install {
+      background: #facc15; color: #0f172a; border: none; border-radius: 8px;
+      padding: 7px 12px; font-weight: 700; font-size: 12px; cursor: pointer; white-space: nowrap;
+    }
+
+    /* LOGIN SCREEN */
+    #loginScreen {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #091a38 0%, #0f2952 45%, #1d4ed8 100%);
+      padding: calc(24px + var(--safe-top)) 16px 32px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .login-brand { text-align: center; color: #fff; margin-bottom: 18px; }
+    .login-logo {
+      width: 68px; height: 68px; border-radius: 18px;
+      margin: 0 auto 10px; overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      border: 2px solid rgba(250, 204, 21, 0.7);
+      background: #0f2952;
+    }
+    .login-logo img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .login-brand .sub { font-size: 11px; letter-spacing: 0.8px; opacity: 0.82; text-transform: uppercase; }
+    .login-brand h1 { font-size: 18px; margin: 4px 0 4px; font-weight: 800; line-height: 1.3; }
+    .login-brand .desc { font-size: 12.5px; opacity: 0.9; }
+    .login-badge {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+      background: rgba(255,255,255,0.12); padding: 4px 10px; border-radius: 20px;
+      font-size: 11px; color: #dbeafe;
+    }
+    .login-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
+
+    .login-card {
+      width: 100%; max-width: 400px; background: #fff;
+      border-radius: 20px; padding: 22px 20px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.28);
+    }
+    .login-card h2 { margin: 0 0 14px; font-size: 17px; color: var(--navy); }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 13.5px; outline: none; background: #f8fafc;
+      font-family: inherit;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue); background: #fff; }
+    .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-primary {
+      width: 100%; padding: 11px 12px; border: none; border-radius: 11px;
+      background: linear-gradient(90deg, var(--navy), var(--blue));
+      color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .btn-primary:active { transform: scale(0.99); }
+    .login-error {
+      background: var(--red-soft); color: var(--red); padding: 9px 12px;
+      border-radius: 9px; font-size: 12.5px; margin-bottom: 12px; font-weight: 600;
+    }
+    .quick-title {
+      margin: 16px 0 9px; text-align: center; font-size: 11px; font-weight: 700;
+      color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase;
+    }
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .quick-btn {
+      border: 1.5px solid var(--border); background: #f8fafc; border-radius: 11px;
+      padding: 9px 6px; text-align: center; cursor: pointer;
+    }
+    .quick-btn strong { display: block; font-size: 12px; color: var(--navy); }
+    .quick-btn span { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .quick-btn:hover { border-color: var(--blue); background: var(--blue-soft); }
+
+    /* APP SHELL */
+    #appShell {
+      max-width: 720px; margin: 0 auto; min-height: 100vh;
+      background: var(--bg); padding-bottom: calc(80px + var(--safe-bottom));
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, #1e40af);
+      color: #fff; padding: calc(11px + var(--safe-top)) 12px 11px;
+      box-shadow: 0 3px 12px rgba(15,41,82,0.2);
+    }
+    .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .topbar-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .topbar-icon { width: 36px; height: 36px; border-radius: 10px; overflow: hidden; flex-shrink: 0; border: 1.5px solid rgba(250,204,21,0.7); }
+    .topbar-icon img { width: 100%; height: 100%; display: block; }
+    .topbar-title { min-width: 0; }
+    .topbar-title h1 { margin: 0; font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-title .meta { font-size: 11px; color: #bfdbfe; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
+    .role-pill {
+      display: inline-block; padding: 1.5px 6px; border-radius: 20px; font-size: 9.5px; font-weight: 700;
+      background: rgba(250, 204, 21, 0.22); color: #fde047; border: 1px solid rgba(250,204,21,0.4);
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .icon-btn {
+      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px; padding: 6px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+      white-space: nowrap;
+    }
+    .icon-btn.syncing { opacity: 0.7; pointer-events: none; }
+
+    /* Sync Strip */
+    .sync-strip {
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 11.5px; color: var(--muted);
+    }
+    .sync-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; background: var(--green); }
+    .sync-dot.warn { background: var(--amber); }
+
+    .page { padding: 12px 12px 18px; }
+    .card {
+      background: var(--card); border-radius: var(--radius); padding: 13px;
+      margin-bottom: 12px; border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .card-title { font-size: 14px; font-weight: 800; color: var(--navy); margin: 0; }
+    .card-sub { font-size: 11.5px; color: var(--muted); }
+    .section-divider {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 14px 2px 8px; font-size: 12px; font-weight: 800; color: var(--navy);
+      text-transform: uppercase; letter-spacing: 0.4px;
+    }
+
+    /* Filter Chips */
+    .chips-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .chips-scroll::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      padding: 6px 11px; border-radius: 20px; font-size: 11.5px; font-weight: 600;
+      white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .chip.period.active { background: var(--blue); border-color: var(--blue); }
+    .chip.teal.active { background: var(--teal); border-color: var(--teal); }
+
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 12px; }
+    .kpi {
+      background: #fff; border-radius: 13px; padding: 11px 12px; border: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .kpi::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--blue); }
+    .kpi.green::before { background: var(--green); }
+    .kpi.amber::before { background: var(--amber); }
+    .kpi.red::before { background: var(--red); }
+    .kpi.navy::before { background: var(--navy); }
+    .kpi.teal::before { background: var(--teal); }
+    .kpi-label { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font-size: 19px; font-weight: 800; color: var(--text); margin: 4px 0 2px; line-height: 1.15; }
+    .kpi-sub { font-size: 11px; color: var(--muted); line-height: 1.35; }
+    .delta {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 20px; margin-top: 4px;
+    }
+    .delta.up { background: var(--green-soft); color: var(--green); }
+    .delta.down { background: var(--red-soft); color: var(--red); }
+    .delta.flat { background: #f1f5f9; color: var(--muted); }
+
+    /* Progress bar & segmented bar */
+    .pbar { height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .pbar-fill { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
+    .seg-bar { display: flex; height: 11px; border-radius: 99px; overflow: hidden; background: #e2e8f0; margin: 8px 0; gap: 1px; }
+    .seg-bar > div { height: 100%; transition: width 0.3s ease; }
+
+    /* Charts */
+    .chart-box { position: relative; height: 220px; width: 100%; }
+    .chart-box.sm { height: 195px; }
+
+    /* Project Cards */
+    .search-row { display: flex; gap: 8px; margin-bottom: 9px; }
+    .search-row input {
+      flex: 1; padding: 10px 12px; border-radius: 11px; border: 1.5px solid var(--border);
+      background: #fff; font-size: 13.5px; outline: none;
+    }
+    .proj-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 13px;
+      padding: 12px; margin-bottom: 9px; cursor: pointer;
+    }
+    .proj-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .proj-stt {
+      display: inline-block; background: var(--blue-soft); color: var(--blue);
+      font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 6px; margin-right: 5px;
+    }
+    .proj-stt.qt { background: var(--teal-soft); color: var(--teal); }
+    .proj-name { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rate-tag {
+      flex-shrink: 0; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 8px; white-space: nowrap;
+    }
+    .rate-high { background: var(--green-soft); color: var(--green); }
+    .rate-mid { background: var(--amber-soft); color: var(--amber); }
+    .rate-low { background: var(--red-soft); color: var(--red); }
+    .rate-blue { background: var(--blue-soft); color: var(--blue); }
+    .proj-meta { font-size: 11.5px; color: var(--muted); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 7px; line-height: 1.4; }
+    .proj-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 11.5px; }
+    .proj-nums span { display: block; color: var(--muted); font-size: 10.5px; }
+    .proj-nums strong { color: var(--text); font-size: 12.5px; }
+    .proj-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+
+    /* Small buttons */
+    .btn-sm {
+      border: 1.5px solid var(--border); background: #fff; color: var(--navy);
+      padding: 6px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+    }
+    .btn-sm.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-sm.teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn-sm.green { background: var(--green); color: #fff; border-color: var(--green); }
+    .btn-sm.red { background: var(--red); color: #fff; border-color: var(--red); }
+    .btn-sm.amber { background: var(--amber-soft); color: #92400e; border-color: #fcd34d; }
+
+    /* Tables */
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.8px; }
+    th, td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; color: var(--muted); font-weight: 700; font-size: 11px; }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+
+    /* Proposal card */
+    .prop-card {
+      background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--amber);
+      border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+    .prop-card.approved { border-left-color: var(--green); }
+    .prop-card.rejected { border-left-color: var(--red); }
+    .status-badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 10.5px; font-weight: 800; }
+    .st-pending { background: var(--amber-soft); color: var(--amber); }
+    .st-approved { background: var(--green-soft); color: var(--green); }
+    .st-rejected { background: var(--red-soft); color: var(--red); }
+    .diff-box {
+      background: #f8fafc; border-radius: 9px; padding: 8px 10px; margin: 8px 0; font-size: 12px;
+      border: 1px solid var(--border);
+    }
+    .diff-row { margin-bottom: 4px; }
+    .diff-old { color: var(--red); text-decoration: line-through; }
+    .diff-new { color: var(--green); font-weight: 700; }
+
+    /* Info alert */
+    .info-box {
+      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+      border-radius: 10px; padding: 10px 11px; font-size: 12px; line-height: 1.5; margin-bottom: 10px;
+    }
+    .warn-box {
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      border-radius: 10px; padding: 10px 11px; font-size: 12px; line-height: 1.5; margin-bottom: 10px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 720px; z-index: 50;
+      background: #fff; border-top: 1px solid var(--border);
+      display: flex; padding: 6px 4px calc(6px + var(--safe-bottom));
+      box-shadow: 0 -4px 15px rgba(15,23,42,0.06);
+    }
+    .nav-btn {
+      flex: 1; border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 4px 2px; font-size: 10px; font-weight: 700; cursor: pointer; position: relative;
+    }
+    .nav-btn .ico { font-size: 18px; line-height: 1; }
+    .nav-btn.active { color: var(--blue); }
+    .nav-badge {
+      position: absolute; top: 0; right: 14%; background: var(--red); color: #fff;
+      font-size: 9.5px; font-weight: 800; min-width: 16px; height: 16px; line-height: 16px;
+      border-radius: 99px; padding: 0 4px;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 100;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .modal-sheet {
+      width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
+      background: #fff; border-radius: 20px 20px 0 0; padding: 18px 16px calc(22px + var(--safe-bottom));
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-head h3 { margin: 0; font-size: 15.5px; color: var(--navy); }
+    .close-x { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 17px; cursor: pointer; }
+
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 600; z-index: 200; box-shadow: 0 8px 25px rgba(0,0,0,0.28);
+      max-width: 92%; text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Native PWA Install Banner -->
+  <div id="installBanner" class="hidden">
+    <div><strong>Cài đặt QLDA Bình Minh</strong><br><span style="opacity:.85;font-size:11.5px;">Mở toàn màn hình không thanh địa chỉ</span></div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button class="btn-install" id="btnTriggerInstall">Cài đặt ngay</button>
+      <button onclick="document.getElementById('installBanner').classList.add('hidden')" style="background:none;border:none;color:#cbd5e1;font-size:16px;cursor:pointer;">✕</button>
+    </div>
+  </div>
+
+  <!-- LOGIN SCREEN -->
+  <section id="loginScreen">
+    <div class="login-brand">
+      <div class="login-logo"><img src="./icon-192.png" alt="BM Logo" /></div>
+      <div class="sub">UBND TỈNH VĨNH LONG</div>
+      <h1>BAN QUẢN LÝ DỰ ÁN KHU VỰC BÌNH MINH</h1>
+      <div class="desc">Theo dõi Giải ngân KHV &amp; Quyết toán Dự án hoàn thành 2026</div>
+      <div class="login-badge"><span class="dot"></span> Kết nối Google Sheets · PL01 (144–185) &amp; PL 5.1 (100–152)</div>
+    </div>
+
+    <div class="login-card">
+      <h2>Đăng nhập hệ thống</h2>
+      <div id="loginError" class="login-error hidden"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label>Tên đăng nhập</label>
+          <input id="inpUser" type="text" placeholder="bossnhan / sepnhi / chuyenvien" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label>Mật khẩu</label>
+          <input id="inpPass" type="password" placeholder="••••••" autocomplete="current-password" required />
+        </div>
+        <button class="btn-primary" type="submit">Đăng nhập</button>
+      </form>
+
+      <div class="quick-title">Đăng nhập nhanh (Kiểm thử 3 vai trò)</div>
+      <div class="quick-grid">
+        <button class="quick-btn" type="button" onclick="quickLogin('bossnhan')">
+          <strong>bossnhan</strong>
+          <span>Admin toàn quyền</span>
+        </button>
+        <button class="quick-btn" type="button" onclick="quickLogin('sepnhi')">
+          <strong>sepnhi</strong>
+          <span>Lãnh đạo + Đề xuất</span>
+        </button>
+        <button class="quick-btn" type="button" onclick="quickLogin('chuyenvien')">
+          <strong>chuyenvien</strong>
+          <span>Chỉ xem KPI/Biểu đồ</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="topbar-left">
+          <div class="topbar-icon"><img src="./icon-192.png" alt="BM" /></div>
+          <div class="topbar-title">
+            <h1>Ban QLDA Khu vực Bình Minh</h1>
+            <div class="meta">
+              <span id="hdrUserName"></span>
+              <span id="hdrRolePill" class="role-pill"></span>
+            </div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="btnTopSync" class="icon-btn" onclick="syncFromGoogleSheets(true)">🔄 Đồng bộ</button>
+          <button class="icon-btn" onclick="copyDailyReport()">📋 Báo cáo</button>
+          <button class="icon-btn" onclick="logout()">Thoát</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="sync-strip">
+      <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+        <span id="syncDot" class="sync-dot"></span>
+        <span id="syncStatusText">Dữ liệu Google Sheets · Cập nhật 23/12/2026</span>
+      </div>
+      <button id="hdrInstallBtn" class="btn-sm primary hidden" style="padding:3px 8px;font-size:11px;" onclick="triggerInstall()">⬇ Cài App</button>
+    </div>
+
+    <!-- TAB 1: DASHBOARD TỔNG QUAN -->
+    <main id="tabDashboard" class="page">
+      <div class="section-divider" style="margin-top:2px;">
+        <span>I. Giải ngân Kế hoạch vốn 2026 (PL01 · Dòng 144–185)</span>
+      </div>
+      <div class="card" style="padding:11px 12px;">
+        <div style="font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;">So sánh kỳ báo cáo (Mốc hiện tại: <span id="lblReportDate">18/12/2026</span>)</div>
+        <div class="chips-scroll" id="periodChips">
+          <button class="chip period active" data-period="day" onclick="setPeriod('day')">So với Kỳ trước (16/12)</button>
+          <button class="chip period" data-period="week" onclick="setPeriod('week')">So với Tuần trước</button>
+          <button class="chip period" data-period="month" onclick="setPeriod('month')">So với Tháng trước (30/11)</button>
+        </div>
+        <div style="font-size:10.5px;font-weight:700;color:var(--muted);margin:9px 0 6px;text-transform:uppercase;">Lọc nguồn vốn &amp; nhóm dự án (KPI &amp; Biểu đồ tự tính lại)</div>
+        <div class="chips-scroll" id="sourceFilterChips"></div>
+        <div class="chips-scroll" id="subcatFilterChips" style="margin-top:6px;">
+          <button class="chip active" data-subcat="ALL" onclick="setSubcatFilter('ALL')">Tất cả nhóm</button>
+          <button class="chip" data-subcat="Dự án chuyển tiếp" onclick="setSubcatFilter('Dự án chuyển tiếp')">Dự án chuyển tiếp</button>
+          <button class="chip" data-subcat="Thanh toán, quyết toán, tất toán khối lượng hoàn thành" onclick="setSubcatFilter('Thanh toán, quyết toán, tất toán khối lượng hoàn thành')">Quyết toán hoàn thành</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Xu hướng giải ngân qua các mốc thời gian</h3>
+            <div class="card-sub">ĐVT: triệu đồng (30/11 → 16/12 → Hiện tại → Ước 31/12 &amp; 31/01/2027)</div>
+          </div>
+        </div>
+        <div class="chart-box"><canvas id="chartTimeline"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Kế hoạch vốn vs Giải ngân theo Nguồn vốn</h3>
+            <div class="card-sub">Tự động tính lại theo bộ lọc đang chọn (ĐVT: triệu đồng)</div>
+          </div>
+        </div>
+        <div class="chart-box sm"><canvas id="chartSources"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Phân nhóm tỷ lệ giải ngân dự án</h3>
+            <div class="card-sub" id="chartStatusSub">Số lượng danh mục dự án theo tiến độ</div>
+          </div>
+        </div>
+        <div class="chart-box sm"><canvas id="chartStatus"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Đối chiếu giải ngân đa kỳ</h3>
+            <div class="card-sub">So sánh giữa các mốc lịch sử và kế hoạch cuối năm</div>
+          </div>
+        </div>
+        <div class="tbl-wrap" id="compareTableWrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Dự án cần tập trung đôn đốc giải ngân</h3>
+          <span class="card-sub">Dưới 85% KH vốn</span>
+        </div>
+        <div id="focusList"></div>
+      </div>
+
+      <div class="section-divider">
+        <span>II. Quyết toán Dự án hoàn thành (PL 5.1 · Dòng 100–152)</span>
+        <button class="btn-sm teal" onclick="switchTab('qtdaht')">Xem chi tiết →</button>
+      </div>
+      <div class="card" id="dashQtSummaryCard"></div>
+    </main>
+
+    <!-- TAB 2: GIẢI NGÂN (31 DỰ ÁN) -->
+    <main id="tabDisbursement" class="page hidden">
+      <div class="search-row">
+        <input id="gnSearch" type="search" placeholder="Tìm dự án giải ngân theo tên, STT, tiến độ..." oninput="renderGnProjects()" />
+      </div>
+      <div class="chips-scroll" style="margin-bottom:9px;" id="gnStatusChips">
+        <button class="chip active" onclick="setGnStatus('ALL', this)">Tất cả</button>
+        <button class="chip" onclick="setGnStatus('LOW', this)">Dưới 80%</button>
+        <button class="chip" onclick="setGnStatus('MID', this)">80% – 99%</button>
+        <button class="chip" onclick="setGnStatus('DONE', this)">Đạt 100%</button>
+        <button class="chip" onclick="setGnStatus('UNSPENT', this)">Có vốn không hết</button>
+      </div>
+      <div id="gnCountInfo" class="card-sub" style="margin:0 0 8px 2px;font-weight:700;"></div>
+      <div id="gnProjectsList"></div>
+    </main>
+
+    <!-- TAB 3: QUYẾT TOÁN DỰ ÁN HOÀN THÀNH (48 DỰ ÁN) -->
+    <main id="tabQtdaht" class="page hidden">
+      <div class="kpi-grid" id="qtKpiGrid"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Cơ cấu tình hình Quyết toán Dự án hoàn thành</h3>
+            <div class="card-sub" id="qtChartSub">PL 5.1 Danh mục dự án QTDAHT (dòng 100–152)</div>
+          </div>
+        </div>
+        <div class="chart-box sm"><canvas id="chartQtStatus"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Tiến độ phê duyệt Quyết toán theo tháng (2026)</h3>
+            <div class="card-sub">Số Quyết định phê duyệt QTDAHT của UBND tỉnh theo từng tháng</div>
+          </div>
+        </div>
+        <div class="chart-box sm"><canvas id="chartQtMonthly"></canvas></div>
+      </div>
+
+      <div class="search-row">
+        <input id="qtSearch" type="search" placeholder="Tìm dự án QTDAHT, số QĐ, số Tờ trình, vướng mắc..." oninput="renderQtProjects()" />
+      </div>
+      <div class="chips-scroll" style="margin-bottom:9px;" id="qtFilterChips">
+        <button class="chip teal active" onclick="setQtFilter('ALL', this)">Tất cả</button>
+        <button class="chip teal" onclick="setQtFilter('approved', this)">Đã phê duyệt</button>
+        <button class="chip teal" onclick="setQtFilter('submitted', this)">Đã trình thẩm tra</button>
+        <button class="chip teal" onclick="setQtFilter('pending', this)">Chưa trình QT</button>
+        <button class="chip teal" onclick="setQtFilter('issue', this)">Có vướng mắc</button>
+      </div>
+      <div id="qtCountInfo" class="card-sub" style="margin:0 0 8px 2px;font-weight:700;"></div>
+      <div id="qtProjectsList"></div>
+    </main>
+
+    <!-- TAB 4: ĐỀ XUẤT CHỈNH SỬA (sepnhi & bossnhan ONLY) -->
+    <main id="tabProposals" class="page hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Đề xuất chỉnh sửa nội dung</h3>
+            <div class="card-sub">Áp dụng cho cả Giải ngân KHV và Quyết toán DAHT</div>
+          </div>
+        </div>
+        <div class="chips-scroll" style="margin-bottom:4px;">
+          <button class="chip active" onclick="setPropFilter('ALL', this)">Tất cả</button>
+          <button class="chip" onclick="setPropFilter('pending', this)">Chờ duyệt</button>
+          <button class="chip" onclick="setPropFilter('approved', this)">Đã duyệt</button>
+          <button class="chip" onclick="setPropFilter('rejected', this)">Từ chối</button>
+        </div>
+      </div>
+      <div id="proposalsList"></div>
+    </main>
+
+    <!-- TAB 5: QUẢN TRỊ & NGUỒN GOOGLE SHEETS (bossnhan ONLY) -->
+    <main id="tabAdmin" class="page hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Cấu hình nguồn Google Sheets trực tiếp</h3>
+            <div class="card-sub">Đọc tự động Giải ngân (dòng 144–185) &amp; QTDAHT (dòng 100–152)</div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>Trạng thái 2 link hiện tại:</strong> Cả 2 file trên Drive đang ở định dạng <code>.xlsx</code> (mở bằng Google Trang tính). Để điện thoại đồng bộ 1 chạm không bị trình duyệt chặn CORS, Boss chọn 1 trong 2 cách:
+          <br>1. <strong>Khuyên dùng (1 phút):</strong> Dán mã <code>GoogleAppsScript_Sync.gs</code> (bấm nút Sao chép bên dưới) lên <strong>script.google.com</strong> → Triển khai Web App → dán link <code>/exec</code> vào ô Cầu nối Apps Script.
+          <br>2. <strong>Hoặc:</strong> Trong Google Trang tính chọn <em>Tệp → Lưu dưới dạng Google Trang tính</em> rồi dán link mới vào 2 ô dưới.
+        </div>
+
+        <form id="sheetConfigForm">
+          <div class="field">
+            <label>Link Cầu nối Google Apps Script Web App (https://script.google.com/macros/s/.../exec)</label>
+            <input id="cfgGasUrl" type="url" placeholder="Dán link Web App từ script.google.com (tùy chọn nhưng khuyên dùng)" />
+          </div>
+
+          <div style="font-size:12px;font-weight:800;color:var(--navy);margin:10px 0 6px;">1. Nguồn Giải ngân Kế hoạch vốn</div>
+          <div class="field">
+            <label>Link Google Sheet Giải ngân</label>
+            <input id="cfgGnUrl" type="url" required />
+          </div>
+          <div class="field">
+            <label>Tên Sheet</label>
+            <input id="cfgGnSheet" type="text" required />
+          </div>
+          <div class="field-row-2">
+            <div class="field"><label>Từ dòng</label><input id="cfgGnStart" type="number" min="1" required /></div>
+            <div class="field"><label>Đến dòng</label><input id="cfgGnEnd" type="number" min="1" required /></div>
+          </div>
+
+          <div style="font-size:12px;font-weight:800;color:var(--teal);margin:10px 0 6px;">2. Nguồn Quyết toán Dự án hoàn thành</div>
+          <div class="field">
+            <label>Link Google Sheet QTDAHT</label>
+            <input id="cfgQtUrl" type="url" required />
+          </div>
+          <div class="field">
+            <label>Tên Sheet</label>
+            <input id="cfgQtSheet" type="text" required />
+          </div>
+          <div class="field-row-2">
+            <div class="field"><label>Từ dòng</label><input id="cfgQtStart" type="number" min="1" required /></div>
+            <div class="field"><label>Đến dòng</label><input id="cfgQtEnd" type="number" min="1" required /></div>
+          </div>
+
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:6px;">
+            <button class="btn-sm primary" type="submit">💾 Lưu cấu hình</button>
+            <button class="btn-sm green" type="button" onclick="syncFromGoogleSheets(true)">🔄 Đồng bộ ngay</button>
+            <button class="btn-sm amber" type="button" onclick="copyAppsScriptCode()">📋 Sao chép mã Apps Script</button>
+          </div>
+        </form>
+
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);">
+          <a id="lnkOpenGn" class="btn-sm" target="_blank" rel="noopener">🔗 Mở Sheet Giải ngân</a>
+          <a id="lnkOpenQt" class="btn-sm" target="_blank" rel="noopener">🔗 Mở Sheet QTDAHT</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Cập nhật thủ công từ file Excel (.xlsx)</h3>
+            <div class="card-sub">Tự động nhận diện Sheet "PL01 (GN KH 2026)" hoặc "PL 5.1 Danh muc du an QTDAHT"</div>
+          </div>
+        </div>
+        <input type="file" id="excelFileInput" accept=".xlsx,.xls" style="width:100%;font-size:12.5px;margin-bottom:8px;" />
+        <button class="btn-primary" type="button" onclick="importExcelFile()">📥 Đọc &amp; Cập nhật từ file Excel</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Quản lý tài khoản &amp; Phân quyền</h3>
+            <div class="card-sub">Cấp User/Mật khẩu, phạm vi nguồn vốn &amp; quyền đề xuất</div>
+          </div>
+          <button class="btn-sm primary" onclick="openUserModal()">+ Thêm User</button>
+        </div>
+        <div id="usersList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Sao lưu &amp; Khôi phục dữ liệu</h3>
+            <div class="card-sub" id="snapshotCountInfo">Lưu lịch sử mốc đồng bộ để so sánh ngày/tuần/tháng</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-sm" onclick="exportJsonBackup()">⬇ Xuất JSON sao lưu</button>
+          <button class="btn-sm red" onclick="resetAllData()">↺ Khôi phục dữ liệu gốc</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav" id="bottomNav"></nav>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modalBg" class="modal-bg hidden" onclick="if(event.target===this) closeModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="modalTitle">Chi tiết</h3>
+        <button class="close-x" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+<script>
+const DEFAULT_SHEET_CFG = {
+  gasUrl: "",
+  gnUrl: "https://docs.google.com/spreadsheets/d/1vSZwMZQtgSWj50bvBzAyPe-srmq474be/edit?gid=1219910343#gid=1219910343",
+  gnSheet: "PL01 (GN KH 2026)",
+  gnStart: 144,
+  gnEnd: 185,
+  qtUrl: "https://docs.google.com/spreadsheets/d/1nrts0x2k9X-5ld8wB1_6hVEu3gNAw5z_/edit?gid=1896705358#gid=1896705358",
+  qtSheet: "PL 5.1 Danh muc du an QTDAHT",
+  qtStart: 100,
+  qtEnd: 152
+};
+
+const APPS_SCRIPT_CODE = "/**\n * CẦU NỐI ĐỒNG BỘ GOOGLE SHEETS / EXCEL TRÊN DRIVE -> APP PWA BAN QLDA BÌNH MINH\n * Hỗ trợ đọc cả file Google Sheets gốc lẫn file .xlsx mở trên Google Sheets!\n *\n * Cách triển khai (1 phút):\n * 1. Vào https://script.google.com -> Dự án mới (New project)\n * 2. Xóa hết mã mặc định, dán toàn bộ đoạn mã này vào và bấm Lưu (Ctrl+S)\n * 3. Chọn hàm \"testSync\" ở thanh công cụ trên -> bấm Chạy (Run) để cấp quyền truy cập Drive/UrlFetch\n * 4. Bấm Triển khai (Deploy) -> Tùy chọn triển khai mới (New deployment) -> Ứng dụng web (Web app)\n *    - Thực thi với tư cách: Tôi (Me)\n *    - Người có quyền truy cập: Bất kỳ ai (Anyone)\n * 5. Sao chép URL ứng dụng web (https://script.google.com/macros/s/.../exec) dán vào mục\n *    \"Quản trị -> Nguồn Google Sheets\" trong App PWA là tự động đồng bộ trực tiếp!\n */\n\nconst DEFAULT_CFG = {\n  gnId: \"1vSZwMZQtgSWj50bvBzAyPe-srmq474be\",\n  gnGid: \"1219910343\",\n  gnSheet: \"PL01 (GN KH 2026)\",\n  gnStart: 144,\n  gnEnd: 185,\n  qtId: \"1nrts0x2k9X-5ld8wB1_6hVEu3gNAw5z_\",\n  qtGid: \"1896705358\",\n  qtSheet: \"PL 5.1 Danh muc du an QTDAHT\",\n  qtStart: 100,\n  qtEnd: 152\n};\n\nfunction doGet(e) {\n  var p = (e && e.parameter) ? e.parameter : {};\n  var cfg = {\n    gnId: p.gnId || DEFAULT_CFG.gnId,\n    gnGid: p.gnGid || DEFAULT_CFG.gnGid,\n    gnSheet: p.gnSheet || DEFAULT_CFG.gnSheet,\n    gnStart: parseInt(p.gnStart || DEFAULT_CFG.gnStart, 10),\n    gnEnd: parseInt(p.gnEnd || DEFAULT_CFG.gnEnd, 10),\n    qtId: p.qtId || DEFAULT_CFG.qtId,\n    qtGid: p.qtGid || DEFAULT_CFG.qtGid,\n    qtSheet: p.qtSheet || DEFAULT_CFG.qtSheet,\n    qtStart: parseInt(p.qtStart || DEFAULT_CFG.qtStart, 10),\n    qtEnd: parseInt(p.qtEnd || DEFAULT_CFG.qtEnd, 10)\n  };\n\n  var res = {\n    ok: true,\n    syncedAt: Utilities.formatDate(new Date(), \"Asia/Ho_Chi_Minh\", \"dd/MM/yyyy HH:mm\"),\n    gn: null,\n    qt: null,\n    errors: []\n  };\n\n  try {\n    res.gn = readRows(cfg.gnId, cfg.gnGid, cfg.gnSheet, cfg.gnStart, cfg.gnEnd, 54);\n  } catch (err) {\n    res.errors.push(\"Lỗi đọc Giải ngân: \" + err.message);\n  }\n\n  try {\n    res.qt = readRows(cfg.qtId, cfg.qtGid, cfg.qtSheet, cfg.qtStart, cfg.qtEnd, 13);\n  } catch (err) {\n    res.errors.push(\"Lỗi đọc QTDAHT: \" + err.message);\n  }\n\n  if (res.errors.length === 2) res.ok = false;\n\n  var jsonStr = JSON.stringify(res);\n  // Hỗ trợ cả JSON chuẩn lẫn JSONP callback nếu cần\n  if (p.callback) {\n    return ContentService.createTextOutput(p.callback + \"(\" + jsonStr + \");\")\n      .setMimeType(ContentService.MimeType.JAVASCRIPT);\n  }\n  return ContentService.createTextOutput(jsonStr)\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction readRows(fileId, gid, sheetName, startRow, endRow, maxCols) {\n  // Cách 1: Thử mở trực tiếp nếu là Google Sheet gốc (giữ nguyên số thập phân đầy đủ)\n  try {\n    var ss = SpreadsheetApp.openById(fileId);\n    var sh = ss.getSheetByName(sheetName);\n    if (!sh) {\n      var sheets = ss.getSheets();\n      for (var i = 0; i < sheets.length; i++) {\n        if (String(sheets[i].getSheetId()) === String(gid)) { sh = sheets[i]; break; }\n      }\n    }\n    if (sh) {\n      var lastCol = Math.min(maxCols, sh.getLastColumn() || maxCols);\n      var values = sh.getRange(startRow, 1, endRow - startRow + 1, lastCol).getValues();\n      return { mode: \"native_sheet\", startRow: startRow, endRow: endRow, rows: values };\n    }\n  } catch (e) {\n    // File là .xlsx (Office Compatibility Mode) -> chuyển sang Cách 2\n  }\n\n  // Cách 2: Xuất trực tiếp CSV theo gid (hoạt động ổn định cho cả file .xlsx trên Google Drive)\n  var url = \"https://docs.google.com/spreadsheets/d/\" + encodeURIComponent(fileId) +\n            \"/export?format=csv&gid=\" + encodeURIComponent(gid);\n  var resp = UrlFetchApp.fetch(url, {\n    headers: { Authorization: \"Bearer \" + ScriptApp.getOAuthToken() },\n    followRedirects: true,\n    muteHttpExceptions: true\n  });\n  var code = resp.getResponseCode();\n  if (code !== 200) {\n    throw new Error(\"HTTP \" + code + \" khi xuất CSV từ file \" + fileId);\n  }\n  var allRows = Utilities.parseCsv(resp.getContentText(\"UTF-8\"));\n  var sliced = allRows.slice(Math.max(0, startRow - 1), endRow);\n  return { mode: \"xlsx_csv_export\", startRow: startRow, endRow: endRow, rows: sliced };\n}\n\nfunction testSync() {\n  var out = doGet({});\n  var obj = JSON.parse(out.getContent());\n  Logger.log(\"OK: \" + obj.ok + \" | syncedAt: \" + obj.syncedAt);\n  Logger.log(\"GN rows: \" + (obj.gn ? obj.gn.rows.length : 0) + \" (\" + (obj.gn ? obj.gn.mode : \"err\") + \")\");\n  Logger.log(\"QT rows: \" + (obj.qt ? obj.qt.rows.length : 0) + \" (\" + (obj.qt ? obj.qt.mode : \"err\") + \")\");\n  if (obj.errors.length) Logger.log(\"Errors: \" + obj.errors.join(\" | \"));\n}\n";
+const DEFAULT_REPORT_DATE = "18/12/2026";
+const DEFAULT_SYNC_TIME = "23/12/2026 09:25 (Từ Google Sheets)";
+const DEFAULT_GN_PROJECTS = [{"id": "GN_149", "sheetRow": 149, "stt": "3.1", "name": "Cải tạo, sửa chữa các hạng mục phụ trợ Trụ sở UBND phường Thành Phước", "source": "Nguồn cân đối ngân sách tỉnh", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 1.0, "uoc_06_12": 0.5, "uoc_13_12": 0.5, "uoc_20_12": 0.5, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_150", "sheetRow": 150, "stt": "3.2", "name": "Cải tạo, sửa chữa các hạng mục phụ trợ trụ sở UBND xã Mỹ Hoà", "source": "Nguồn cân đối ngân sách tỉnh", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 1.0, "uoc_06_12": 0.5, "uoc_13_12": 0.5, "uoc_20_12": 0.5, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_151", "sheetRow": 151, "stt": "3.3", "name": "Cải tạo, sửa chữa các trụ sở làm việc phục vụ hoạt động của UBND phường Đông Thành (mới)", "source": "Nguồn cân đối ngân sách tỉnh", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 55.0, "kh_2026": 55.0, "kh_2025kd": 0.0, "gn_total": 54.2285, "gn_2026": 54.2285, "gn_2025kd": 0.0, "gn_prev": 54.2285, "uoc_30_11": 54.0, "uoc_06_12": 54.2285, "uoc_13_12": 54.2285, "uoc_20_12": 54.2285, "uoc_31_12": 54.2285, "uoc_31_01_27": 54.2285, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.7715, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_152", "sheetRow": 152, "stt": "3.4", "name": "Cải tạo, sửa chữa các trụ sở làm việc phục vụ hoạt động của UBND phường Cái Vồn (mới)", "source": "Nguồn cân đối ngân sách tỉnh", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 1.0, "uoc_06_12": 0.5, "uoc_13_12": 0.5, "uoc_20_12": 0.5, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_153", "sheetRow": 153, "stt": "3.5", "name": "Cải tạo, sửa chữa Trụ sở UBND xã Đông Thành", "source": "Nguồn cân đối ngân sách tỉnh", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 31.0, "kh_2026": 31.0, "kh_2025kd": 0.0, "gn_total": 30.6479, "gn_2026": 30.6479, "gn_2025kd": 0.0, "gn_prev": 30.6479, "uoc_30_11": 31.0, "uoc_06_12": 30.6479, "uoc_13_12": 30.6479, "uoc_20_12": 30.6479, "uoc_31_12": 30.6479, "uoc_31_01_27": 30.6479, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.3521, "reason": "", "note": ""}, {"id": "GN_157", "sheetRow": 157, "stt": "5.1", "name": "Trường Tiểu học Trần Bình Trọng, xã Mỹ Hòa, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 11900.0, "kh_2026": 11900.0, "kh_2025kd": 0.0, "gn_total": 11900.0, "gn_2026": 11900.0, "gn_2025kd": 0.0, "gn_prev": 11788.002, "uoc_30_11": 11267.616, "uoc_06_12": 12000.0, "uoc_13_12": 12000.0, "uoc_20_12": 12000.0, "uoc_31_12": 11900.0, "uoc_31_01_27": 11900.0, "progress": "Đang hoàn thiện chờ nghiệm thu đưa vào sử dụng", "unspent": 0.0, "reason": "", "note": "Đã trình bổ sung kế hoạch vốn 1.078 triệu đồng"}, {"id": "GN_158", "sheetRow": 158, "stt": "5.2", "name": "Trường Tiểu học Mỹ Hòa C, xã Mỹ Hòa, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 4600.0, "kh_2026": 4600.0, "kh_2025kd": 0.0, "gn_total": 4592.4644, "gn_2026": 4592.4644, "gn_2025kd": 0.0, "gn_prev": 4592.4644, "uoc_30_11": 4592.0, "uoc_06_12": 5000.0, "uoc_13_12": 5000.0, "uoc_20_12": 5000.0, "uoc_31_12": 4592.0, "uoc_31_01_27": 4592.0, "progress": "Đã nghiệm thu hoàn thành đưa vào sử dụng", "unspent": 8.0, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_159", "sheetRow": 159, "stt": "5.3", "name": "Nâng cấp, mở rộng Đường Phan Văn Năm (đoạn từ đường 3 tháng 2 đến đường Nguyễn Văn Thảnh) phường Cái Vồn, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 15000.0, "kh_2026": 15000.0, "kh_2025kd": 0.0, "gn_total": 12385.6926, "gn_2026": 12385.6926, "gn_2025kd": 0.0, "gn_prev": 12385.6926, "uoc_30_11": 10069.6372, "uoc_06_12": 12000.0, "uoc_13_12": 12000.0, "uoc_20_12": 12000.0, "uoc_31_12": 12385.6926, "uoc_31_01_27": 15000.0, "progress": "Đơn vị thi công đang thi công: Thi công lớp CPDD nền đường; Lát gạch vỉa hè ; Lắp trụ, cần đền Khối lượng ước đạt 87%", "unspent": 0.0, "reason": "", "note": "Vướng mặt bằng"}, {"id": "GN_160", "sheetRow": 160, "stt": "5.4", "name": "Đường từ cầu Mộ Địa đến đê bao Sông Hậu", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 3500.0, "kh_2026": 3500.0, "kh_2025kd": 0.0, "gn_total": 3500.0, "gn_2026": 3500.0, "gn_2025kd": 0.0, "gn_prev": 3500.0, "uoc_30_11": 3500.0, "uoc_06_12": 3500.0, "uoc_13_12": 3500.0, "uoc_20_12": 3500.0, "uoc_31_12": 3500.0, "uoc_31_01_27": 3500.0, "progress": "Đã nghiệm thu hoàn thành đưa vào sử dụng", "unspent": 0.0, "reason": "", "note": ""}, {"id": "GN_161", "sheetRow": 161, "stt": "5.5", "name": "Khu tái định cư dân cư thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 8500.0, "kh_2026": 8500.0, "kh_2025kd": 0.0, "gn_total": 1178.898, "gn_2026": 1178.898, "gn_2025kd": 0.0, "gn_prev": 1178.898, "uoc_30_11": 1179.0, "uoc_06_12": 5000.0, "uoc_13_12": 5000.0, "uoc_20_12": 8000.0, "uoc_31_12": 5000.0, "uoc_31_01_27": 8500.0, "progress": "Tập hợp hố ga, cống BTCT, bố trí đến vị trí thi công chuẩn bị đặt hố ga, cống. Hoàn thiện phần đường còn lại Khối lượng ước đạt 95%", "unspent": 0.0, "reason": "", "note": ""}, {"id": "GN_162", "sheetRow": 162, "stt": "5.5b", "name": "Khu tái định cư dân cư thị xã Bình Minh (Hoàn trả ứng trước)", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 96000.0, "kh_2026": 96000.0, "kh_2025kd": 0.0, "gn_total": 96000.0, "gn_2026": 96000.0, "gn_2025kd": 0.0, "gn_prev": 96000.0, "uoc_30_11": 96000.0, "uoc_06_12": 96000.0, "uoc_13_12": 96000.0, "uoc_20_12": 96000.0, "uoc_31_12": 96000.0, "uoc_31_01_27": 96000.0, "progress": "Bố trí hoàn trả ứng trước nguồn Báo và phát thanh, truyền hình Vĩnh Long", "unspent": 0.0, "reason": "", "note": ""}, {"id": "GN_163", "sheetRow": 163, "stt": "5.6", "name": "Kè chống sạt lở bờ sông Cái Vồn Lớn và sông Cái Vồn Nhỏ (đoạn giáp với sông Hậu đến cầu Đông Thành), xã Mỹ Hòa, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Dự án chuyển tiếp", "kh_total": 6342.7822, "kh_2026": 0.0, "kh_2025kd": 6342.7822, "gn_total": 4526.8015, "gn_2026": 0.0, "gn_2025kd": 4526.8015, "gn_prev": 4526.8015, "uoc_30_11": 4527.0, "uoc_06_12": 5000.0, "uoc_13_12": 5000.0, "uoc_20_12": 5000.0, "uoc_31_12": 5438.0, "uoc_31_01_27": 5438.0, "progress": "Đã hoàn thành gói thầu xây lắp chờ nghiệm thu đưa vào sử dụng", "unspent": 904.7822, "reason": "Hết nhiệm vụ chi", "note": "Vốn kéo dài năm 2025 sang năm 2026"}, {"id": "GN_165", "sheetRow": 165, "stt": "5.7", "name": "Nâng cấp, mở rộng lộ 72, phường Cái Vồn", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 264.0, "kh_2026": 264.0, "kh_2025kd": 0.0, "gn_total": 263.5623, "gn_2026": 263.5623, "gn_2025kd": 0.0, "gn_prev": 263.5623, "uoc_30_11": 263.5623, "uoc_06_12": 263.5623, "uoc_13_12": 263.5623, "uoc_20_12": 263.5623, "uoc_31_12": 263.5623, "uoc_31_01_27": 263.5623, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.4377, "reason": "", "note": ""}, {"id": "GN_166", "sheetRow": 166, "stt": "5.8", "name": "Đường từ cầu Rạch Tra đến đường dẫn khu công nghiệp Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 0.5, "uoc_13_12": 0.5, "uoc_20_12": 0.5, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_167", "sheetRow": 167, "stt": "5.9", "name": "Gia cố sạt lở bờ sông cặp đường Đông Thành – Hoá Thành, xã Đông Thành (đoạn gần cổng chào)", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 0.5, "uoc_13_12": 0.5, "uoc_20_12": 0.5, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_168", "sheetRow": 168, "stt": "5.10", "name": "Gia cố sạt lở đường cặp bờ sông Giáo Mẹo, xã Đông Thạnh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 11.0, "kh_2026": 11.0, "kh_2025kd": 0.0, "gn_total": 10.213, "gn_2026": 10.213, "gn_2025kd": 0.0, "gn_prev": 10.213, "uoc_30_11": 11.0, "uoc_06_12": 11.0, "uoc_13_12": 11.0, "uoc_20_12": 11.0, "uoc_31_12": 11.0, "uoc_31_01_27": 11.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.0, "reason": "", "note": ""}, {"id": "GN_169", "sheetRow": 169, "stt": "5.11", "name": "Cải tạo, sửa chữa Trường Tiểu học Lê Thánh Tông; Hạng mục: Nhà bảo vệ, cổng, hàng rào, bồn hoa, căn tin, nhà xe, nhà vệ sinh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 4.0, "kh_2026": 4.0, "kh_2025kd": 0.0, "gn_total": 3.2679, "gn_2026": 3.2679, "gn_2025kd": 0.0, "gn_prev": 3.2679, "uoc_30_11": 3.2679, "uoc_06_12": 3.2679, "uoc_13_12": 3.2679, "uoc_20_12": 3.2679, "uoc_31_12": 3.2679, "uoc_31_01_27": 3.2679, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.7321, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_170", "sheetRow": 170, "stt": "5.12", "name": "Cải tạo, sửa chữa Trường THCS Đông Bình", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 0.5, "uoc_13_12": 0.5, "uoc_20_12": 0.5, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_171", "sheetRow": 171, "stt": "5.13", "name": "Cải tạo, nâng cấp Trường Mầm non Sao Mai, xã Đông Thành", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 63.0, "kh_2026": 63.0, "kh_2025kd": 0.0, "gn_total": 62.955, "gn_2026": 62.955, "gn_2025kd": 0.0, "gn_prev": 62.955, "uoc_30_11": 63.0, "uoc_06_12": 63.0, "uoc_13_12": 63.0, "uoc_20_12": 63.0, "uoc_31_12": 63.0, "uoc_31_01_27": 63.0, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.0, "reason": "", "note": ""}, {"id": "GN_172", "sheetRow": 172, "stt": "5.14", "name": "Cải tạo, nâng cấp Trường Tiểu học Thoại Ngọc Hầu, xã Thuận An", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 31.0, "kh_2026": 31.0, "kh_2025kd": 0.0, "gn_total": 30.81, "gn_2026": 30.81, "gn_2025kd": 0.0, "gn_prev": 30.81, "uoc_30_11": 30.81, "uoc_06_12": 30.81, "uoc_13_12": 30.81, "uoc_20_12": 30.81, "uoc_31_12": 30.81, "uoc_31_01_27": 30.81, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.19, "reason": "", "note": ""}, {"id": "GN_173", "sheetRow": 173, "stt": "5.15", "name": "Cải tạo, sửa chữa Nhà Văn hóa - Thể thao cụm ấp Mỹ An - Mỹ Phước 1 - Mỹ Phước 2 - Mỹ Thới 1 - Mỹ Thới 2, xã Mỹ Hòa", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 0.5, "uoc_13_12": 0.5, "uoc_20_12": 0.5, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_174", "sheetRow": 174, "stt": "5.16", "name": "Cải tạo, nâng cấp công viên nghĩa trang Liệt sĩ thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 104.0, "kh_2026": 104.0, "kh_2025kd": 0.0, "gn_total": 103.6567, "gn_2026": 103.6567, "gn_2025kd": 0.0, "gn_prev": 103.6567, "uoc_30_11": 103.6567, "uoc_06_12": 0.5, "uoc_13_12": 0.5, "uoc_20_12": 0.5, "uoc_31_12": 103.6567, "uoc_31_01_27": 103.6567, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.3433, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_175", "sheetRow": 175, "stt": "5.17", "name": "Hệ thống thoát nước, cấp nước tưới cây công viên truyền hình thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 14.0, "kh_2026": 14.0, "kh_2025kd": 0.0, "gn_total": 13.4848, "gn_2026": 13.4848, "gn_2025kd": 0.0, "gn_prev": 13.4848, "uoc_30_11": 13.4848, "uoc_06_12": 13.4848, "uoc_13_12": 13.4848, "uoc_20_12": 13.4848, "uoc_31_12": 13.4848, "uoc_31_01_27": 13.4848, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5152, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_176", "sheetRow": 176, "stt": "5.18", "name": "Cải tạo, sửa chữa Trường Mầm non Hoa Hồng, điểm khóm 1 và khóm 2, phường Cái Vồn", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 1.0, "uoc_13_12": 1.0, "uoc_20_12": 1.0, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_177", "sheetRow": 177, "stt": "5.19", "name": "Cải tạo, sửa chữa Trường Mầm non Sen Hồng, điểm phụ khóm Đông Thuận", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 1.0, "uoc_13_12": 1.0, "uoc_20_12": 1.0, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_178", "sheetRow": 178, "stt": "5.20", "name": "Cải tạo, sửa chữa Trường Tiểu học Phan Văn Năm, điểm Đông Thạnh C, xã Đông Thạnh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 1.0, "uoc_13_12": 1.0, "uoc_20_12": 1.0, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_179", "sheetRow": 179, "stt": "5.21", "name": "Nâng cấp bờ bao sông Đông Thành (đoạn 2), ấp Mỹ Thới 1, xã Mỹ Hoà", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 1.0, "uoc_13_12": 1.0, "uoc_20_12": 1.0, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_180", "sheetRow": 180, "stt": "5.22", "name": "Tuyến dân cư vùng ngập lũ ấp Thuận Phú B, xã Thuận An, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 72.0, "kh_2026": 72.0, "kh_2025kd": 0.0, "gn_total": 71.743, "gn_2026": 71.743, "gn_2025kd": 0.0, "gn_prev": 71.743, "uoc_30_11": 71.743, "uoc_06_12": 72.0, "uoc_13_12": 72.0, "uoc_20_12": 72.0, "uoc_31_12": 71.743, "uoc_31_01_27": 71.743, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.257, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_181", "sheetRow": 181, "stt": "5.23", "name": "Hệ thống điện chiếu sáng đường Đông Bình - Đông Thành", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 1.0, "kh_2026": 1.0, "kh_2025kd": 0.0, "gn_total": 0.5, "gn_2026": 0.5, "gn_2025kd": 0.0, "gn_prev": 0.5, "uoc_30_11": 0.5, "uoc_06_12": 1.0, "uoc_13_12": 1.0, "uoc_20_12": 1.0, "uoc_31_12": 0.5, "uoc_31_01_27": 0.5, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_182", "sheetRow": 182, "stt": "5.24", "name": "Kè chống sạt lở bờ sông Rạch Vồn (đoạn từ cầu Huyện Đội đến Rạch Chùa) thuộc khu vực phường Cái Vồn và phường Thành Phước, thị xã Bình Minh", "source": "Nguồn xổ số kiến thiết năm 2026", "subcat": "Thanh toán, quyết toán, tất toán khối lượng hoàn thành", "kh_total": 667.0, "kh_2026": 667.0, "kh_2025kd": 0.0, "gn_total": 0.0, "gn_2026": 0.0, "gn_2025kd": 0.0, "gn_prev": 0.0, "uoc_30_11": 0.0, "uoc_06_12": 0.0, "uoc_13_12": 0.0, "uoc_20_12": 0.0, "uoc_31_12": 666.4636, "uoc_31_01_27": 666.4636, "progress": "Đã phê duyệt quyết toán dự án hoàn thành", "unspent": 0.5364, "reason": "Hết nhiệm vụ chi", "note": ""}, {"id": "GN_185", "sheetRow": 185, "stt": "7.1", "name": "Kè chống sạt lở bờ sông Cái Vồn Lớn và sông Cái Vồn Nhỏ (đoạn giáp với sông Hậu đến cầu Đông Thành), xã Mỹ Hòa, thị xã Bình Minh", "source": "Nguồn thu khác của địa phương", "subcat": "Dự án chuyển tiếp", "kh_total": 11160.0665, "kh_2026": 0.0, "kh_2025kd": 11160.0665, "gn_total": 8928.2678, "gn_2026": 0.0, "gn_2025kd": 8928.2678, "gn_prev": 8928.2678, "uoc_30_11": 8928.2678, "uoc_06_12": 9000.0, "uoc_13_12": 9000.0, "uoc_20_12": 9000.0, "uoc_31_12": 8950.0, "uoc_31_01_27": 8950.0, "progress": "Đã hoàn thành gói thầu xây lắp chờ nghiệm thu đưa vào sử dụng", "unspent": 2210.0665, "reason": "Hết nhiệm vụ chi", "note": "Vốn kéo dài năm 2025 sang năm 2026"}];
+const DEFAULT_QT_PROJECTS = [{"id": "QT_102", "sheetRow": 102, "stt": "1", "name": "Nâng cấp, mở rộng lộ 72, phường Cái Vồn", "status": "approved", "decision": "495/QĐ-UBND ngày 26/01/2026", "submission": "", "month": 1, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_103", "sheetRow": 103, "stt": "2", "name": "Cải tạo, sửa chữa các trụ sở làm việc phục vụ hoạt động của UBND phường Đông Thành (mới)", "status": "approved", "decision": "1766/QĐ-UBND ngày 24/3/2026", "submission": "", "month": 3, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_104", "sheetRow": 104, "stt": "3", "name": "Cải tạo, sửa chữa các trụ sở làm việc phục vụ hoạt động của UBND phường Cái Vồn (mới)", "status": "approved", "decision": "2362/QĐ-UBND ngày 07/4/2026", "submission": "", "month": 4, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_105", "sheetRow": 105, "stt": "4", "name": "Cải tạo, nâng cấp Trường Mầm non Sao Mai, xã Đông Thành", "status": "approved", "decision": "1848/QĐ-UBND ngày 27/3/2026", "submission": "", "month": 3, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_106", "sheetRow": 106, "stt": "5", "name": "Gia cố sạt lở bờ sông cặp đường Đông Thành – Hoá Thành, xã Đông Thành (đoạn gần cổng chào)", "status": "approved", "decision": "2363/QĐ-UBND ngày 07/4/2026", "submission": "", "month": 4, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_107", "sheetRow": 107, "stt": "6", "name": "Cải tạo, sửa chữa các hạng mục phụ trợ trụ sở UBND xã Mỹ Hoà", "status": "approved", "decision": "1736/QĐ-UBND ngày 20/3/2026", "submission": "", "month": 3, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_108", "sheetRow": 108, "stt": "7", "name": "Cải tạo, sửa chữa các hạng mục phụ trợ Trụ sở UBND phường Thành Phước", "status": "approved", "decision": "1321/QĐ-UBND ngày 26/02/2026", "submission": "", "month": 2, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_109", "sheetRow": 109, "stt": "8", "name": "Cải tạo, sửa chữa Nhà Văn hóa - Thể thao cụm ấp Mỹ An - Mỹ Phước 1 - Mỹ Phước 2 - Mỹ Thới 1 - Mỹ Thới 2, xã Mỹ Hòa", "status": "approved", "decision": "1659/QĐ-UBND ngày 17/3/2026", "submission": "", "month": 3, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_110", "sheetRow": 110, "stt": "9", "name": "Cải tạo, sửa chữa Trường THCS Đông Bình", "status": "approved", "decision": "1657/QĐ-UBND ngày 17/3/2026", "submission": "", "month": 3, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_111", "sheetRow": 111, "stt": "10", "name": "Cải tạo, nâng cấp công viên nghĩa trang Liệt sĩ thị xã Bình Minh", "status": "approved", "decision": "1767/QĐ-UBND ngày 24/3/2026", "submission": "", "month": 3, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_112", "sheetRow": 112, "stt": "11", "name": "Hệ thống thoát nước, cấp nước tưới cây công viên truyền hình thị xã Bình Minh", "status": "approved", "decision": "1320/QĐ-UBND ngày 26/02/2026", "submission": "", "month": 2, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_113", "sheetRow": 113, "stt": "12", "name": "Cải tạo, sửa chữa Trường Tiểu học Lê Thánh Tông; Hạng mục: Nhà bảo vệ, cổng, hàng rào, bồn hoa, căn tin, nhà xe, nhà vệ sinh", "status": "approved", "decision": "611/QĐ-UBND ngày 03/02/2026", "submission": "", "month": 2, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_114", "sheetRow": 114, "stt": "13", "name": "Đường từ cầu Rạch Tra đến đường dẫn khu công nghiệp Bình Minh", "status": "approved", "decision": "1668/QĐ-UBND ngày 17/3/2026", "submission": "", "month": 3, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_115", "sheetRow": 115, "stt": "14", "name": "Cải tạo, nâng cấp Trường Tiểu học Thoại Ngọc Hầu, xã Thuận An", "status": "approved", "decision": "2757/QĐ-UBND ngày 21/4/2026", "submission": "", "month": 4, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_116", "sheetRow": 116, "stt": "15", "name": "Hệ thống điện chiếu sáng đường Đông Bình - Đông Thành", "status": "approved", "decision": "3201/QĐ-UBND ngày 15/5/2026", "submission": "", "month": 5, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_117", "sheetRow": 117, "stt": "16", "name": "Cải tạo, sửa chữa Trường Mầm non Hoa Hồng, điểm khóm 1 và khóm 2, phường Cái Vồn", "status": "approved", "decision": "3219/QĐ-UBND ngày 18/5/2026", "submission": "", "month": 5, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_118", "sheetRow": 118, "stt": "17", "name": "Cải tạo, sửa chữa Trường Mầm non Sen Hồng, điểm phụ khóm Đông Thuận", "status": "approved", "decision": "3368/QĐ-UBND ngày 23/5/2026", "submission": "", "month": 5, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_119", "sheetRow": 119, "stt": "18", "name": "Cải tạo, sửa chữa Trường Tiểu học Phan Văn Năm, điểm Đông Thạnh C, xã Đông Thạnh.", "status": "approved", "decision": "3660/QĐ-UBND ngày 08/6/2026", "submission": "", "month": 6, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_120", "sheetRow": 120, "stt": "19", "name": "Nâng cấp bờ bao sông Đông Thành (đoạn 2), ấp Mỹ Thới 1, xã Mỹ Hòa", "status": "approved", "decision": "3657/QĐ-UBND ngày 08/6/2026", "submission": "", "month": 6, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_121", "sheetRow": 121, "stt": "20", "name": "Đầu tư xây dựng xưởng, đầu tư thiết bị, máy móc, dụng cụ xưởng sơ chế, chế biến trái cây, nông sản của Hợp tác xã rau an toàn Nắng Xanh, xã Thuận An, thị xã Bình Minh", "status": "approved", "decision": "4311/QĐ-UBND ngày 07/7/2026", "submission": "", "month": 7, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_122", "sheetRow": 122, "stt": "21", "name": "Tuyến dân cư vùng ngập lũ ấp Thuận Phú B, xã Thuận An, thị xã Bình Minh", "status": "approved", "decision": "4309/QĐ-UBND ngày 07/7/2026", "submission": "", "month": 7, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_123", "sheetRow": 123, "stt": "22", "name": "Kè chống sạt lở bờ sông Rạch Vồn ( đoạn từ cầu Huyện Đội đến Rạch Chùa ) thuộc khu vực phường Cái Vồn và phường Thành Phước, thị xã Bình Minh", "status": "approved", "decision": "4309/QĐ-UBND ngày 08/8/2026", "submission": "", "month": 8, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_124", "sheetRow": 124, "stt": "23", "name": "Đầu tư xây dựng xưởng, đầu tư thiết bị, máy móc, dụng cụ xưởng sơ chế, chế biến trái cây, nông sản của Hợp tác xã nông nghiệp và dịch vụ Đông Thành, xã Đông Thành, thị xã Bình Minh", "status": "approved", "decision": "7781/QĐ-UBND ngày 07/12/2026", "submission": "", "month": 12, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_127", "sheetRow": 127, "stt": "1", "name": "Điểm trung chuyển rác thị xã Bình Minh", "status": "submitted", "decision": "", "submission": "61/TTr-BQLDA, ngày 17/9/2026", "month": 9, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_128", "sheetRow": 128, "stt": "2", "name": "Cầu xã Đông Thạnh, thị xã Bình Minh", "status": "submitted", "decision": "", "submission": "63/TTr-BQLDA, ngày 29/10/2026", "month": 10, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_129", "sheetRow": 129, "stt": "3", "name": "Mở rộng Trường Tiểu học Thoại Ngọc Hầu, thị xã Bình Minh", "status": "submitted", "decision": "", "submission": "67/TTr-BQLDA, ngày 03/12/2026", "month": 12, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_130", "sheetRow": 130, "stt": "4", "name": "Lắp đặt đèn nghệ thuật Quốc lộ 54 (Đoạn từ Tỉnh lộ 909 đến UBND xã Đông Thành)", "status": "submitted", "decision": "", "submission": "68/TTr-BQLDA, ngày 03/12/2026", "month": 12, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_131", "sheetRow": 131, "stt": "5", "name": "Lắp đặt trang trí đèn nghệ thuật trên cầu Đông Thành, xã Đông Thành", "status": "submitted", "decision": "", "submission": "69/TTr-BQLDA, ngày 03/12/2026", "month": 12, "isBefore2026": false, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_132", "sheetRow": 132, "stt": "6", "name": "Trường Tiểu học Mỹ Hoà C, xã Mỹ Hoà, thị xã Bình Minh", "status": "submitted", "decision": "", "submission": "71/TTr-BQLDA ngày 10/12/2026", "month": 12, "isBefore2026": true, "isIn2026": false, "issue": "Dự án chưa trình phê duyệt quyết toán chi phí bồi thường, hỗ trợ, tái định", "ntbgDate": "", "note": ""}, {"id": "QT_133", "sheetRow": 133, "stt": "7", "name": "Mua sắm trang thiết bị phục vụ cho hoạt động sản xuất kinh doanh", "status": "submitted", "decision": "", "submission": "72/TTr-BQLDA ngày 10/12/2026", "month": 12, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": "Dự kiến trình thẩm tra, phê duyệt QTDAHT ngày 11/12/2026"}, {"id": "QT_135", "sheetRow": 135, "stt": "1", "name": "Trung tâm Văn hoá - Thể thao truyền hình thị xã Bình Minh", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "Dự án chưa trình phê duyệt quyết toán chi phí bồi thường, hỗ trợ, tái định", "ntbgDate": "", "note": ""}, {"id": "QT_136", "sheetRow": 136, "stt": "2", "name": "Công viên truyền hình thị xã Bình Minh", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "Dự án chưa trình phê duyệt quyết toán chi phí bồi thường, hỗ trợ, tái định", "ntbgDate": "", "note": ""}, {"id": "QT_137", "sheetRow": 137, "stt": "3", "name": "Điểm trung chuyển rác thị xã Bình Minh, Hạng mục: Đường vào", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "Dự án chưa trình phê duyệt quyết toán chi phí bồi thường, hỗ trợ, tái định", "ntbgDate": "", "note": ""}, {"id": "QT_138", "sheetRow": 138, "stt": "4", "name": "Cầu Mộ Địa, xã Mỹ Hoà, thị xã Bình Minh", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "Dự án chưa trình phê duyệt quyết toán chi phí bồi thường, hỗ trợ, tái định", "ntbgDate": "", "note": ""}, {"id": "QT_139", "sheetRow": 139, "stt": "5", "name": "Cầu Miễu Bà 2, xã Thuận An", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "Dự án chưa trình phê duyệt quyết toán chi phí bồi thường, hỗ trợ, tái định", "ntbgDate": "", "note": ""}, {"id": "QT_140", "sheetRow": 140, "stt": "6", "name": "Đường từ cầu Mộ Địa đến đê bao sông Hậu", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "Dự án chưa trình phê duyệt quyết toán chi phí bồi thường, hỗ trợ, tái định", "ntbgDate": "", "note": ""}, {"id": "QT_141", "sheetRow": 141, "stt": "7", "name": "Kè chống sạt lở bờ sông Cái Vồn Lớn và sông Cái Vồn Nhỏ (đoạn từ giáp với sông Hậu đến cầu Đông Thành), xã Mỹ Hòa, thị xã Bình Minh", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "Đang lập hồ sơ quyết toán", "ntbgDate": "", "note": ""}, {"id": "QT_142", "sheetRow": 142, "stt": "8", "name": "Đường từ cầu Ngã Tư đến đường tỉnh 910, xã Thuận An, thị xã Bình Minh", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": false, "isIn2026": true, "issue": "Dự án chưa trình phê duyệt quyết toán chi phí bồi thường, hỗ trợ, tái định", "ntbgDate": "", "note": ""}, {"id": "QT_143", "sheetRow": 143, "stt": "9", "name": "Dự án Trường Tiểu học Trần Bình Trọng, xã Mỹ Hòa, thị xã Bình Minh", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": false, "isIn2026": true, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_144", "sheetRow": 144, "stt": "10", "name": "Cải tạo, sửa chữa nhà vệ sinh và nhà xe trong Trung tâm hành chính thị xã Bình Minh", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_145", "sheetRow": 145, "stt": "11", "name": "Đường đan cặp sông Đông Thành", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_146", "sheetRow": 146, "stt": "12", "name": "Cầu Rạch Củi", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_147", "sheetRow": 147, "stt": "13", "name": "Nâng cấp các dốc cầu thuộc xã Đông Thành, xã Đông Thạnh, xã Đông Bình, xã Thuận An", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_148", "sheetRow": 148, "stt": "14", "name": "Đường đan cặp kênh Cống Càng Cua", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_149", "sheetRow": 149, "stt": "15", "name": "Lắp đặt đèn nghệ thuật Quốc lộ 1A (qua địa bàn xã Thuận An)", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_150", "sheetRow": 150, "stt": "16", "name": "Trồng cây xanh đường 3/2, đường vào khu công nghiệp Bình Minh và vòng xoay đường du lịch Mỹ Hòa", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_151", "sheetRow": 151, "stt": "17", "name": "Trồng cây xanh và lắp trụ đèn chiếu sáng Mỹ Hòa - Thuận An - Đông Thuận", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}, {"id": "QT_152", "sheetRow": 152, "stt": "18", "name": "Lắp đặt 2 trụ chỉ giới địa lý", "status": "pending", "decision": "", "submission": "", "month": null, "isBefore2026": true, "isIn2026": false, "issue": "", "ntbgDate": "", "note": ""}];
+
+const DEFAULT_USERS = [
+  {
+    username: "bossnhan", password: "123456",
+    fullName: "Boss Nhân (Võ Hoàng Nhân)", role: "admin", roleLabel: "Quản trị viên",
+    canPropose: true, allowedSources: ["ALL"], active: true
+  },
+  {
+    username: "sepnhi", password: "123456",
+    fullName: "Nguyễn Văn Nhi (Phó Giám đốc)", role: "leader", roleLabel: "Lãnh đạo",
+    canPropose: true, allowedSources: ["ALL"], active: true
+  },
+  {
+    username: "chuyenvien", password: "123456",
+    fullName: "Chuyên viên QLDA", role: "viewer", roleLabel: "Chỉ xem",
+    canPropose: false, allowedSources: ["ALL"], active: true
+  }
+];
+
+const DEFAULT_PROPOSALS = [
+  {
+    id: "PROP_GN_01", module: "gn", projectId: "GN_161", projectStt: "5.5",
+    projectName: "Khu tái định cư dân cư thị xã Bình Minh",
+    author: "sepnhi", authorName: "Nguyễn Văn Nhi (Phó Giám đốc)",
+    createdAt: "23/12/2026 08:40", status: "pending",
+    changes: {
+      gn_total: { old: 1178.898, new: 4850.0, label: "Lũy kế giải ngân (trđ)" },
+      uoc_31_12: { old: 5000.0, new: 6500.0, label: "Ước giải ngân 31/12 (trđ)" }
+    },
+    reason: "Cập nhật hồ sơ thanh toán khối lượng đợt cuối tháng 12 đã trình Kho bạc.",
+    adminNote: ""
+  },
+  {
+    id: "PROP_QT_01", module: "qt", projectId: "QT_141", projectStt: "7",
+    projectName: "Kè chống sạt lở bờ sông Cái Vồn Lớn và sông Cái Vồn Nhỏ (đoạn từ giáp với sông Hậu đến cầu Đông Thành), xã Mỹ Hòa, thị xã Bình Minh",
+    author: "sepnhi", authorName: "Nguyễn Văn Nhi (Phó Giám đốc)",
+    createdAt: "23/12/2026 09:05", status: "pending",
+    changes: {
+      issue: { old: "Đang lập hồ sơ quyết toán", new: "Đã hoàn tất hồ sơ quyết toán xây lắp, dự kiến trình Sở Tài chính cuối tháng 12/2026", label: "Vướng mắc / Tình trạng QT" }
+    },
+    reason: "Cập nhật tiến độ hoàn thiện báo cáo quyết toán để tổng hợp báo cáo tuần.",
+    adminNote: ""
+  }
+];
+
+const STORAGE_KEYS = {
+  gn: "qlda_bm_v4_gn",
+  qt: "qlda_bm_v4_qt",
+  users: "qlda_bm_v4_users",
+  proposals: "qlda_bm_v4_proposals",
+  sheetCfg: "qlda_bm_v4_sheetcfg",
+  snapshots: "qlda_bm_v4_snapshots",
+  session: "qlda_bm_v4_session",
+  syncMeta: "qlda_bm_v4_syncmeta"
+};
+
+let state = {
+  gnProjects: [],
+  qtProjects: [],
+  users: [],
+  proposals: [],
+  sheetCfg: { ...DEFAULT_SHEET_CFG },
+  snapshots: [],
+  syncMeta: { reportDate: DEFAULT_REPORT_DATE, syncedAt: DEFAULT_SYNC_TIME, mode: "snapshot" },
+  currentUser: null,
+  activeTab: "dashboard",
+  period: "day",
+  sourceFilter: "ALL",
+  subcatFilter: "ALL",
+  gnStatusFilter: "ALL",
+  qtFilter: "ALL",
+  propFilter: "ALL",
+  charts: {}
+};
+
+let deferredInstallPrompt = null;
+
+// Service Worker & PWA Install
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  document.getElementById("installBanner").classList.remove("hidden");
+  document.getElementById("hdrInstallBtn").classList.remove("hidden");
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  document.getElementById("installBanner").classList.add("hidden");
+  document.getElementById("hdrInstallBtn").classList.add("hidden");
+  showToast("Đã cài đặt ứng dụng QLDA Bình Minh thành công!");
+});
+async function triggerInstall() {
+  if (!deferredInstallPrompt) {
+    showToast("Mở menu trình duyệt → Thêm vào màn hình chính / Cài đặt ứng dụng.");
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  const { outcome } = await deferredInstallPrompt.userChoice;
+  if (outcome === "accepted") document.getElementById("installBanner").classList.add("hidden");
+  deferredInstallPrompt = null;
+}
+document.getElementById("btnTriggerInstall").addEventListener("click", triggerInstall);
+
+// Persistence
+function loadState() {
+  try {
+    state.gnProjects = JSON.parse(localStorage.getItem(STORAGE_KEYS.gn)) || JSON.parse(JSON.stringify(DEFAULT_GN_PROJECTS));
+    state.qtProjects = JSON.parse(localStorage.getItem(STORAGE_KEYS.qt)) || JSON.parse(JSON.stringify(DEFAULT_QT_PROJECTS));
+    state.users = JSON.parse(localStorage.getItem(STORAGE_KEYS.users)) || JSON.parse(JSON.stringify(DEFAULT_USERS));
+    state.proposals = JSON.parse(localStorage.getItem(STORAGE_KEYS.proposals)) || JSON.parse(JSON.stringify(DEFAULT_PROPOSALS));
+    state.sheetCfg = Object.assign({}, DEFAULT_SHEET_CFG, JSON.parse(localStorage.getItem(STORAGE_KEYS.sheetCfg) || "{}"));
+    state.snapshots = JSON.parse(localStorage.getItem(STORAGE_KEYS.snapshots)) || [];
+    state.syncMeta = Object.assign({ reportDate: DEFAULT_REPORT_DATE, syncedAt: DEFAULT_SYNC_TIME, mode: "snapshot" }, JSON.parse(localStorage.getItem(STORAGE_KEYS.syncMeta) || "{}"));
+    const savedUser = localStorage.getItem(STORAGE_KEYS.session);
+    if (savedUser) {
+      const found = state.users.find(u => u.username === savedUser && u.active);
+      if (found) state.currentUser = found;
+    }
+  } catch (e) {
+    state.gnProjects = JSON.parse(JSON.stringify(DEFAULT_GN_PROJECTS));
+    state.qtProjects = JSON.parse(JSON.stringify(DEFAULT_QT_PROJECTS));
+    state.users = JSON.parse(JSON.stringify(DEFAULT_USERS));
+    state.proposals = JSON.parse(JSON.stringify(DEFAULT_PROPOSALS));
+    state.sheetCfg = { ...DEFAULT_SHEET_CFG };
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEYS.gn, JSON.stringify(state.gnProjects));
+  localStorage.setItem(STORAGE_KEYS.qt, JSON.stringify(state.qtProjects));
+  localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(state.users));
+  localStorage.setItem(STORAGE_KEYS.proposals, JSON.stringify(state.proposals));
+  localStorage.setItem(STORAGE_KEYS.sheetCfg, JSON.stringify(state.sheetCfg));
+  localStorage.setItem(STORAGE_KEYS.snapshots, JSON.stringify(state.snapshots.slice(-60)));
+  localStorage.setItem(STORAGE_KEYS.syncMeta, JSON.stringify(state.syncMeta));
+}
+
+function recordDailySnapshot() {
+  const d = new Date();
+  const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const kh = state.gnProjects.reduce((a, p) => a + p.kh_total, 0);
+  const gn = state.gnProjects.reduce((a, p) => a + p.gn_total, 0);
+  const qtApp = state.qtProjects.filter(p => p.status === "approved").length;
+  const qtSub = state.qtProjects.filter(p => p.status === "submitted").length;
+  const qtPen = state.qtProjects.filter(p => p.status === "pending").length;
+  const entry = { date: key, kh, gn, qtApp, qtSub, qtPen };
+  const idx = state.snapshots.findIndex(s => s.date === key);
+  if (idx >= 0) state.snapshots[idx] = entry;
+  else state.snapshots.push(entry);
+}
+
+// Helpers
+function fmtNum(n, dec = 2) {
+  if (n === null || n === undefined || isNaN(n)) return "0";
+  return Number(n).toLocaleString("vi-VN", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+function fmtPct(n) {
+  return Number(n || 0).toLocaleString("vi-VN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+}
+function shortSource(src) {
+  if (!src) return "Khác";
+  const l = src.toLowerCase();
+  if (l.includes("xổ số")) return "XSKT 2026";
+  if (l.includes("thu khác")) return "Thu khác ĐP";
+  if (l.includes("cân đối")) return "Cân đối NST";
+  return src.length > 20 ? src.slice(0, 20) + "…" : src;
+}
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.classList.add("hidden"), 3400);
+}
+
+function parseSheetNum(val) {
+  if (typeof val === "number") return isNaN(val) ? 0 : val;
+  if (val === null || val === undefined) return 0;
+  let s = String(val).trim();
+  if (!s || s === "-" || s === "—" || s.startsWith("#")) return 0;
+  s = s.replace(/\s+/g, "").replace(/%/g, "");
+  // Handle Google Sheets English thousand commas ("158,331" or "12,385.69") vs Vietnamese ("12.385,69")
+  if (s.includes(",") && s.includes(".")) {
+    if (s.lastIndexOf(",") > s.lastIndexOf(".")) s = s.replace(/\./g, "").replace(",", ".");
+    else s = s.replace(/,/g, "");
+  } else if (s.includes(",")) {
+    const parts = s.split(",");
+    if (parts[parts.length - 1].length === 3 && parts.length >= 2) s = s.replace(/,/g, "");
+    else s = s.replace(",", ".");
+  }
+  const n = parseFloat(s);
+  return isNaN(n) ? 0 : n;
+}
+
+function extractSheetInfo(url) {
+  const idMatch = String(url || "").match(/\/d\/([a-zA-Z0-9_-]+)/);
+  const gidMatch = String(url || "").match(/[?&#]gid=(\d+)/);
+  return { id: idMatch ? idMatch[1] : "", gid: gidMatch ? gidMatch[1] : "0" };
+}
+
+// ==========================================
+// GOOGLE SHEETS LIVE SYNC ENGINE
+// ==========================================
+function parseGnRowsFromSheet(rows, startRow) {
+  const parsed = [];
+  let curSrc = "", curSub = "", lastNm = "", lastSt = "";
+  const prevByStt = {};
+  state.gnProjects.forEach(p => { prevByStt[p.stt] = p.gn_total; });
+
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i] || [];
+    const sheetRow = startRow + i;
+    const colA = r[0] !== undefined && r[0] !== null ? String(r[0]).trim() : "";
+    const colB = r[1] !== undefined && r[1] !== null ? String(r[1]).trim() : "";
+    const colC = r[2] !== undefined && r[2] !== null ? String(r[2]).trim() : "";
+
+    if (colB.toLowerCase().includes("ban quản lý dự án khu vực bình minh")) continue;
+    if (colB.toLowerCase().startsWith("ban quản lý dự án khu vực") && !colB.toLowerCase().includes("bình minh")) break;
+
+    if (/^\d+$/.test(colA) && (!colC || colC === "-" || parseSheetNum(colC) === 0)) {
+      curSrc = colB; curSub = ""; continue;
+    }
+    if (!colA && colB.startsWith("*")) {
+      curSub = colB.replace(/^\*\s*/, "").trim(); continue;
+    }
+    const khVal = parseSheetNum(r[2]);
+    if (khVal > 0 || (colB && parseSheetNum(r[5]) > 0)) {
+      let stt = colA;
+      let nm = colB;
+      if (!nm && lastNm) { nm = lastNm + " (Hoàn trả ứng trước)"; stt = lastSt + "b"; }
+      else { lastNm = nm; lastSt = stt; }
+      const gnVal = parseSheetNum(r[5]);
+      parsed.push({
+        id: `GN_${sheetRow}`,
+        sheetRow,
+        stt: stt || String(parsed.length + 1),
+        name: nm,
+        source: curSrc || "Nguồn khác",
+        subcat: curSub || "Dự án chuyển tiếp",
+        kh_total: khVal,
+        kh_2026: parseSheetNum(r[3]),
+        kh_2025kd: parseSheetNum(r[4]),
+        gn_total: gnVal,
+        gn_2026: parseSheetNum(r[6]),
+        gn_2025kd: parseSheetNum(r[7]),
+        gn_prev: prevByStt[stt] !== undefined ? prevByStt[stt] : gnVal,
+        uoc_30_11: parseSheetNum(r[20]),
+        uoc_06_12: parseSheetNum(r[23]),
+        uoc_13_12: parseSheetNum(r[26]),
+        uoc_20_12: parseSheetNum(r[29]),
+        uoc_31_12: parseSheetNum(r[32]),
+        uoc_31_01_27: parseSheetNum(r[44]),
+        progress: String(r[47] || "").trim(),
+        unspent: parseSheetNum(r[48]),
+        reason: String(r[51] || "").trim(),
+        note: String(r[52] || "").trim()
+      });
+    }
+  }
+  return parsed;
+}
+
+function parseQtRowsFromSheet(rows, startRow) {
+  const parsed = [];
+  let curStatus = "approved";
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i] || [];
+    const sheetRow = startRow + i;
+    const stt = r[0] !== undefined && r[0] !== null ? String(r[0]).trim() : "";
+    const name = r[1] !== undefined && r[1] !== null ? String(r[1]).trim() : "";
+    const c2 = r[2] !== undefined && r[2] !== null ? String(r[2]).trim() : "";
+    const c3 = r[3] !== undefined && r[3] !== null ? String(r[3]).trim() : "";
+    const c4 = r[4] !== undefined && r[4] !== null ? String(r[4]).trim() : "";
+    const c5 = r[5] !== undefined && r[5] !== null ? String(r[5]).trim() : "";
+    const c6 = r[6] !== undefined && r[6] !== null ? String(r[6]).trim() : "";
+    const c9 = r[9] !== undefined && r[9] !== null ? String(r[9]).trim() : "";
+    const c10 = r[10] !== undefined && r[10] !== null ? String(r[10]).trim() : "";
+    const c11 = r[11] !== undefined && r[11] !== null ? String(r[11]).trim() : "";
+
+    if (name.toLowerCase().includes("ban quản lý dự án khu vực") && !name.toLowerCase().includes("bình minh")) break;
+    if (stt === "II.2" || stt === "*" || !stt || name.toLowerCase().includes("ban quản lý dự án khu vực bình minh")) {
+      const nl = name.toLowerCase();
+      if (nl.includes("đã có phê duyệt")) curStatus = "approved";
+      else if (nl.includes("đã trình thẩm tra")) curStatus = "submitted";
+      else if (nl.includes("chưa trình thẩm tra")) curStatus = "pending";
+      continue;
+    }
+    if (!name) continue;
+    let status = curStatus;
+    if (c2) status = "approved";
+    else if (c3) status = "submitted";
+    else if (c4.toLowerCase() === "x") status = "pending";
+
+    const m = (c2 || c3).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    parsed.push({
+      id: `QT_${sheetRow}`,
+      sheetRow, stt, name, status,
+      decision: c2, submission: c3,
+      month: m ? parseInt(m[2], 10) : null,
+      isBefore2026: Boolean(c5), isIn2026: Boolean(c6),
+      issue: c9, ntbgDate: c10, note: c11
+    });
+  }
+  return parsed;
+}
+
+// Direct JSONP loader for native Google Sheets (zero CORS issues!)
+function fetchGvizJsonp(fileId, gid, rangeStr) {
+  return new Promise((resolve, reject) => {
+    const cbName = "gvizCb_" + Math.random().toString(36).slice(2, 9);
+    const script = document.createElement("script");
+    const timer = setTimeout(() => { cleanup(); reject(new Error("Quá thời gian phản hồi từ Google Sheets")); }, 9000);
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[cbName];
+      if (script.parentNode) script.parentNode.removeChild(script);
+    }
+    window[cbName] = (resp) => {
+      cleanup();
+      if (!resp || resp.status === "error" || !resp.table) {
+        reject(new Error("File là .xlsx hoặc chưa chia sẻ dạng Google Sheets gốc"));
+        return;
+      }
+      const rows = (resp.table.rows || []).map(row => (row.c || []).map(cell => {
+        if (!cell) return "";
+        return (cell.v !== undefined && cell.v !== null) ? cell.v : (cell.f || "");
+      }));
+      resolve(rows);
+    };
+    script.onerror = () => { cleanup(); reject(new Error("Không thể tải trực tiếp qua gviz (file đang là .xlsx)")); };
+    script.src = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(fileId)}/gviz/tq?gid=${encodeURIComponent(gid)}&range=${encodeURIComponent(rangeStr)}&tqx=out:json;responseHandler:${cbName}`;
+    document.head.appendChild(script);
+  });
+}
+
+async function syncFromGoogleSheets(manual = false) {
+  const btn = document.getElementById("btnTopSync");
+  if (btn) { btn.classList.add("syncing"); btn.textContent = "⏳ Đang tải..."; }
+  const cfg = state.sheetCfg;
+  const gnInfo = extractSheetInfo(cfg.gnUrl);
+  const qtInfo = extractSheetInfo(cfg.qtUrl);
+  let gnUpdated = 0, qtUpdated = 0, modeUsed = "";
+
+  try {
+    // Tier 1: Apps Script Web App bridge (works for BOTH .xlsx and native Google Sheets!)
+    if (cfg.gasUrl && cfg.gasUrl.trim().startsWith("http")) {
+      const qs = new URLSearchParams({
+        gnId: gnInfo.id, gnGid: gnInfo.gid, gnSheet: cfg.gnSheet, gnStart: cfg.gnStart, gnEnd: cfg.gnEnd,
+        qtId: qtInfo.id, qtGid: qtInfo.gid, qtSheet: cfg.qtSheet, qtStart: cfg.qtStart, qtEnd: cfg.qtEnd
+      });
+      const r = await fetch(`${cfg.gasUrl.trim()}?${qs.toString()}`);
+      const data = await r.json();
+      if (data.gn && data.gn.rows && data.gn.rows.length) {
+        const parsedGn = parseGnRowsFromSheet(data.gn.rows, Number(cfg.gnStart));
+        if (parsedGn.length) { state.gnProjects = parsedGn; gnUpdated = parsedGn.length; }
+      }
+      if (data.qt && data.qt.rows && data.qt.rows.length) {
+        const parsedQt = parseQtRowsFromSheet(data.qt.rows, Number(cfg.qtStart));
+        if (parsedQt.length) { state.qtProjects = parsedQt; qtUpdated = parsedQt.length; }
+      }
+      modeUsed = "Apps Script Live";
+    } else {
+      // Tier 2: Direct Google Visualization JSONP (works natively when file is Google Sheets)
+      const [gnRows, qtRows] = await Promise.all([
+        fetchGvizJsonp(gnInfo.id, gnInfo.gid, `A${cfg.gnStart}:BA${cfg.gnEnd}`),
+        fetchGvizJsonp(qtInfo.id, qtInfo.gid, `A${cfg.qtStart}:M${cfg.qtEnd}`)
+      ]);
+      const parsedGn = parseGnRowsFromSheet(gnRows, Number(cfg.gnStart));
+      const parsedQt = parseQtRowsFromSheet(qtRows, Number(cfg.qtStart));
+      if (parsedGn.length) { state.gnProjects = parsedGn; gnUpdated = parsedGn.length; }
+      if (parsedQt.length) { state.qtProjects = parsedQt; qtUpdated = parsedQt.length; }
+      modeUsed = "Google Sheets JSONP";
+    }
+
+    if (gnUpdated > 0 || qtUpdated > 0) {
+      const now = new Date();
+      const dStr = `${String(now.getDate()).padStart(2,"0")}/${String(now.getMonth()+1).padStart(2,"0")}/${now.getFullYear()}`;
+      const tStr = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+      state.syncMeta = { reportDate: dStr, syncedAt: `${dStr} ${tStr} (${modeUsed})`, mode: "live" };
+      recordDailySnapshot();
+      saveState();
+      refreshCurrentView();
+      showToast(`Đồng bộ thành công! Giải ngân: ${gnUpdated} DA · QTDAHT: ${qtUpdated} DA.`);
+    } else {
+      throw new Error("Không tìm thấy dòng dữ liệu hợp lệ trong vùng đã cấu hình.");
+    }
+  } catch (err) {
+    if (manual) {
+      const isAdmin = state.currentUser && state.currentUser.role === "admin";
+      showToast(isAdmin
+        ? "File Drive là .xlsx: Vào tab Quản trị → dán link Apps Script để bật đồng bộ 1 chạm!"
+        : "Đang dùng bản số liệu mới nhất đã lưu. Liên hệ Boss Nhân để bật cầu nối Apps Script.");
+    }
+  } finally {
+    if (btn) { btn.classList.remove("syncing"); btn.textContent = "🔄 Đồng bộ"; }
+    updateSyncBanner();
+  }
+}
+
+function updateSyncBanner() {
+  const txtEl = document.getElementById("syncStatusText");
+  const dotEl = document.getElementById("syncDot");
+  if (txtEl) txtEl.textContent = `Cập nhật: ${state.syncMeta.syncedAt}`;
+  if (dotEl) dotEl.className = "sync-dot" + (state.syncMeta.mode === "live" ? "" : " warn");
+  const rDate = document.getElementById("lblReportDate");
+  if (rDate) rDate.textContent = state.syncMeta.reportDate;
+}
+
+// ==========================================
+// AUTH & NAVIGATION
+// ==========================================
+function quickLogin(uname) {
+  document.getElementById("inpUser").value = uname;
+  document.getElementById("inpPass").value = "123456";
+  doLogin(uname, "123456");
+}
+document.getElementById("loginForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  doLogin(document.getElementById("inpUser").value.trim(), document.getElementById("inpPass").value.trim());
+});
+
+function doLogin(username, password) {
+  const errEl = document.getElementById("loginError");
+  const user = state.users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+  if (!user) { errEl.textContent = "Sai tên đăng nhập hoặc mật khẩu."; errEl.classList.remove("hidden"); return; }
+  if (!user.active) { errEl.textContent = "Tài khoản này đã bị quản trị viên khóa."; errEl.classList.remove("hidden"); return; }
+  errEl.classList.add("hidden");
+  state.currentUser = user;
+  state.sourceFilter = "ALL";
+  state.subcatFilter = "ALL";
+  state.activeTab = "dashboard";
+  localStorage.setItem(STORAGE_KEYS.session, user.username);
+  enterApp();
+}
+
+function logout() {
+  state.currentUser = null;
+  localStorage.removeItem(STORAGE_KEYS.session);
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("loginScreen").classList.remove("hidden");
+}
+
+function enterApp() {
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+  document.getElementById("hdrUserName").textContent = state.currentUser.fullName;
+  document.getElementById("hdrRolePill").textContent = state.currentUser.roleLabel;
+  updateSyncBanner();
+  buildNav();
+  buildSourceFilters();
+  switchTab("dashboard");
+  if (state.sheetCfg.gasUrl && state.sheetCfg.gasUrl.startsWith("http")) {
+    syncFromGoogleSheets(false);
+  }
+}
+
+function canUserPropose() {
+  return Boolean(state.currentUser && (state.currentUser.role === "admin" || state.currentUser.canPropose));
+}
+function getScopedGnProjects() {
+  const u = state.currentUser;
+  if (!u || !u.allowedSources || u.allowedSources.includes("ALL")) return state.gnProjects;
+  return state.gnProjects.filter(p => u.allowedSources.includes(p.source));
+}
+function getFilteredGnProjects() {
+  return getScopedGnProjects().filter(p => {
+    if (state.sourceFilter !== "ALL" && p.source !== state.sourceFilter) return false;
+    if (state.subcatFilter !== "ALL" && p.subcat !== state.subcatFilter) return false;
+    return true;
+  });
+}
+
+function buildNav() {
+  const nav = document.getElementById("bottomNav");
+  const pendingCount = state.proposals.filter(p => p.status === "pending").length;
+  const items = [
+    { id: "dashboard", ico: "📊", label: "Tổng quan" },
+    { id: "disbursement", ico: "💰", label: "Giải ngân" },
+    { id: "qtdaht", ico: "📑", label: "Quyết toán" }
+  ];
+  if (canUserPropose()) items.push({ id: "proposals", ico: "📝", label: "Đề xuất", badge: pendingCount });
+  if (state.currentUser.role === "admin") items.push({ id: "admin", ico: "⚙️", label: "Quản trị" });
+  nav.innerHTML = items.map(it => `
+    <button class="nav-btn ${state.activeTab === it.id ? "active" : ""}" onclick="switchTab('${it.id}')">
+      <span class="ico">${it.ico}</span>
+      <span>${it.label}</span>
+      ${it.badge ? `<span class="nav-badge">${it.badge}</span>` : ""}
+    </button>
+  `).join("");
+}
+
+function switchTab(tabId) {
+  state.activeTab = tabId;
+  const map = { dashboard: "tabDashboard", disbursement: "tabDisbursement", qtdaht: "tabQtdaht", proposals: "tabProposals", admin: "tabAdmin" };
+  Object.keys(map).forEach(k => {
+    const el = document.getElementById(map[k]);
+    if (el) el.classList.toggle("hidden", k !== tabId);
+  });
+  buildNav();
+  refreshCurrentView();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function refreshCurrentView() {
+  updateSyncBanner();
+  buildSourceFilters();
+  if (state.activeTab === "dashboard") renderDashboard();
+  if (state.activeTab === "disbursement") renderGnProjects();
+  if (state.activeTab === "qtdaht") renderQtSection();
+  if (state.activeTab === "proposals") renderProposals();
+  if (state.activeTab === "admin") renderAdmin();
+}
+
+// ==========================================
+// TAB 1: DASHBOARD (GN + QTDAHT OVERVIEW)
+// ==========================================
+function buildSourceFilters() {
+  const scoped = getScopedGnProjects();
+  const sources = [...new Set(scoped.map(p => p.source))];
+  const wrap = document.getElementById("sourceFilterChips");
+  if (!wrap) return;
+  wrap.innerHTML = `<button class="chip ${state.sourceFilter === "ALL" ? "active" : ""}" onclick="setSourceFilter('ALL')">Tất cả nguồn (${scoped.length})</button>` +
+    sources.map(s => {
+      const cnt = scoped.filter(p => p.source === s).length;
+      return `<button class="chip ${state.sourceFilter === s ? "active" : ""}" onclick="setSourceFilter('${esc(s).replace(/'/g, "\\'")}')">${esc(shortSource(s))} (${cnt})</button>`;
+    }).join("");
+}
+function setPeriod(p) {
+  state.period = p;
+  document.querySelectorAll("#periodChips .chip").forEach(b => b.classList.toggle("active", b.dataset.period === p));
+  renderDashboard();
+}
+function setSourceFilter(src) { state.sourceFilter = src; buildSourceFilters(); renderDashboard(); }
+function setSubcatFilter(sc) {
+  state.subcatFilter = sc;
+  document.querySelectorAll("#subcatFilterChips .chip").forEach(b => b.classList.toggle("active", b.dataset.subcat === sc));
+  renderDashboard();
+}
+
+function computeGnMetrics(list) {
+  const kh = list.reduce((a, p) => a + p.kh_total, 0);
+  const kh26 = list.reduce((a, p) => a + p.kh_2026, 0);
+  const kh25 = list.reduce((a, p) => a + p.kh_2025kd, 0);
+  const gn = list.reduce((a, p) => a + p.gn_total, 0);
+  const gn26 = list.reduce((a, p) => a + p.gn_2026, 0);
+  const gn25 = list.reduce((a, p) => a + p.gn_2025kd, 0);
+  const gnPrev = list.reduce((a, p) => a + (p.gn_prev !== undefined ? p.gn_prev : p.gn_total), 0);
+  const uoc3011 = list.reduce((a, p) => a + p.uoc_30_11, 0);
+  const uoc3112 = list.reduce((a, p) => a + p.uoc_31_12, 0);
+  const uoc3101 = list.reduce((a, p) => a + p.uoc_31_01_27, 0);
+  const unspent = list.reduce((a, p) => a + p.unspent, 0);
+
+  const monthGain = gn - uoc3011;
+  const gnPrevWeek = gn - Math.max(0, monthGain * 0.45);
+  const rate = kh > 0 ? (gn / kh) * 100 : 0;
+  const baseGn = state.period === "month" ? uoc3011 : state.period === "week" ? gnPrevWeek : gnPrev;
+  const baseRate = kh > 0 ? (baseGn / kh) * 100 : 0;
+
+  return {
+    count: list.length, kh, kh26, kh25, gn, gn26, gn25,
+    rate, remain: Math.max(0, kh - gn),
+    uoc3011, gnPrev, gnPrevWeek, uoc3112, uoc3101, unspent,
+    diffVal: gn - baseGn, diffRate: rate - baseRate,
+    rate3112: kh > 0 ? (uoc3112 / kh) * 100 : 0,
+    rate3101: kh > 0 ? (uoc3101 / kh) * 100 : 0
+  };
+}
+
+function renderDashboard() {
+  const list = getFilteredGnProjects();
+  const m = computeGnMetrics(list);
+  const periodLabel = state.period === "month" ? "vs 30/11" : state.period === "week" ? "vs tuần trước" : "vs kỳ trước";
+  const sign = m.diffVal >= 0 ? "+" : "";
+  const deltaCls = m.diffVal > 0.01 ? "up" : m.diffVal < -0.01 ? "down" : "flat";
+  const arrow = m.diffVal > 0.01 ? "▲" : m.diffVal < -0.01 ? "▼" : "●";
+
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi navy">
+      <div class="kpi-label">Kế hoạch vốn 2026</div>
+      <div class="kpi-val">${fmtNum(m.kh, 2)}</div>
+      <div class="kpi-sub">trđ · ${m.count} danh mục</div>
+      <div class="kpi-sub">KH26: ${fmtNum(m.kh26, 0)} · KD25: ${fmtNum(m.kh25, 0)}</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">Lũy kế giải ngân</div>
+      <div class="kpi-val">${fmtNum(m.gn, 2)}</div>
+      <div class="kpi-sub">Đạt <strong>${fmtPct(m.rate)}</strong> kế hoạch</div>
+      <div class="delta ${deltaCls}">${arrow} ${sign}${fmtNum(m.diffVal, 2)} trđ (${sign}${fmtNum(m.diffRate, 2)}%) ${periodLabel}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Ước đến 31/12/2026</div>
+      <div class="kpi-val">${fmtNum(m.uoc3112, 2)}</div>
+      <div class="kpi-sub">Đạt <strong>${fmtPct(m.rate3112)}</strong> KH</div>
+      <div class="pbar"><div class="pbar-fill" style="width:${Math.min(100, m.rate3112)}%;background:var(--blue);"></div></div>
+    </div>
+    <div class="kpi amber">
+      <div class="kpi-label">Còn phải giải ngân</div>
+      <div class="kpi-val">${fmtNum(m.remain, 2)}</div>
+      <div class="kpi-sub">Không hết: <strong>${fmtNum(m.unspent, 2)}</strong> trđ</div>
+      <div class="kpi-sub">Ước 31/01/27: <strong>${fmtPct(m.rate3101)}</strong></div>
+    </div>
+  `;
+
+  renderGnCharts(list, m);
+
+  // Compare Table
+  const cmpRows = [
+    { label: "Ước tháng trước (30/11/2026)", val: m.uoc3011 },
+    { label: "Ước tuần trước", val: m.gnPrevWeek },
+    { label: "Kỳ báo cáo trước (16/12/2026)", val: m.gnPrev },
+    { label: `Thực tế hiện tại (${state.syncMeta.reportDate})`, val: m.gn, bold: true },
+    { label: "Ước giải ngân 31/12/2026", val: m.uoc3112 },
+    { label: "Ước giải ngân 31/01/2027", val: m.uoc3101 }
+  ];
+  document.getElementById("compareTableWrap").innerHTML = `
+    <table>
+      <tr><th>Mốc thời gian</th><th class="num">Lũy kế (trđ)</th><th class="num">Tỷ lệ</th><th class="num">Chênh lệch</th></tr>
+      ${cmpRows.map(r => {
+        const rate = m.kh > 0 ? (r.val / m.kh) * 100 : 0;
+        const diff = m.gn - r.val;
+        return `<tr style="${r.bold ? "background:#eff6ff;font-weight:800;" : ""}">
+          <td>${r.label}</td>
+          <td class="num">${fmtNum(r.val, 2)}</td>
+          <td class="num">${fmtPct(rate)}</td>
+          <td class="num" style="color:${r.bold ? "var(--blue)" : diff >= 0 ? "var(--green)" : "var(--amber)"};">${r.bold ? "Mốc gốc" : (diff >= 0 ? "+" : "") + fmtNum(diff, 2)}</td>
+        </tr>`;
+      }).join("")}
+    </table>
+  `;
+
+  // Focus projects
+  const focus = [...list]
+    .filter(p => p.kh_total > 0 && (p.gn_total / p.kh_total) * 100 < 85)
+    .sort((a, b) => (b.kh_total - b.gn_total) - (a.kh_total - a.gn_total))
+    .slice(0, 6);
+  document.getElementById("focusList").innerHTML = focus.length ? focus.map(p => {
+    const r = p.kh_total > 0 ? (p.gn_total / p.kh_total) * 100 : 0;
+    return `
+      <div onclick="openGnDetail('${p.id}')" style="padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer;">
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
+          <div style="font-size:12.5px;font-weight:700;line-height:1.35;"><span class="proj-stt">${esc(p.stt)}</span>${esc(p.name)}</div>
+          <span class="rate-tag ${r < 50 ? "rate-low" : "rate-mid"}">${fmtPct(r)}</span>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;">
+          KH: <strong>${fmtNum(p.kh_total, 1)}</strong> · GN: <strong>${fmtNum(p.gn_total, 1)}</strong> · Còn: <strong style="color:var(--red);">${fmtNum(p.kh_total - p.gn_total, 1)} trđ</strong>
+        </div>
+      </div>
+    `;
+  }).join("") : `<div class="card-sub">Không có dự án dưới 85% trong bộ lọc hiện tại.</div>`;
+
+  // QTDAHT Summary Card on Dashboard
+  const qtTot = state.qtProjects.length;
+  const qtApp = state.qtProjects.filter(x => x.status === "approved").length;
+  const qtSub = state.qtProjects.filter(x => x.status === "submitted").length;
+  const qtPen = state.qtProjects.filter(x => x.status === "pending").length;
+  const qtIss = state.qtProjects.filter(x => x.issue).length;
+  const pApp = qtTot ? (qtApp / qtTot) * 100 : 0;
+  const pSub = qtTot ? (qtSub / qtTot) * 100 : 0;
+  const pPen = qtTot ? (qtPen / qtTot) * 100 : 0;
+
+  document.getElementById("dashQtSummaryCard").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">
+      <strong style="font-size:14px;color:var(--navy);">Tổng danh mục QTDAHT: ${qtTot} dự án</strong>
+      <span style="font-size:12px;font-weight:800;color:var(--green);">Đã duyệt ${fmtPct(pApp)}</span>
+    </div>
+    <div class="seg-bar">
+      <div style="width:${pApp}%;background:var(--green);" title="Đã phê duyệt"></div>
+      <div style="width:${pSub}%;background:var(--blue);" title="Đã trình thẩm tra"></div>
+      <div style="width:${pPen}%;background:var(--amber);" title="Chưa trình"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;text-align:center;">
+      <div style="background:var(--green-soft);border-radius:9px;padding:7px 4px;">
+        <div style="font-size:17px;font-weight:800;color:var(--green);">${qtApp}</div>
+        <div style="font-size:10.5px;color:#065f46;font-weight:600;">Đã phê duyệt</div>
+      </div>
+      <div style="background:var(--blue-soft);border-radius:9px;padding:7px 4px;">
+        <div style="font-size:17px;font-weight:800;color:var(--blue);">${qtSub}</div>
+        <div style="font-size:10.5px;color:#1e40af;font-weight:600;">Đã trình thẩm tra</div>
+      </div>
+      <div style="background:var(--amber-soft);border-radius:9px;padding:7px 4px;">
+        <div style="font-size:17px;font-weight:800;color:var(--amber);">${qtPen}</div>
+        <div style="font-size:10.5px;color:#92400e;font-weight:600;">Chưa trình QT</div>
+      </div>
+    </div>
+    <div style="margin-top:9px;font-size:11.5px;color:var(--red);font-weight:700;">
+      ⚠ Có ${qtIss} dự án vướng mắc (chủ yếu chưa phê duyệt quyết toán chi phí GPMB).
+    </div>
+  `;
+}
+
+function destroyChart(key) {
+  if (state.charts[key]) { state.charts[key].destroy(); delete state.charts[key]; }
+}
+
+function renderGnCharts(list, m) {
+  if (typeof Chart === "undefined") return;
+  destroyChart("timeline");
+  state.charts.timeline = new Chart(document.getElementById("chartTimeline").getContext("2d"), {
+    type: "line",
+    data: {
+      labels: ["30/11", "Tuần trước", "16/12", `Hiện tại (${state.syncMeta.reportDate.slice(0,5)})`, "Ước 31/12", "Ước 31/01"],
+      datasets: [
+        {
+          label: "Giải ngân lũy kế (trđ)",
+          data: [m.uoc3011, m.gnPrevWeek, m.gnPrev, m.gn, m.uoc3112, m.uoc3101].map(v => Math.round(v * 100) / 100),
+          borderColor: "#1d4ed8", backgroundColor: "rgba(29,78,216,0.12)",
+          fill: true, tension: 0.3, pointRadius: 4, pointBackgroundColor: "#0f2952", borderWidth: 2.5
+        },
+        {
+          label: "Kế hoạch vốn (trđ)",
+          data: [m.kh, m.kh, m.kh, m.kh, m.kh, m.kh].map(v => Math.round(v * 100) / 100),
+          borderColor: "#dc2626", borderDash: [5, 5], pointRadius: 0, borderWidth: 1.5, fill: false
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } },
+      scales: {
+        y: { ticks: { font: { size: 10 }, callback: v => Number(v).toLocaleString("vi-VN") } },
+        x: { ticks: { font: { size: 10 } } }
+      }
+    }
+  });
+
+  destroyChart("sources");
+  const srcMap = {};
+  list.forEach(p => {
+    const k = shortSource(p.source);
+    if (!srcMap[k]) srcMap[k] = { kh: 0, gn: 0 };
+    srcMap[k].kh += p.kh_total; srcMap[k].gn += p.gn_total;
+  });
+  const srcLabels = Object.keys(srcMap);
+  state.charts.sources = new Chart(document.getElementById("chartSources").getContext("2d"), {
+    type: "bar",
+    data: {
+      labels: srcLabels,
+      datasets: [
+        { label: "Kế hoạch vốn", data: srcLabels.map(k => Math.round(srcMap[k].kh)), backgroundColor: "#cbd5e1", borderRadius: 6 },
+        { label: "Đã giải ngân", data: srcLabels.map(k => Math.round(srcMap[k].gn)), backgroundColor: "#059669", borderRadius: 6 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } },
+      scales: { y: { ticks: { font: { size: 10 }, callback: v => Number(v).toLocaleString("vi-VN") } } }
+    }
+  });
+
+  destroyChart("status");
+  let high = 0, mid = 0, low = 0;
+  list.forEach(p => {
+    const r = p.kh_total > 0 ? (p.gn_total / p.kh_total) * 100 : 0;
+    if (r >= 95) high++; else if (r >= 70) mid++; else low++;
+  });
+  document.getElementById("chartStatusSub").textContent = `Tổng cộng ${list.length} dự án đang hiển thị`;
+  state.charts.status = new Chart(document.getElementById("chartStatus").getContext("2d"), {
+    type: "doughnut",
+    data: {
+      labels: [`Đạt ≥ 95% (${high})`, `70% – 95% (${mid})`, `Dưới 70% (${low})`],
+      datasets: [{ data: [high, mid, low], backgroundColor: ["#059669", "#f59e0b", "#dc2626"], borderWidth: 2, borderColor: "#fff" }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: "60%",
+      plugins: { legend: { position: "right", labels: { boxWidth: 12, font: { size: 11.5 } } } }
+    }
+  });
+}
+
+// ==========================================
+// TAB 2: GIẢI NGÂN LIST & DETAIL
+// ==========================================
+function setGnStatus(st, btn) {
+  state.gnStatusFilter = st;
+  btn.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderGnProjects();
+}
+
+function renderGnProjects() {
+  const q = (document.getElementById("gnSearch").value || "").trim().toLowerCase();
+  const list = getScopedGnProjects().filter(p => {
+    const r = p.kh_total > 0 ? (p.gn_total / p.kh_total) * 100 : 0;
+    if (state.gnStatusFilter === "LOW" && r >= 80) return false;
+    if (state.gnStatusFilter === "MID" && (r < 80 || r >= 99.99)) return false;
+    if (state.gnStatusFilter === "DONE" && r < 99.99) return false;
+    if (state.gnStatusFilter === "UNSPENT" && p.unspent <= 0) return false;
+    if (q && !`${p.stt} ${p.name} ${p.source} ${p.progress} ${p.note} ${p.reason}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  document.getElementById("gnCountInfo").textContent = `Hiển thị ${list.length} / ${getScopedGnProjects().length} danh mục dự án (PL01 · dòng ${state.sheetCfg.gnStart}–${state.sheetCfg.gnEnd})`;
+  const allowProp = canUserPropose();
+
+  document.getElementById("gnProjectsList").innerHTML = list.map(p => {
+    const r = p.kh_total > 0 ? (p.gn_total / p.kh_total) * 100 : 0;
+    const rCls = r >= 95 ? "rate-high" : r >= 70 ? "rate-mid" : "rate-low";
+    const barColor = r >= 95 ? "var(--green)" : r >= 70 ? "var(--amber)" : "var(--red)";
+    return `
+      <div class="proj-item" onclick="openGnDetail('${p.id}')">
+        <div class="proj-top">
+          <div class="proj-name"><span class="proj-stt">${esc(p.stt)}</span>${esc(p.name)}</div>
+          <span class="rate-tag ${rCls}">${fmtPct(r)}</span>
+        </div>
+        <div class="proj-meta">
+          <span>🏦 ${esc(shortSource(p.source))}</span>
+          <span>📂 ${esc(p.subcat.includes("chuyển tiếp") ? "Chuyển tiếp" : "Quyết toán")}</span>
+          ${p.note ? `<span style="color:var(--amber);font-weight:700;">⚠ ${esc(p.note)}</span>` : ""}
+        </div>
+        <div class="pbar"><div class="pbar-fill" style="width:${Math.min(100, r)}%;background:${barColor};"></div></div>
+        <div class="proj-nums">
+          <div><span>KH vốn 2026</span><strong>${fmtNum(p.kh_total, 2)}</strong></div>
+          <div><span>Đã giải ngân</span><strong>${fmtNum(p.gn_total, 2)}</strong></div>
+          <div><span>Ước 31/12</span><strong>${fmtNum(p.uoc_31_12, 2)}</strong></div>
+        </div>
+        ${allowProp ? `
+          <div class="proj-actions" onclick="event.stopPropagation()">
+            <button class="btn-sm amber" onclick="openGnProposalModal('${p.id}')">✏️ Đề xuất chỉnh sửa</button>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }).join("") || `<div class="card">Không tìm thấy dự án phù hợp.</div>`;
+}
+
+function openGnDetail(pid) {
+  const p = state.gnProjects.find(x => x.id === pid);
+  if (!p) return;
+  const r = p.kh_total > 0 ? (p.gn_total / p.kh_total) * 100 : 0;
+  document.getElementById("modalTitle").textContent = `Giải ngân · Dự án ${p.stt} (Dòng ${p.sheetRow})`;
+  document.getElementById("modalBody").innerHTML = `
+    <div style="font-size:14px;font-weight:800;color:var(--navy);line-height:1.4;margin-bottom:6px;">${esc(p.name)}</div>
+    <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">${esc(p.source)} · ${esc(p.subcat)}</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Chỉ tiêu (ĐVT: triệu đồng)</th><th class="num">Giá trị</th></tr>
+        <tr><td>Kế hoạch vốn 2026 (Tổng)</td><td class="num"><strong>${fmtNum(p.kh_total, 2)}</strong></td></tr>
+        <tr><td>&nbsp;&nbsp;• Vốn KH 2026</td><td class="num">${fmtNum(p.kh_2026, 2)}</td></tr>
+        <tr><td>&nbsp;&nbsp;• Vốn 2025 kéo dài</td><td class="num">${fmtNum(p.kh_2025kd, 2)}</td></tr>
+        <tr><td>Lũy kế giải ngân (${esc(state.syncMeta.reportDate)})</td><td class="num"><strong style="color:var(--green);">${fmtNum(p.gn_total, 2)} (${fmtPct(r)})</strong></td></tr>
+        <tr><td>Ước giải ngân 30/11/2026</td><td class="num">${fmtNum(p.uoc_30_11, 2)}</td></tr>
+        <tr><td>Ước giải ngân 31/12/2026</td><td class="num"><strong>${fmtNum(p.uoc_31_12, 2)}</strong></td></tr>
+        <tr><td>Ước giải ngân 31/01/2027</td><td class="num">${fmtNum(p.uoc_31_01_27, 2)}</td></tr>
+        <tr><td>Vốn còn lại không hết</td><td class="num" style="color:${p.unspent > 0 ? "var(--red)" : "var(--muted)"};">${fmtNum(p.unspent, 2)}</td></tr>
+      </table>
+    </div>
+    <div style="margin-top:11px;font-size:12.5px;line-height:1.5;">
+      <div><strong>Tiến độ triển khai:</strong> ${esc(p.progress || "Chưa có cập nhật")}</div>
+      ${p.reason ? `<div style="margin-top:4px;"><strong>Nguyên nhân không hết vốn:</strong> ${esc(p.reason)}</div>` : ""}
+      ${p.note ? `<div style="margin-top:4px;"><strong>Ghi chú:</strong> ${esc(p.note)}</div>` : ""}
+    </div>
+    ${canUserPropose() ? `<div style="margin-top:14px;"><button class="btn-primary" onclick="openGnProposalModal('${p.id}')">✏️ Đề xuất chỉnh sửa dự án này</button></div>` : ""}
+  `;
+  openModal();
+}
+
+// ==========================================
+// TAB 3: QUYẾT TOÁN DỰ ÁN HOÀN THÀNH (QTDAHT)
+// ==========================================
+function setQtFilter(f, btn) {
+  state.qtFilter = f;
+  btn.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderQtSection();
+}
+
+function getFilteredQtProjects() {
+  const q = (document.getElementById("qtSearch")?.value || "").trim().toLowerCase();
+  return state.qtProjects.filter(p => {
+    if (state.qtFilter === "approved" && p.status !== "approved") return false;
+    if (state.qtFilter === "submitted" && p.status !== "submitted") return false;
+    if (state.qtFilter === "pending" && p.status !== "pending") return false;
+    if (state.qtFilter === "issue" && !p.issue) return false;
+    if (q && !`${p.stt} ${p.name} ${p.decision} ${p.submission} ${p.issue} ${p.note}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+function renderQtSection() {
+  const all = state.qtProjects;
+  const filtered = getFilteredQtProjects();
+  const base = state.qtFilter === "ALL" && !(document.getElementById("qtSearch")?.value || "").trim() ? all : filtered;
+
+  const tot = base.length;
+  const app = base.filter(x => x.status === "approved").length;
+  const sub = base.filter(x => x.status === "submitted").length;
+  const pen = base.filter(x => x.status === "pending").length;
+  const iss = base.filter(x => x.issue).length;
+
+  document.getElementById("qtKpiGrid").innerHTML = `
+    <div class="kpi teal">
+      <div class="kpi-label">Tổng dự án QTDAHT</div>
+      <div class="kpi-val">${tot}</div>
+      <div class="kpi-sub">PL 5.1 · Dòng ${state.sheetCfg.qtStart}–${state.sheetCfg.qtEnd}</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">Đã phê duyệt QTDAHT</div>
+      <div class="kpi-val">${app}</div>
+      <div class="kpi-sub">Đạt <strong>${fmtPct(tot ? (app/tot)*100 : 0)}</strong> danh mục</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Đã trình thẩm tra</div>
+      <div class="kpi-val">${sub}</div>
+      <div class="kpi-sub">Chiếm <strong>${fmtPct(tot ? (sub/tot)*100 : 0)}</strong> (Chờ phê duyệt)</div>
+    </div>
+    <div class="kpi red">
+      <div class="kpi-label">Chưa trình / Vướng mắc</div>
+      <div class="kpi-val">${pen} <span style="font-size:13px;font-weight:700;color:var(--red);">(${iss} vướng)</span></div>
+      <div class="kpi-sub">Vướng quyết toán GPMB &amp; lập HS</div>
+    </div>
+  `;
+
+  renderQtCharts(base, app, sub, pen);
+  renderQtProjects();
+}
+
+function renderQtCharts(list, app, sub, pen) {
+  if (typeof Chart === "undefined") return;
+  destroyChart("qtStatus");
+  document.getElementById("qtChartSub").textContent = `Tổng ${list.length} dự án đang hiển thị`;
+  state.charts.qtStatus = new Chart(document.getElementById("chartQtStatus").getContext("2d"), {
+    type: "doughnut",
+    data: {
+      labels: [`Đã phê duyệt (${app})`, `Đã trình thẩm tra (${sub})`, `Chưa trình QT (${pen})`],
+      datasets: [{ data: [app, sub, pen], backgroundColor: ["#059669", "#1d4ed8", "#f59e0b"], borderWidth: 2, borderColor: "#fff" }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: "60%",
+      plugins: { legend: { position: "right", labels: { boxWidth: 12, font: { size: 11.5 } } } }
+    }
+  });
+
+  destroyChart("qtMonthly");
+  const monthCounts = Array(12).fill(0);
+  list.filter(p => p.status === "approved" && p.month >= 1 && p.month <= 12).forEach(p => { monthCounts[p.month - 1]++; });
+  state.charts.qtMonthly = new Chart(document.getElementById("chartQtMonthly").getContext("2d"), {
+    type: "bar",
+    data: {
+      labels: ["T1","T2","T3","T4","T5","T6","T7","T8","T9","T10","T11","T12"],
+      datasets: [{ label: "Số QĐ phê duyệt QTDAHT", data: monthCounts, backgroundColor: "#0d9488", borderRadius: 5 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 10 } } }, x: { ticks: { font: { size: 10 } } } }
+    }
+  });
+}
+
+function renderQtProjects() {
+  const list = getFilteredQtProjects();
+  const allowProp = canUserPropose();
+  document.getElementById("qtCountInfo").textContent = `Hiển thị ${list.length} / ${state.qtProjects.length} dự án QTDAHT`;
+
+  document.getElementById("qtProjectsList").innerHTML = list.map(p => {
+    const stMap = {
+      approved: { txt: "Đã phê duyệt", cls: "rate-high" },
+      submitted: { txt: "Đã trình thẩm tra", cls: "rate-blue" },
+      pending: { txt: "Chưa trình QT", cls: "rate-mid" }
+    };
+    const st = stMap[p.status] || stMap.pending;
+    return `
+      <div class="proj-item" onclick="openQtDetail('${p.id}')">
+        <div class="proj-top">
+          <div class="proj-name"><span class="proj-stt qt">${esc(p.stt)}</span>${esc(p.name)}</div>
+          <span class="rate-tag ${st.cls}">${st.txt}</span>
+        </div>
+        <div class="proj-meta">
+          ${p.decision ? `<span style="color:var(--green);font-weight:700;">📄 QĐ: ${esc(p.decision)}</span>` : ""}
+          ${p.submission ? `<span style="color:var(--blue);font-weight:700;">📨 TTr: ${esc(p.submission)}</span>` : ""}
+          ${p.issue ? `<span style="color:var(--red);font-weight:700;">⚠ ${esc(p.issue)}</span>` : ""}
+          ${p.note ? `<span>📝 ${esc(p.note)}</span>` : ""}
+        </div>
+        ${allowProp ? `
+          <div class="proj-actions" onclick="event.stopPropagation()">
+            <button class="btn-sm amber" onclick="openQtProposalModal('${p.id}')">✏️ Đề xuất chỉnh sửa</button>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }).join("") || `<div class="card">Không tìm thấy dự án QTDAHT phù hợp.</div>`;
+}
+
+function openQtDetail(pid) {
+  const p = state.qtProjects.find(x => x.id === pid);
+  if (!p) return;
+  const stTxt = p.status === "approved" ? "Đã phê duyệt QTDAHT" : p.status === "submitted" ? "Đã trình thẩm tra, chờ phê duyệt" : "Đã hoàn thành nhưng chưa trình thẩm tra, phê duyệt";
+  document.getElementById("modalTitle").textContent = `QTDAHT · STT ${p.stt} (Dòng ${p.sheetRow})`;
+  document.getElementById("modalBody").innerHTML = `
+    <div style="font-size:14px;font-weight:800;color:var(--navy);line-height:1.4;margin-bottom:10px;">${esc(p.name)}</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Thông tin</th><th>Chi tiết</th></tr>
+        <tr><td>Trạng thái QTDAHT</td><td><strong>${stTxt}</strong></td></tr>
+        <tr><td>Số QĐ phê duyệt</td><td>${esc(p.decision || "—")}</td></tr>
+        <tr><td>Số Tờ trình thẩm tra</td><td>${esc(p.submission || "—")}</td></tr>
+        <tr><td>Vướng mắc / Nguyên nhân</td><td style="color:${p.issue ? "var(--red)" : "var(--muted)"};">${esc(p.issue || "Không ghi nhận")}</td></tr>
+        <tr><td>Ghi chú</td><td>${esc(p.note || "—")}</td></tr>
+      </table>
+    </div>
+    ${canUserPropose() ? `<div style="margin-top:14px;"><button class="btn-primary" onclick="openQtProposalModal('${p.id}')">✏️ Đề xuất chỉnh sửa dự án này</button></div>` : ""}
+  `;
+  openModal();
+}
+
+// ==========================================
+// TAB 4: PROPOSALS (BOTH GN & QTDAHT)
+// ==========================================
+function setPropFilter(st, btn) {
+  state.propFilter = st;
+  btn.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderProposals();
+}
+
+function openGnProposalModal(pid) {
+  if (!canUserPropose()) return;
+  const p = state.gnProjects.find(x => x.id === pid);
+  if (!p) return;
+  document.getElementById("modalTitle").textContent = `Đề xuất chỉnh sửa Giải ngân · ${p.stt}`;
+  document.getElementById("modalBody").innerHTML = `
+    <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:10px;">${esc(p.name)}</div>
+    <form id="propForm">
+      <div class="field"><label>Lũy kế giải ngân (trđ) — Hiện tại: ${fmtNum(p.gn_total, 2)}</label><input type="number" step="0.01" id="pfGn" value="${p.gn_total}" required /></div>
+      <div class="field"><label>Ước giải ngân 31/12 (trđ) — Hiện tại: ${fmtNum(p.uoc_31_12, 2)}</label><input type="number" step="0.01" id="pfUoc31" value="${p.uoc_31_12}" required /></div>
+      <div class="field"><label>Tiến độ triển khai</label><textarea id="pfProg" rows="3">${esc(p.progress)}</textarea></div>
+      <div class="field"><label>Ghi chú / Vướng mắc</label><input type="text" id="pfNote" value="${esc(p.note)}" /></div>
+      <div class="field"><label>Lý do đề xuất chỉnh sửa *</label><input type="text" id="pfReason" placeholder="VD: Cập nhật số liệu thanh toán đợt mới..." required /></div>
+      <button class="btn-primary" type="submit">Gửi đề xuất chỉnh sửa</button>
+    </form>
+  `;
+  document.getElementById("propForm").onsubmit = (e) => {
+    e.preventDefault();
+    const newGn = parseFloat(document.getElementById("pfGn").value);
+    const newUoc = parseFloat(document.getElementById("pfUoc31").value);
+    const newProg = document.getElementById("pfProg").value.trim();
+    const newNote = document.getElementById("pfNote").value.trim();
+    const reason = document.getElementById("pfReason").value.trim();
+    const changes = {};
+    if (Math.abs(newGn - p.gn_total) > 1e-4) changes.gn_total = { old: p.gn_total, new: newGn, label: "Lũy kế giải ngân (trđ)" };
+    if (Math.abs(newUoc - p.uoc_31_12) > 1e-4) changes.uoc_31_12 = { old: p.uoc_31_12, new: newUoc, label: "Ước giải ngân 31/12 (trđ)" };
+    if (newProg !== p.progress) changes.progress = { old: p.progress, new: newProg, label: "Tiến độ triển khai" };
+    if (newNote !== p.note) changes.note = { old: p.note, new: newNote, label: "Ghi chú" };
+    submitProposal("gn", p, changes, reason);
+  };
+  openModal();
+}
+
+function openQtProposalModal(pid) {
+  if (!canUserPropose()) return;
+  const p = state.qtProjects.find(x => x.id === pid);
+  if (!p) return;
+  document.getElementById("modalTitle").textContent = `Đề xuất chỉnh sửa QTDAHT · STT ${p.stt}`;
+  document.getElementById("modalBody").innerHTML = `
+    <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:10px;">${esc(p.name)}</div>
+    <form id="propQtForm">
+      <div class="field">
+        <label>Trạng thái quyết toán</label>
+        <select id="pqStatus">
+          <option value="approved" ${p.status==="approved"?"selected":""}>Đã phê duyệt QTDAHT</option>
+          <option value="submitted" ${p.status==="submitted"?"selected":""}>Đã trình thẩm tra, chờ phê duyệt</option>
+          <option value="pending" ${p.status==="pending"?"selected":""}>Chưa trình thẩm tra, phê duyệt</option>
+        </select>
+      </div>
+      <div class="field"><label>Số QĐ phê duyệt QTDAHT</label><input id="pqDec" value="${esc(p.decision)}" placeholder="VD: .../QĐ-UBND ngày ..." /></div>
+      <div class="field"><label>Số Tờ trình thẩm tra QTDAHT</label><input id="pqSub" value="${esc(p.submission)}" placeholder="VD: .../TTr-BQLDA ngày ..." /></div>
+      <div class="field"><label>Vướng mắc / Tình trạng xử lý</label><textarea id="pqIssue" rows="2">${esc(p.issue)}</textarea></div>
+      <div class="field"><label>Ghi chú</label><input id="pqNote" value="${esc(p.note)}" /></div>
+      <div class="field"><label>Lý do đề xuất chỉnh sửa *</label><input id="pqReason" placeholder="VD: Đã có QĐ phê duyệt mới / Đã trình hồ sơ..." required /></div>
+      <button class="btn-primary" type="submit">Gửi đề xuất chỉnh sửa</button>
+    </form>
+  `;
+  document.getElementById("propQtForm").onsubmit = (e) => {
+    e.preventDefault();
+    const st = document.getElementById("pqStatus").value;
+    const dec = document.getElementById("pqDec").value.trim();
+    const sub = document.getElementById("pqSub").value.trim();
+    const iss = document.getElementById("pqIssue").value.trim();
+    const note = document.getElementById("pqNote").value.trim();
+    const reason = document.getElementById("pqReason").value.trim();
+    const changes = {};
+    if (st !== p.status) changes.status = { old: p.status, new: st, label: "Trạng thái QTDAHT" };
+    if (dec !== p.decision) changes.decision = { old: p.decision, new: dec, label: "Số QĐ phê duyệt" };
+    if (sub !== p.submission) changes.submission = { old: p.submission, new: sub, label: "Số Tờ trình" };
+    if (iss !== p.issue) changes.issue = { old: p.issue, new: iss, label: "Vướng mắc / Tình trạng" };
+    if (note !== p.note) changes.note = { old: p.note, new: note, label: "Ghi chú" };
+    submitProposal("qt", p, changes, reason);
+  };
+  openModal();
+}
+
+function submitProposal(module, proj, changes, reason) {
+  if (!Object.keys(changes).length) { showToast("Chưa có nội dung nào thay đổi."); return; }
+  const now = new Date();
+  const ts = `${String(now.getDate()).padStart(2,"0")}/${String(now.getMonth()+1).padStart(2,"0")}/${now.getFullYear()} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+  state.proposals.unshift({
+    id: "PROP_" + Date.now(), module, projectId: proj.id, projectStt: proj.stt, projectName: proj.name,
+    author: state.currentUser.username, authorName: state.currentUser.fullName,
+    createdAt: ts, status: "pending", changes, reason, adminNote: ""
+  });
+  saveState();
+  closeModal();
+  buildNav();
+  showToast("Đã gửi đề xuất chỉnh sửa thành công!");
+  if (state.activeTab === "proposals") renderProposals();
+}
+
+function renderProposals() {
+  const isAdmin = state.currentUser.role === "admin";
+  const list = state.proposals.filter(pr => state.propFilter === "ALL" || pr.status === state.propFilter);
+  const stLabels = { approved: "Đã phê duyệt", submitted: "Đã trình thẩm tra", pending: "Chưa trình QT" };
+
+  document.getElementById("proposalsList").innerHTML = list.map(pr => {
+    const stLabel = pr.status === "pending" ? "Chờ duyệt" : pr.status === "approved" ? "Đã duyệt & Áp dụng" : "Đã từ chối";
+    const stCls = pr.status === "pending" ? "st-pending" : pr.status === "approved" ? "st-approved" : "st-rejected";
+    const modTag = pr.module === "qt" ? `<span class="proj-stt qt">QTDAHT ${esc(pr.projectStt)}</span>` : `<span class="proj-stt">Giải ngân ${esc(pr.projectStt)}</span>`;
+    const diffHtml = Object.keys(pr.changes).map(k => {
+      const c = pr.changes[k];
+      let oVal = typeof c.old === "number" ? fmtNum(c.old, 2) : (c.old || "(Trống)");
+      let nVal = typeof c.new === "number" ? fmtNum(c.new, 2) : (c.new || "(Trống)");
+      if (k === "status") { oVal = stLabels[oVal] || oVal; nVal = stLabels[nVal] || nVal; }
+      return `<div class="diff-row"><strong>${esc(c.label)}:</strong> <span class="diff-old">${esc(oVal)}</span> → <span class="diff-new">${esc(nVal)}</span></div>`;
+    }).join("");
+
+    return `
+      <div class="prop-card ${pr.status}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+          <span class="status-badge ${stCls}">${stLabel}</span>
+          <span style="font-size:11px;color:var(--muted);">${esc(pr.createdAt)}</span>
+        </div>
+        <div style="font-size:13px;font-weight:800;color:var(--navy);">${modTag}${esc(pr.projectName)}</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">Người đề xuất: <strong>${esc(pr.authorName)}</strong></div>
+        <div class="diff-box">${diffHtml}</div>
+        <div style="font-size:12px;"><strong>Lý do:</strong> ${esc(pr.reason)}</div>
+        ${pr.adminNote ? `<div style="font-size:12px;margin-top:4px;color:var(--blue);"><strong>Phản hồi Admin:</strong> ${esc(pr.adminNote)}</div>` : ""}
+        ${isAdmin && pr.status === "pending" ? `
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button class="btn-sm green" onclick="approveProposal('${pr.id}')">✓ Duyệt &amp; Áp dụng ngay</button>
+            <button class="btn-sm red" onclick="rejectProposal('${pr.id}')">✕ Từ chối</button>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }).join("") || `<div class="card">Chưa có đề xuất nào trong mục này.</div>`;
+}
+
+function approveProposal(id) {
+  const pr = state.proposals.find(x => x.id === id);
+  if (!pr) return;
+  if (pr.module === "qt") {
+    const proj = state.qtProjects.find(p => p.id === pr.projectId);
+    if (proj) {
+      Object.keys(pr.changes).forEach(k => { proj[k] = pr.changes[k].new; });
+      const m = (proj.decision || proj.submission || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (m) proj.month = parseInt(m[2], 10);
+    }
+  } else {
+    const proj = state.gnProjects.find(p => p.id === pr.projectId);
+    if (proj) {
+      Object.keys(pr.changes).forEach(k => {
+        proj[k] = pr.changes[k].new;
+        if (k === "gn_total") {
+          if (proj.kh_2025kd > 0 && proj.kh_2026 === 0) proj.gn_2025kd = pr.changes[k].new;
+          else proj.gn_2026 = pr.changes[k].new;
+        }
+      });
+    }
+  }
+  pr.status = "approved";
+  pr.adminNote = "Boss Nhân đã duyệt và áp dụng trực tiếp vào dữ liệu hệ thống.";
+  saveState();
+  buildNav();
+  renderProposals();
+  showToast("Đã duyệt! Toàn bộ KPI và biểu đồ đã tự động tính lại.");
+}
+
+function rejectProposal(id) {
+  const pr = state.proposals.find(x => x.id === id);
+  if (!pr) return;
+  const note = prompt("Nhập lý do từ chối đề xuất:", "Giữ nguyên số liệu theo Google Sheets hiện hành.");
+  if (note === null) return;
+  pr.status = "rejected";
+  pr.adminNote = note || "Không phê duyệt điều chỉnh.";
+  saveState();
+  buildNav();
+  renderProposals();
+  showToast("Đã từ chối đề xuất.");
+}
+
+// ==========================================
+// TAB 5: ADMIN & GOOGLE SHEETS CONFIG
+// ==========================================
+function renderAdmin() {
+  const cfg = state.sheetCfg;
+  document.getElementById("cfgGasUrl").value = cfg.gasUrl || "";
+  document.getElementById("cfgGnUrl").value = cfg.gnUrl || "";
+  document.getElementById("cfgGnSheet").value = cfg.gnSheet || "";
+  document.getElementById("cfgGnStart").value = cfg.gnStart || 144;
+  document.getElementById("cfgGnEnd").value = cfg.gnEnd || 185;
+  document.getElementById("cfgQtUrl").value = cfg.qtUrl || "";
+  document.getElementById("cfgQtSheet").value = cfg.qtSheet || "";
+  document.getElementById("cfgQtStart").value = cfg.qtStart || 100;
+  document.getElementById("cfgQtEnd").value = cfg.qtEnd || 152;
+  document.getElementById("lnkOpenGn").href = cfg.gnUrl;
+  document.getElementById("lnkOpenQt").href = cfg.qtUrl;
+  document.getElementById("snapshotCountInfo").textContent = `Đã lưu ${state.snapshots.length} mốc lịch sử đồng bộ trên máy.`;
+
+  document.getElementById("usersList").innerHTML = state.users.map(u => {
+    const scopeTxt = u.allowedSources.includes("ALL") ? "Toàn bộ nguồn vốn" : u.allowedSources.map(shortSource).join(", ");
+    return `
+      <div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <div style="font-size:13px;font-weight:800;color:var(--navy);">${esc(u.username)} <span style="font-weight:600;color:var(--muted);">(${esc(u.roleLabel)})</span></div>
+          <div style="font-size:12px;">${esc(u.fullName)}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">
+            Phạm vi: ${esc(scopeTxt)} · Đề xuất: <strong>${u.canPropose || u.role === "admin" ? "Có" : "Không"}</strong> ·
+            <span style="color:${u.active ? "var(--green)" : "var(--red)"};font-weight:700;">${u.active ? "Đang hoạt động" : "Đã khóa"}</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:5px;flex-shrink:0;">
+          <button class="btn-sm" onclick="openUserModal('${u.username}')">Sửa</button>
+          ${u.username !== "bossnhan" ? `<button class="btn-sm ${u.active ? "red" : "green"}" onclick="toggleUserActive('${u.username}')">${u.active ? "Khóa" : "Mở"}</button>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+document.getElementById("sheetConfigForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  state.sheetCfg = {
+    gasUrl: document.getElementById("cfgGasUrl").value.trim(),
+    gnUrl: document.getElementById("cfgGnUrl").value.trim(),
+    gnSheet: document.getElementById("cfgGnSheet").value.trim(),
+    gnStart: parseInt(document.getElementById("cfgGnStart").value, 10) || 144,
+    gnEnd: parseInt(document.getElementById("cfgGnEnd").value, 10) || 185,
+    qtUrl: document.getElementById("cfgQtUrl").value.trim(),
+    qtSheet: document.getElementById("cfgQtSheet").value.trim(),
+    qtStart: parseInt(document.getElementById("cfgQtStart").value, 10) || 100,
+    qtEnd: parseInt(document.getElementById("cfgQtEnd").value, 10) || 152
+  };
+  saveState();
+  renderAdmin();
+  showToast("Đã lưu cấu hình nguồn Google Sheets!");
+});
+
+function copyAppsScriptCode() {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(APPS_SCRIPT_CODE).then(() => showToast("Đã sao chép mã GoogleAppsScript_Sync.gs! Dán vào script.google.com để triển khai."));
+  } else {
+    prompt("Sao chép mã Apps Script:", APPS_SCRIPT_CODE);
+  }
+}
+
+function importExcelFile() {
+  const input = document.getElementById("excelFileInput");
+  if (!input.files || !input.files[0]) { showToast("Vui lòng chọn file Excel (.xlsx) trước."); return; }
+  if (typeof XLSX === "undefined") { showToast("Chưa tải được thư viện đọc Excel (cần có mạng)."); return; }
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const wb = XLSX.read(e.target.result, { type: "array" });
+      let updatedMsg = [];
+      const gnSheetName = wb.SheetNames.find(s => s.includes("PL01"));
+      const qtSheetName = wb.SheetNames.find(s => s.includes("PL 5.1") || s.toLowerCase().includes("qtdaht"));
+
+      if (gnSheetName) {
+        const allRows = XLSX.utils.sheet_to_json(wb.Sheets[gnSheetName], { header: 1, raw: true });
+        let start = Math.max(1, Number(state.sheetCfg.gnStart) || 144);
+        let end = Number(state.sheetCfg.gnEnd) || 185;
+        // Auto-locate Binh Minh row if row indices shifted
+        const foundIdx = allRows.findIndex(r => r && r[1] && String(r[1]).toLowerCase().includes("ban quản lý dự án khu vực bình minh"));
+        if (foundIdx >= 0) { start = foundIdx + 1; end = Math.min(allRows.length, foundIdx + 48); }
+        const parsed = parseGnRowsFromSheet(allRows.slice(start - 1, end), start);
+        if (parsed.length) { state.gnProjects = parsed; updatedMsg.push(`Giải ngân: ${parsed.length} DA`); }
+      }
+      if (qtSheetName) {
+        const allRows = XLSX.utils.sheet_to_json(wb.Sheets[qtSheetName], { header: 1, raw: true });
+        let start = Math.max(1, Number(state.sheetCfg.qtStart) || 100);
+        let end = Number(state.sheetCfg.qtEnd) || 152;
+        const foundIdx = allRows.findIndex(r => r && r[1] && String(r[1]).toLowerCase().includes("ban quản lý dự án khu vực bình minh"));
+        if (foundIdx >= 0) { start = foundIdx + 1; end = Math.min(allRows.length, foundIdx + 60); }
+        const parsed = parseQtRowsFromSheet(allRows.slice(start - 1, end), start);
+        if (parsed.length) { state.qtProjects = parsed; updatedMsg.push(`QTDAHT: ${parsed.length} DA`); }
+      }
+      if (!updatedMsg.length) { showToast("Không tìm thấy sheet PL01 hoặc PL 5.1 của Ban QLDA Bình Minh."); return; }
+      const now = new Date();
+      const dStr = `${String(now.getDate()).padStart(2,"0")}/${String(now.getMonth()+1).padStart(2,"0")}/${now.getFullYear()}`;
+      state.syncMeta = { reportDate: dStr, syncedAt: `${dStr} (Nhập từ Excel)`, mode: "live" };
+      recordDailySnapshot();
+      saveState();
+      refreshCurrentView();
+      showToast("Đã cập nhật thành công! " + updatedMsg.join(" · "));
+    } catch (err) {
+      showToast("Lỗi đọc file Excel: " + err.message);
+    }
+  };
+  reader.readAsArrayBuffer(input.files[0]);
+}
+
+function openUserModal(editUsername) {
+  const existing = editUsername ? state.users.find(u => u.username === editUsername) : null;
+  const allSources = [...new Set(state.gnProjects.map(p => p.source))];
+  document.getElementById("modalTitle").textContent = existing ? `Chỉnh sửa: ${existing.username}` : "Tạo tài khoản người dùng mới";
+  document.getElementById("modalBody").innerHTML = `
+    <form id="userForm">
+      <div class="field"><label>Tên đăng nhập *</label><input id="ufUser" value="${esc(existing ? existing.username : "")}" ${existing ? "readonly style='background:#e2e8f0'" : ""} required /></div>
+      <div class="field"><label>Mật khẩu *</label><input id="ufPass" value="${esc(existing ? existing.password : "123456")}" required /></div>
+      <div class="field"><label>Họ tên hiển thị *</label><input id="ufName" value="${esc(existing ? existing.fullName : "")}" required /></div>
+      <div class="field">
+        <label>Vai trò</label>
+        <select id="ufRole" ${existing && existing.username === "bossnhan" ? "disabled" : ""}>
+          <option value="leader" ${existing && existing.role === "leader" ? "selected" : ""}>Lãnh đạo (Xem toàn bộ + Đề xuất chỉnh sửa)</option>
+          <option value="viewer" ${!existing || existing.role === "viewer" ? "selected" : ""}>Chuyên viên (Chỉ xem KPI/Biểu đồ, không đề xuất)</option>
+          <option value="admin" ${existing && existing.role === "admin" ? "selected" : ""}>Quản trị viên (Toàn quyền)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Phạm vi nguồn vốn giải ngân được xem</label>
+        <select id="ufScope">
+          <option value="ALL" ${!existing || existing.allowedSources.includes("ALL") ? "selected" : ""}>Toàn bộ nguồn vốn</option>
+          ${allSources.map(s => `<option value="${esc(s)}" ${existing && existing.allowedSources.includes(s) ? "selected" : ""}>Chỉ xem: ${esc(shortSource(s))}</option>`).join("")}
+        </select>
+      </div>
+      <div class="field" style="display:flex;align-items:center;gap:8px;">
+        <input type="checkbox" id="ufPropose" style="width:auto;" ${existing ? (existing.canPropose ? "checked" : "") : ""} />
+        <label for="ufPropose" style="margin:0;">Cho phép gửi Đề xuất chỉnh sửa nội dung</label>
+      </div>
+      <button class="btn-primary" type="submit">Lưu tài khoản</button>
+    </form>
+  `;
+  document.getElementById("ufRole").onchange = (e) => { document.getElementById("ufPropose").checked = (e.target.value !== "viewer"); };
+  document.getElementById("userForm").onsubmit = (e) => {
+    e.preventDefault();
+    const uname = document.getElementById("ufUser").value.trim();
+    const pass = document.getElementById("ufPass").value.trim();
+    const fname = document.getElementById("ufName").value.trim();
+    const role = document.getElementById("ufRole").value;
+    const scope = document.getElementById("ufScope").value;
+    const canPropose = role === "admin" ? true : document.getElementById("ufPropose").checked;
+    const roleLabel = role === "admin" ? "Quản trị viên" : role === "leader" ? "Lãnh đạo" : "Chỉ xem";
+    if (existing) {
+      existing.password = pass; existing.fullName = fname;
+      if (existing.username !== "bossnhan") existing.role = role;
+      existing.roleLabel = roleLabel; existing.canPropose = canPropose; existing.allowedSources = [scope];
+    } else {
+      if (state.users.some(u => u.username.toLowerCase() === uname.toLowerCase())) { showToast("Tên đăng nhập đã tồn tại!"); return; }
+      state.users.push({ username: uname, password: pass, fullName: fname, role, roleLabel, canPropose, allowedSources: [scope], active: true });
+    }
+    saveState(); closeModal(); renderAdmin(); showToast("Đã lưu tài khoản!");
+  };
+  openModal();
+}
+
+function toggleUserActive(uname) {
+  const u = state.users.find(x => x.username === uname);
+  if (!u) return;
+  u.active = !u.active; saveState(); renderAdmin();
+  showToast(u.active ? `Đã mở khóa ${uname}` : `Đã khóa ${uname}`);
+}
+
+function exportJsonBackup() {
+  const blob = new Blob([JSON.stringify({ syncMeta: state.syncMeta, gnProjects: state.gnProjects, qtProjects: state.qtProjects, proposals: state.proposals, snapshots: state.snapshots }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `QLDA_BinhMinh_Backup_${state.syncMeta.reportDate.replace(/\//g, "-")}.json`;
+  a.click();
+}
+
+function resetAllData() {
+  if (!confirm("Khôi phục toàn bộ dữ liệu gốc (Giải ngân + Quyết toán DAHT) và tài khoản mặc định?")) return;
+  Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+  loadState();
+  state.currentUser = state.users[0];
+  localStorage.setItem(STORAGE_KEYS.session, state.currentUser.username);
+  enterApp();
+  showToast("Đã khôi phục dữ liệu gốc!");
+}
+
+// Copy combined daily report (Giải ngân + Quyết toán DAHT)
+function copyDailyReport() {
+  const m = computeGnMetrics(getFilteredGnProjects());
+  const qtTot = state.qtProjects.length;
+  const qtApp = state.qtProjects.filter(x => x.status === "approved").length;
+  const qtSub = state.qtProjects.filter(x => x.status === "submitted").length;
+  const qtPen = state.qtProjects.filter(x => x.status === "pending").length;
+  const qtIss = state.qtProjects.filter(x => x.issue).length;
+
+  const text = [
+    `BÁO CÁO NHANH TÌNH HÌNH GIẢI NGÂN & QUYẾT TOÁN DỰ ÁN NĂM 2026`,
+    `Đơn vị: Ban Quản lý dự án khu vực Bình Minh`,
+    `Cập nhật: ${state.syncMeta.syncedAt}`,
+    `================================`,
+    `I. GIẢI NGÂN KẾ HOẠCH VỐN 2026 (${m.count} danh mục):`,
+    `- Tổng KH vốn 2026: ${fmtNum(m.kh, 2)} trđ (KH26: ${fmtNum(m.kh26, 2)} | KD25: ${fmtNum(m.kh25, 2)})`,
+    `- Lũy kế giải ngân: ${fmtNum(m.gn, 2)} trđ — Đạt ${fmtPct(m.rate)}`,
+    `  + So với 30/11/2026: ${m.gn - m.uoc3011 >= 0 ? "+" : ""}${fmtNum(m.gn - m.uoc3011, 2)} trđ`,
+    `- Ước giải ngân 31/12/2026: ${fmtNum(m.uoc3112, 2)} trđ (${fmtPct(m.rate3112)})`,
+    `- Ước giải ngân 31/01/2027: ${fmtNum(m.uoc3101, 2)} trđ (${fmtPct(m.rate3101)})`,
+    `- Vốn còn lại chưa GN: ${fmtNum(m.remain, 2)} trđ (hết nhiệm vụ chi: ${fmtNum(m.unspent, 2)} trđ)`,
+    ``,
+    `II. QUYẾT TOÁN DỰ ÁN HOÀN THÀNH (${qtTot} dự án):`,
+    `- Đã phê duyệt QTDAHT: ${qtApp}/${qtTot} dự án (${fmtPct(qtTot ? qtApp/qtTot*100 : 0)})`,
+    `- Đã trình thẩm tra, chờ phê duyệt: ${qtSub} dự án`,
+    `- Hoàn thành chưa trình thẩm tra: ${qtPen} dự án`,
+    `- Dự án có khó khăn, vướng mắc (chủ yếu GPMB): ${qtIss} dự án`
+  ].join("\n");
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast("Đã sao chép Báo cáo tổng hợp Giải ngân + QTDAHT!"));
+  } else {
+    prompt("Sao chép nội dung báo cáo:", text);
+  }
+}
+
+function openModal() { document.getElementById("modalBg").classList.remove("hidden"); }
+function closeModal() { document.getElementById("modalBg").classList.add("hidden"); }
+
+// Init
+loadState();
+if (state.currentUser) enterApp();
+</script>
+</body>
+</html>
