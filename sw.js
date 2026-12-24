@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qlda-bm-pwa-v4.6';
+const CACHE_NAME = 'qlda-bm-pwa-v4.7';
 const CORE_ASSETS = [
   './',
   './index.html',
