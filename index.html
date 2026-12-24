@@ -334,7 +334,7 @@
     .rate-low { background: var(--red-soft); color: var(--red); }
     .rate-blue { background: var(--blue-soft); color: var(--blue); }
     .proj-meta { font-size: 11.5px; color: var(--muted); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 7px; line-height: 1.4; }
-    .proj-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 11.5px; }
+    .proj-nums { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px 10px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 11.5px; }
     .proj-nums span { display: block; color: var(--muted); font-size: 10.5px; }
     .proj-nums strong { color: var(--text); font-size: 12.5px; }
 
@@ -537,7 +537,7 @@
       <div class="sub">UBND TỈNH VĨNH LONG</div>
       <h1>BAN QUẢN LÝ DỰ ÁN KHU VỰC BÌNH MINH</h1>
       <div class="desc">Theo dõi Giải ngân KHV 2026 · Vốn kéo dài 2025 &amp; Quyết toán DAHT</div>
-      <div class="login-badge"><span class="dot"></span> <span id="loginAuthBadge">Phiên bản v4.7 · Báo cáo Word/Excel &amp; Lưu trữ ngày</span></div>
+      <div class="login-badge"><span class="dot"></span> <span id="loginAuthBadge">Phiên bản v4.8 · Báo cáo Word/Excel &amp; Lưu trữ ngày</span></div>
     </div>
 
     <div class="login-card">
@@ -647,7 +647,7 @@
         <div class="card-header">
           <div>
             <h3 class="card-title">So sánh Kế hoạch vốn năm 2026 vs Vốn kéo dài năm 2025</h3>
-            <div class="card-sub">Kế hoạch vốn · Đã giải ngân · Ước đến 31/12/2026 (ĐVT: triệu đồng)</div>
+            <div class="card-sub">Kế hoạch vốn · Đã giải ngân · Ước 31/12/2026 · Ước 31/01/2027 (ĐVT: triệu đồng)</div>
           </div>
         </div>
         <div class="chart-box sm"><canvas id="chartCapCompare"></canvas></div>
@@ -837,7 +837,7 @@
             <input type="checkbox" id="chkRptGn" checked onchange="updateReportExportButton()" />
             <div>
               <div class="chk-title">Báo cáo giải ngân</div>
-              <div class="chk-desc">Tách riêng Kế hoạch vốn năm 2026 &amp; Kế hoạch vốn kéo dài năm 2025, kèm bảng chi tiết các dự án</div>
+              <div class="chk-desc">Tách riêng KH vốn 2026 &amp; Kéo dài 2025, kèm Ước 31/12/2026, Ước 31/01/2027 (AS/AT/AU) và bảng chi tiết dự án</div>
             </div>
           </label>
           <label class="check-card">
@@ -916,7 +916,7 @@
             <input id="cfgGasUrl" type="url" placeholder="Dán link Web App từ script.google.com" />
           </div>
 
-          <div style="font-size:12px;font-weight:800;color:var(--navy);margin:10px 0 6px;">1. Nguồn Giải ngân Kế hoạch vốn</div>
+          <div style="font-size:12px;font-weight:800;color:var(--navy);margin:10px 0 6px;">1. Nguồn Giải ngân Kế hoạch vốn <span style="font-weight:600;font-size:11px;color:var(--muted);">(Ước 31/01/2027: Cột AS, AT, AU)</span></div>
           <div class="field"><label>Link Google Sheet Giải ngân</label><input id="cfgGnUrl" type="url" required /></div>
           <div class="field"><label>Tên Sheet</label><input id="cfgGnSheet" type="text" required /></div>
           <div class="field-row-2">
@@ -1169,21 +1169,29 @@ function extractSheetInfo(url) {
 
 function normalizeGnProject(p) {
   const isOnly25 = (p.kh_2025kd > 0 && !(p.kh_2026 > 0));
-  const split = (tot, v26, v25) => {
-    if (v26 !== undefined && v25 !== undefined) return [Number(v26) || 0, Number(v25) || 0];
-    return isOnly25 ? [0, Number(tot) || 0] : [Number(tot) || 0, 0];
+  const splitTriple = (tot, v26, v25) => {
+    const t = Number(tot) || 0;
+    const hasSplit = (v26 !== undefined && v25 !== undefined);
+    let a = hasSplit ? (Number(v26) || 0) : 0;
+    let b = hasSplit ? (Number(v25) || 0) : 0;
+    if (!hasSplit || (t > 0 && a === 0 && b === 0)) {
+      if (isOnly25) { a = 0; b = t; }
+      else { a = t; b = 0; }
+    }
+    const finalTot = t > 0 ? t : (a + b);
+    return [finalTot, a, b];
   };
-  const [gp26, gp25] = split(p.gn_prev !== undefined ? p.gn_prev : p.gn_total, p.gn_prev_2026, p.gn_prev_2025kd);
-  const [u30_26, u30_25] = split(p.uoc_30_11, p.uoc_30_11_2026, p.uoc_30_11_2025kd);
-  const [u31_26, u31_25] = split(p.uoc_31_12, p.uoc_31_12_2026, p.uoc_31_12_2025kd);
-  const [u01_26, u01_25] = split(p.uoc_31_01_27, p.uoc_31_01_27_2026, p.uoc_31_01_27_2025kd);
-  const [un26, un25] = split(p.unspent, p.unspent_2026, p.unspent_2025kd);
+  const [gpTot, gp26, gp25] = splitTriple(p.gn_prev !== undefined ? p.gn_prev : p.gn_total, p.gn_prev_2026, p.gn_prev_2025kd);
+  const [u30Tot, u30_26, u30_25] = splitTriple(p.uoc_30_11, p.uoc_30_11_2026, p.uoc_30_11_2025kd);
+  const [u31Tot, u31_26, u31_25] = splitTriple(p.uoc_31_12, p.uoc_31_12_2026, p.uoc_31_12_2025kd);
+  const [u01Tot, u01_26, u01_25] = splitTriple(p.uoc_31_01_27, p.uoc_31_01_27_2026, p.uoc_31_01_27_2025kd);
+  const [unTot, un26, un25] = splitTriple(p.unspent, p.unspent_2026, p.unspent_2025kd);
   return Object.assign({}, p, {
-    gn_prev_2026: gp26, gn_prev_2025kd: gp25,
-    uoc_30_11_2026: u30_26, uoc_30_11_2025kd: u30_25,
-    uoc_31_12_2026: u31_26, uoc_31_12_2025kd: u31_25,
-    uoc_31_01_27_2026: u01_26, uoc_31_01_27_2025kd: u01_25,
-    unspent_2026: un26, unspent_2025kd: un25
+    gn_prev: gpTot, gn_prev_2026: gp26, gn_prev_2025kd: gp25,
+    uoc_30_11: u30Tot, uoc_30_11_2026: u30_26, uoc_30_11_2025kd: u30_25,
+    uoc_31_12: u31Tot, uoc_31_12_2026: u31_26, uoc_31_12_2025kd: u31_25,
+    uoc_31_01_27: u01Tot, uoc_31_01_27_2026: u01_26, uoc_31_01_27_2025kd: u01_25,
+    unspent: unTot, unspent_2026: un26, unspent_2025kd: un25
   });
 }
 
@@ -1277,6 +1285,10 @@ function buildArchiveSummary(gnList, qtList) {
   const gn26 = gnList.reduce((a, p) => a + (p.gn_2026 || 0), 0);
   const kd25 = gnList.reduce((a, p) => a + (p.kh_2025kd || 0), 0);
   const gn25 = gnList.reduce((a, p) => a + (p.gn_2025kd || 0), 0);
+  const uoc3112 = gnList.reduce((a, p) => a + (p.uoc_31_12 || 0), 0);
+  const uoc3101 = gnList.reduce((a, p) => a + (p.uoc_31_01_27 || 0), 0);
+  const uoc3101_26 = gnList.reduce((a, p) => a + (p.uoc_31_01_27_2026 || 0), 0);
+  const uoc3101_25 = gnList.reduce((a, p) => a + (p.uoc_31_01_27_2025kd || 0), 0);
   const qtTot = qtList.length;
   const qtApp = qtList.filter(x => x.status === "approved").length;
   const qtSub = qtList.filter(x => x.status === "submitted").length;
@@ -1286,6 +1298,10 @@ function buildArchiveSummary(gnList, qtList) {
     gnCount: gnList.length, kh, gn, rate: kh > 0 ? (gn / kh) * 100 : 0,
     kh26, gn26, rate26: kh26 > 0 ? (gn26 / kh26) * 100 : 0,
     kd25, gn25, rate25: kd25 > 0 ? (gn25 / kd25) * 100 : 0,
+    uoc3112, rate3112: kh > 0 ? (uoc3112 / kh) * 100 : 0,
+    uoc3101, rate3101: kh > 0 ? (uoc3101 / kh) * 100 : 0,
+    uoc3101_26, rate3101_26: kh26 > 0 ? (uoc3101_26 / kh26) * 100 : 0,
+    uoc3101_25, rate3101_25: kd25 > 0 ? (uoc3101_25 / kd25) * 100 : 0,
     qtTot, qtApp, qtSub, qtPen, qtIss
   };
 }
@@ -1328,6 +1344,15 @@ function buildSeedHistoricalArchives() {
 
 async function initDailyArchives() {
   state.archivesMap = await ArchiveDB.getAll();
+  Object.keys(state.archivesMap).forEach(dk => {
+    const rec = state.archivesMap[dk];
+    if (rec && Array.isArray(rec.gnProjects)) {
+      rec.gnProjects = rec.gnProjects.map(normalizeGnProject);
+      if (!rec.summary || rec.summary.uoc3101 === undefined) {
+        rec.summary = buildArchiveSummary(rec.gnProjects, rec.qtProjects || []);
+      }
+    }
+  });
   const seeds = buildSeedHistoricalArchives();
   for (const s of seeds) {
     if (!state.archivesMap[s.dateKey]) {
@@ -1601,7 +1626,7 @@ async function loadCloudAccountsForLogin() {
       localStorage.setItem(STORAGE_KEYS.publicAccounts, JSON.stringify(data.accounts));
       renderLoginAccounts();
       const badge = document.getElementById("loginAuthBadge");
-      if (badge) badge.textContent = "🔒 Phiên bản v4.7 · Mật khẩu Cloud & Báo cáo Word/Excel";
+      if (badge) badge.textContent = "🔒 Phiên bản v4.8 · Mật khẩu Cloud & Báo cáo Word/Excel";
     }
   } catch (e) {}
 }
@@ -1795,7 +1820,10 @@ function parseGnRowsFromSheet(rows, startRow) {
         gn_prev_2025kd: prev ? prev.gn_2025kd : gn25,
         uoc_30_11: parseSheetNum(r[20]), uoc_30_11_2026: parseSheetNum(r[21]), uoc_30_11_2025kd: parseSheetNum(r[22]),
         uoc_31_12: parseSheetNum(r[32]), uoc_31_12_2026: parseSheetNum(r[33]), uoc_31_12_2025kd: parseSheetNum(r[34]),
-        uoc_31_01_27: parseSheetNum(r[44]), uoc_31_01_27_2026: parseSheetNum(r[45]), uoc_31_01_27_2025kd: parseSheetNum(r[46]),
+        // Ước giải ngân đến 31/01/2027: Cột AS (44: Tổng cộng), AT (45: KH 2026), AU (46: KH 2025 kéo dài)
+        uoc_31_01_27: parseSheetNum(r[44]) || (parseSheetNum(r[45]) + parseSheetNum(r[46])),
+        uoc_31_01_27_2026: parseSheetNum(r[45]),
+        uoc_31_01_27_2025kd: parseSheetNum(r[46]),
         progress: String(r[47] || "").trim(),
         unspent: parseSheetNum(r[48]), unspent_2026: parseSheetNum(r[49]), unspent_2025kd: parseSheetNum(r[50]),
         reason: String(r[51] || "").trim(), note: String(r[52] || "").trim()
@@ -2141,14 +2169,18 @@ function renderDashboard() {
       <div class="cap-main-num">${fmtNum(m26.kh, 2)} <span style="font-size:11px;font-weight:600;color:var(--muted);">trđ</span></div>
       <div class="cap-sub-line">GN: <strong style="color:var(--green);">${fmtNum(m26.gn, 2)}</strong> (<strong>${fmtPct(m26.rate)}</strong>)</div>
       <div class="pbar"><div class="pbar-fill" style="width:${Math.min(100, m26.rate)}%;background:var(--blue);"></div></div>
-      <div class="cap-sub-line">Ước 31/12: <strong>${fmtPct(m26.rate3112)}</strong> · Không hết: ${fmtNum(m26.unspent, 2)}</div>
+      <div class="cap-sub-line">Ước 31/12: <strong>${fmtPct(m26.rate3112)}</strong></div>
+      <div class="cap-sub-line">Ước 31/01/27: <strong style="color:var(--teal);">${fmtNum(m26.uoc3101, 2)} (${fmtPct(m26.rate3101)})</strong></div>
+      <div class="cap-sub-line">Không hết: ${fmtNum(m26.unspent, 2)} trđ</div>
     </div>
     <div class="cap-card kd25 ${state.capitalFilter === "2025kd" ? "selected" : ""}" onclick="setCapitalFilter(state.capitalFilter === '2025kd' ? 'ALL' : '2025kd')">
       <span class="cap-tag kd25">Vốn kéo dài 2025 (${m25.count} DA)</span>
       <div class="cap-main-num">${fmtNum(m25.kh, 2)} <span style="font-size:11px;font-weight:600;color:var(--muted);">trđ</span></div>
       <div class="cap-sub-line">GN: <strong style="color:var(--purple);">${fmtNum(m25.gn, 2)}</strong> (<strong>${fmtPct(m25.rate)}</strong>)</div>
       <div class="pbar"><div class="pbar-fill" style="width:${Math.min(100, m25.rate)}%;background:var(--purple);"></div></div>
-      <div class="cap-sub-line">Ước 31/12: <strong>${fmtPct(m25.rate3112)}</strong> · Không hết: ${fmtNum(m25.unspent, 2)}</div>
+      <div class="cap-sub-line">Ước 31/12: <strong>${fmtPct(m25.rate3112)}</strong></div>
+      <div class="cap-sub-line">Ước 31/01/27: <strong style="color:var(--teal);">${fmtNum(m25.uoc3101, 2)} (${fmtPct(m25.rate3101)})</strong></div>
+      <div class="cap-sub-line">Không hết: ${fmtNum(m25.unspent, 2)} trđ</div>
     </div>
   `;
 
@@ -2169,6 +2201,7 @@ function renderDashboard() {
   const kpiAccent = state.capitalFilter === "2025kd" ? "purple" : "navy";
   const kpiTitle = state.capitalFilter === "2026" ? "KH vốn năm 2026" : state.capitalFilter === "2025kd" ? "Vốn kéo dài 2025" : "Tổng KH vốn (26 + KD25)";
 
+  const unspentPct = m.kh > 0 ? (m.unspent / m.kh) * 100 : 0;
   document.getElementById("kpiGrid").innerHTML = `
     <div class="kpi ${kpiAccent}">
       <div class="kpi-label">${kpiTitle}</div>
@@ -2188,11 +2221,23 @@ function renderDashboard() {
       <div class="kpi-sub">Đạt <strong>${fmtPct(m.rate3112)}</strong> KH</div>
       <div class="pbar"><div class="pbar-fill" style="width:${Math.min(100, m.rate3112)}%;background:var(--blue);"></div></div>
     </div>
+    <div class="kpi teal">
+      <div class="kpi-label">Ước đến 31/01/2027</div>
+      <div class="kpi-val">${fmtNum(m.uoc3101, 2)}</div>
+      <div class="kpi-sub">Đạt <strong>${fmtPct(m.rate3101)}</strong> KH (Cột AS/AT/AU)</div>
+      <div class="pbar"><div class="pbar-fill" style="width:${Math.min(100, m.rate3101)}%;background:var(--teal);"></div></div>
+    </div>
     <div class="kpi amber">
       <div class="kpi-label">Còn phải giải ngân</div>
       <div class="kpi-val">${fmtNum(m.remain, 2)}</div>
-      <div class="kpi-sub">Không hết: <strong>${fmtNum(m.unspent, 2)}</strong> trđ</div>
-      <div class="kpi-sub">Ước 31/01/27: <strong>${fmtPct(m.rate3101)}</strong></div>
+      <div class="kpi-sub">trđ · So với KH vốn giao</div>
+      <div class="kpi-sub">Tăng thêm đến 31/01: +${fmtNum(Math.max(0, m.uoc3101 - m.gn), 2)}</div>
+    </div>
+    <div class="kpi red">
+      <div class="kpi-label">Vốn giải ngân không hết</div>
+      <div class="kpi-val">${fmtNum(m.unspent, 2)}</div>
+      <div class="kpi-sub">trđ · Chiếm <strong>${fmtPct(unspentPct)}</strong> KH</div>
+      <div class="kpi-sub">Chủ yếu hết nhiệm vụ chi</div>
     </div>
   `;
 
@@ -2299,9 +2344,10 @@ function renderGnCharts(list, m, m26, m25) {
     data: {
       labels: [`KH vốn năm 2026 (${fmtPct(m26.rate)})`, `Vốn kéo dài 2025 (${fmtPct(m25.rate)})`],
       datasets: [
-        { label: "Kế hoạch vốn", data: [Math.round(m26.kh), Math.round(m25.kh)], backgroundColor: "#cbd5e1", borderRadius: 6 },
-        { label: "Đã giải ngân", data: [Math.round(m26.gn), Math.round(m25.gn)], backgroundColor: ["#1d4ed8", "#7c3aed"], borderRadius: 6 },
-        { label: "Ước 31/12/2026", data: [Math.round(m26.uoc3112), Math.round(m25.uoc3112)], backgroundColor: "#059669", borderRadius: 6 }
+        { label: "Kế hoạch vốn", data: [Math.round(m26.kh), Math.round(m25.kh)], backgroundColor: "#cbd5e1", borderRadius: 5 },
+        { label: "Đã giải ngân", data: [Math.round(m26.gn), Math.round(m25.gn)], backgroundColor: ["#1d4ed8", "#7c3aed"], borderRadius: 5 },
+        { label: "Ước 31/12/2026", data: [Math.round(m26.uoc3112), Math.round(m25.uoc3112)], backgroundColor: "#059669", borderRadius: 5 },
+        { label: "Ước 31/01/2027", data: [Math.round(m26.uoc3101), Math.round(m25.uoc3101)], backgroundColor: "#0d9488", borderRadius: 5 }
       ]
     },
     options: {
@@ -2440,8 +2486,9 @@ function renderGnProjects() {
         <div class="pbar"><div class="pbar-fill" style="width:${Math.min(100, r)}%;background:${barColor};"></div></div>
         <div class="proj-nums">
           <div><span>${state.capitalFilter === "2025kd" ? "Vốn KD 2025" : state.capitalFilter === "2026" ? "KH vốn 2026" : "Kế hoạch vốn"}</span><strong>${fmtNum(c.kh, 2)}</strong></div>
-          <div><span>Đã giải ngân</span><strong>${fmtNum(c.gn, 2)}</strong></div>
-          <div><span>Ước 31/12</span><strong>${fmtNum(c.uoc3112, 2)}</strong></div>
+          <div><span>Đã giải ngân</span><strong style="color:var(--green);">${fmtNum(c.gn, 2)}</strong></div>
+          <div><span>Ước 31/12/2026</span><strong>${fmtNum(c.uoc3112, 2)}</strong></div>
+          <div><span>Ước 31/01/2027</span><strong style="color:var(--teal);">${fmtNum(c.uoc3101, 2)}</strong></div>
         </div>
       </div>
     `;
@@ -2467,7 +2514,8 @@ function openGnDetail(pid) {
         <tr><td><strong>Tỷ lệ giải ngân</strong></td><td class="num">${p.kh_2026 > 0 ? fmtPct(r26) : "—"}</td><td class="num">${p.kh_2025kd > 0 ? fmtPct(r25) : "—"}</td><td class="num"><strong>${fmtPct(rTot)}</strong></td></tr>
         <tr><td>Ước đến 30/11</td><td class="num">${fmtNum(p.uoc_30_11_2026, 2)}</td><td class="num">${fmtNum(p.uoc_30_11_2025kd, 2)}</td><td class="num">${fmtNum(p.uoc_30_11, 2)}</td></tr>
         <tr><td>Ước đến 31/12</td><td class="num">${fmtNum(p.uoc_31_12_2026, 2)}</td><td class="num">${fmtNum(p.uoc_31_12_2025kd, 2)}</td><td class="num"><strong>${fmtNum(p.uoc_31_12, 2)}</strong></td></tr>
-        <tr><td>Ước đến 31/01/27</td><td class="num">${fmtNum(p.uoc_31_01_27_2026, 2)}</td><td class="num">${fmtNum(p.uoc_31_01_27_2025kd, 2)}</td><td class="num">${fmtNum(p.uoc_31_01_27, 2)}</td></tr>
+        <tr><td><strong>Ước đến 31/01/2027</strong></td><td class="num" style="color:var(--teal);">${fmtNum(p.uoc_31_01_27_2026, 2)}</td><td class="num" style="color:var(--teal);">${fmtNum(p.uoc_31_01_27_2025kd, 2)}</td><td class="num"><strong style="color:var(--teal);">${fmtNum(p.uoc_31_01_27, 2)}</strong></td></tr>
+        <tr><td>Tỷ lệ ước 31/01/2027</td><td class="num">${p.kh_2026 > 0 ? fmtPct((p.uoc_31_01_27_2026 / p.kh_2026) * 100) : "—"}</td><td class="num">${p.kh_2025kd > 0 ? fmtPct((p.uoc_31_01_27_2025kd / p.kh_2025kd) * 100) : "—"}</td><td class="num"><strong>${p.kh_total > 0 ? fmtPct((p.uoc_31_01_27 / p.kh_total) * 100) : "—"}</strong></td></tr>
         <tr><td>Vốn không hết</td><td class="num">${fmtNum(p.unspent_2026, 2)}</td><td class="num">${fmtNum(p.unspent_2025kd, 2)}</td><td class="num" style="color:${p.unspent > 0 ? "var(--red)" : "var(--muted)"};">${fmtNum(p.unspent, 2)}</td></tr>
       </table>
     </div>
@@ -2710,6 +2758,7 @@ function updateSelectedDatePreview() {
     <strong>✓ Sẵn sàng xuất báo cáo ngày ${dateKeyToDisplay(dk)}</strong> <span style="opacity:.8;">(${esc(rec.source || "Đã lưu trữ")})</span>
     ${sum ? `<div style="margin-top:4px;font-size:11.5px;">
       • <strong>Giải ngân:</strong> ${fmtNum(sum.gn, 2)} / ${fmtNum(sum.kh, 2)} trđ (<strong>${fmtPct(sum.rate)}</strong>) — KH26: <strong>${fmtPct(sum.rate26)}</strong> · KD25: <strong>${fmtPct(sum.rate25)}</strong><br>
+      ${sum.uoc3101 !== undefined ? `• <strong>Ước đến 31/01/2027:</strong> ${fmtNum(sum.uoc3101, 2)} trđ (<strong>${fmtPct(sum.rate3101)}</strong>) — KH26: ${fmtPct(sum.rate3101_26)} · KD25: ${fmtPct(sum.rate3101_25)}<br>` : ""}
       • <strong>Quyết toán DAHT:</strong> Đã duyệt <strong>${sum.qtApp}/${sum.qtTot}</strong> · Đã trình <strong>${sum.qtSub}</strong> · Chưa trình <strong>${sum.qtPen}</strong> · Vướng mắc <strong>${sum.qtIss}</strong>
     </div>` : `<div style="margin-top:4px;font-size:11.5px;">Dữ liệu trên Cloud Drive — sẽ tự động tải về ngay khi bấm Xuất báo cáo.</div>`}
   `;
@@ -2818,72 +2867,78 @@ function exportReportToWord(dateKey, gnList, qtList, wantGn, wantQt) {
         <td style="text-align:center;">${esc(p.stt)}</td>
         <td>${esc(p.name)}</td>
         <td style="text-align:center;">${loaiVon}</td>
-        <td style="text-align:right;">${fmtNum(p.kh_total, 2)}</td>
-        <td style="text-align:right;">${fmtNum(p.gn_total, 2)}</td>
+        <td style="text-align:right;white-space:nowrap;">${fmtNum(p.kh_total, 2)}</td>
+        <td style="text-align:right;white-space:nowrap;">${fmtNum(p.gn_total, 2)}</td>
         <td style="text-align:right;white-space:nowrap;">${fmtPct(rate)}</td>
-        <td style="text-align:right;">${fmtNum(p.uoc_31_12, 2)}</td>
+        <td style="text-align:right;white-space:nowrap;">${fmtNum(p.uoc_31_12, 2)}</td>
+        <td style="text-align:right;white-space:nowrap;">${fmtNum(p.uoc_31_01_27, 2)}</td>
       </tr>`;
     }).join("");
 
     sectionsHtml += `
       <p style="font-weight:bold;margin:10pt 0 4pt 0;">${toRoman(romanIdx++)}. TÌNH HÌNH GIẢI NGÂN KẾ HOẠCH VỐN (ĐVT: triệu đồng)</p>
-      <p style="text-indent:1.0cm;margin:3pt 0;text-align:justify;">Tổng số danh mục dự án theo dõi: <b>${mAll.count}</b> danh mục (gồm ${m26.count} danh mục thuộc Kế hoạch vốn năm 2026 và ${m25.count} danh mục thuộc Kế hoạch vốn kéo dài năm 2025). Tổng kế hoạch vốn được giao là <b>${fmtNum(mAll.kh, 2)}</b> triệu đồng; lũy kế giải ngân đến ngày ${displayDate} đạt <b>${fmtNum(mAll.gn, 2)}</b> triệu đồng, đạt tỷ lệ <b>${fmtPct(mAll.rate)}</b> kế hoạch.</p>
+      <p style="text-indent:1.0cm;margin:3pt 0;text-align:justify;">Tổng số danh mục dự án theo dõi: <b>${mAll.count}</b> danh mục (gồm ${m26.count} danh mục thuộc Kế hoạch vốn năm 2026 và ${m25.count} danh mục thuộc Kế hoạch vốn kéo dài năm 2025). Tổng kế hoạch vốn được giao là <b>${fmtNum(mAll.kh, 2)}</b> triệu đồng; lũy kế giải ngân đến ngày ${displayDate} đạt <b>${fmtNum(mAll.gn, 2)}</b> triệu đồng, đạt tỷ lệ <b>${fmtPct(mAll.rate)}</b> kế hoạch. Ước giải ngân đến 31/12/2026 đạt <b>${fmtNum(mAll.uoc3112, 2)}</b> triệu đồng (<b>${fmtPct(mAll.rate3112)}</b>); ước giải ngân đến 31/01/2027 đạt <b>${fmtNum(mAll.uoc3101, 2)}</b> triệu đồng (<b>${fmtPct(mAll.rate3101)}</b>).</p>
 
       <p style="font-weight:bold;margin:6pt 0 4pt 0;">1. Bảng tổng hợp tách theo loại kế hoạch vốn</p>
-      <table class="data-tbl" border="1" bordercolor="#000000" cellspacing="0" cellpadding="0">
+      <table class="data-tbl tbl-8col" border="1" bordercolor="#000000" cellspacing="0" cellpadding="0">
         <thead>
           <tr>
-            <th style="width:26%;">Loại kế hoạch vốn</th>
-            <th style="width:8%;">Số DA</th>
-            <th style="width:14%;">Kế hoạch vốn</th>
-            <th style="width:15%;">Lũy kế giải ngân</th>
-            <th style="width:12%;">Tỷ lệ</th>
+            <th style="width:21%;">Loại kế hoạch vốn</th>
+            <th style="width:6%;">Số DA</th>
+            <th style="width:13%;">Kế hoạch vốn</th>
+            <th style="width:13%;">Lũy kế giải ngân</th>
+            <th style="width:9%;">Tỷ lệ</th>
             <th style="width:13%;">Ước 31/12</th>
-            <th style="width:12%;">Không hết</th>
+            <th style="width:14%;">Ước 31/01/2027</th>
+            <th style="width:11%;">Không hết</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>Kế hoạch vốn năm 2026</td>
             <td style="text-align:center;">${m26.count}</td>
-            <td style="text-align:right;">${fmtNum(m26.kh, 2)}</td>
-            <td style="text-align:right;">${fmtNum(m26.gn, 2)}</td>
+            <td style="text-align:right;white-space:nowrap;">${fmtNum(m26.kh, 2)}</td>
+            <td style="text-align:right;white-space:nowrap;">${fmtNum(m26.gn, 2)}</td>
             <td style="text-align:right;white-space:nowrap;">${fmtPct(m26.rate)}</td>
-            <td style="text-align:right;">${fmtNum(m26.uoc3112, 2)}</td>
-            <td style="text-align:right;">${fmtNum(m26.unspent, 2)}</td>
+            <td style="text-align:right;white-space:nowrap;">${fmtNum(m26.uoc3112, 2)}</td>
+            <td style="text-align:right;white-space:nowrap;">${fmtNum(m26.uoc3101, 2)}<br/><span style="font-size:9.5pt;">(${fmtPct(m26.rate3101)})</span></td>
+            <td style="text-align:right;white-space:nowrap;">${fmtNum(m26.unspent, 2)}</td>
           </tr>
           <tr>
             <td>Kế hoạch vốn kéo dài năm 2025</td>
             <td style="text-align:center;">${m25.count}</td>
-            <td style="text-align:right;">${fmtNum(m25.kh, 2)}</td>
-            <td style="text-align:right;">${fmtNum(m25.gn, 2)}</td>
+            <td style="text-align:right;white-space:nowrap;">${fmtNum(m25.kh, 2)}</td>
+            <td style="text-align:right;white-space:nowrap;">${fmtNum(m25.gn, 2)}</td>
             <td style="text-align:right;white-space:nowrap;">${fmtPct(m25.rate)}</td>
-            <td style="text-align:right;">${fmtNum(m25.uoc3112, 2)}</td>
-            <td style="text-align:right;">${fmtNum(m25.unspent, 2)}</td>
+            <td style="text-align:right;white-space:nowrap;">${fmtNum(m25.uoc3112, 2)}</td>
+            <td style="text-align:right;white-space:nowrap;">${fmtNum(m25.uoc3101, 2)}<br/><span style="font-size:9.5pt;">(${fmtPct(m25.rate3101)})</span></td>
+            <td style="text-align:right;white-space:nowrap;">${fmtNum(m25.unspent, 2)}</td>
           </tr>
           <tr style="font-weight:bold;">
             <td><b>Tổng cộng</b></td>
             <td style="text-align:center;"><b>${mAll.count}</b></td>
-            <td style="text-align:right;"><b>${fmtNum(mAll.kh, 2)}</b></td>
-            <td style="text-align:right;"><b>${fmtNum(mAll.gn, 2)}</b></td>
+            <td style="text-align:right;white-space:nowrap;"><b>${fmtNum(mAll.kh, 2)}</b></td>
+            <td style="text-align:right;white-space:nowrap;"><b>${fmtNum(mAll.gn, 2)}</b></td>
             <td style="text-align:right;white-space:nowrap;"><b>${fmtPct(mAll.rate)}</b></td>
-            <td style="text-align:right;"><b>${fmtNum(mAll.uoc3112, 2)}</b></td>
-            <td style="text-align:right;"><b>${fmtNum(mAll.unspent, 2)}</b></td>
+            <td style="text-align:right;white-space:nowrap;"><b>${fmtNum(mAll.uoc3112, 2)}</b></td>
+            <td style="text-align:right;white-space:nowrap;"><b>${fmtNum(mAll.uoc3101, 2)}</b><br/><span style="font-size:9.5pt;">(${fmtPct(mAll.rate3101)})</span></td>
+            <td style="text-align:right;white-space:nowrap;"><b>${fmtNum(mAll.unspent, 2)}</b></td>
           </tr>
         </tbody>
       </table>
 
       <p style="font-weight:bold;margin:8pt 0 4pt 0;">2. Chi tiết giải ngân theo danh mục dự án</p>
-      <table class="data-tbl" border="1" bordercolor="#000000" cellspacing="0" cellpadding="0">
+      <table class="data-tbl tbl-8col" border="1" bordercolor="#000000" cellspacing="0" cellpadding="0">
         <thead>
           <tr>
-            <th style="width:6%;">STT</th>
-            <th style="width:36%;">Tên dự án</th>
-            <th style="width:12%;">Loại vốn</th>
-            <th style="width:12%;">KH vốn</th>
-            <th style="width:12%;">Đã giải ngân</th>
-            <th style="width:9%;">Tỷ lệ</th>
-            <th style="width:13%;">Ước 31/12</th>
+            <th style="width:5%;">STT</th>
+            <th style="width:31%;">Tên dự án</th>
+            <th style="width:10%;">Loại vốn</th>
+            <th style="width:11%;">KH vốn</th>
+            <th style="width:11%;">Đã giải ngân</th>
+            <th style="width:8%;">Tỷ lệ</th>
+            <th style="width:12%;">Ước 31/12</th>
+            <th style="width:12%;">Ước 31/01/2027</th>
           </tr>
         </thead>
         <tbody>
@@ -2992,6 +3047,7 @@ function exportReportToWord(dateKey, gnList, qtList, wantGn, wantQt) {
       vertical-align: middle;
     }
     table.data-tbl th { font-weight: bold; text-align: center; }
+    table.tbl-8col th, table.tbl-8col td { font-size: 10.5pt; padding: 3.5pt 3.5pt; }
     table.sig-tbl { width: 100%; border-collapse: collapse; border: none; margin-top: 16pt; page-break-inside: avoid; }
     table.sig-tbl td { border: none; vertical-align: top; padding: 0; }
   </style>
@@ -3090,10 +3146,10 @@ function exportReportToExcel(dateKey, gnList, qtList, wantGn, wantQt) {
     const m25 = computeGnMetrics(gnList.filter(p => p.kh_2025kd > 0 || p.gn_2025kd > 0), "2025kd");
     sumAoA.push(
       ["I. TỔNG HỢP GIẢI NGÂN KẾ HOẠCH VỐN"],
-      ["Loại kế hoạch vốn", "Số danh mục", "Kế hoạch vốn (trđ)", "Lũy kế giải ngân (trđ)", "Tỷ lệ GN (%)", "Ước đến 31/12/2026 (trđ)", "Ước đến 31/01/2027 (trđ)", "Vốn không hết (trđ)"],
-      ["Kế hoạch vốn năm 2026", m26.count, round2(m26.kh), round2(m26.gn), round2(m26.rate), round2(m26.uoc3112), round2(m26.uoc3101), round2(m26.unspent)],
-      ["Kế hoạch vốn kéo dài năm 2025", m25.count, round2(m25.kh), round2(m25.gn), round2(m25.rate), round2(m25.uoc3112), round2(m25.uoc3101), round2(m25.unspent)],
-      ["TỔNG CỘNG", mAll.count, round2(mAll.kh), round2(mAll.gn), round2(mAll.rate), round2(mAll.uoc3112), round2(mAll.uoc3101), round2(mAll.unspent)],
+      ["Loại kế hoạch vốn", "Số danh mục", "Kế hoạch vốn (trđ)", "Lũy kế giải ngân (trđ)", "Tỷ lệ GN (%)", "Ước đến 31/12/2026 (trđ)", "Tỷ lệ ước 31/12 (%)", "Ước đến 31/01/2027 (trđ)", "Tỷ lệ ước 31/01/27 (%)", "Vốn không hết (trđ)"],
+      ["Kế hoạch vốn năm 2026", m26.count, round2(m26.kh), round2(m26.gn), round2(m26.rate), round2(m26.uoc3112), round2(m26.rate3112), round2(m26.uoc3101), round2(m26.rate3101), round2(m26.unspent)],
+      ["Kế hoạch vốn kéo dài năm 2025", m25.count, round2(m25.kh), round2(m25.gn), round2(m25.rate), round2(m25.uoc3112), round2(m25.rate3112), round2(m25.uoc3101), round2(m25.rate3101), round2(m25.unspent)],
+      ["TỔNG CỘNG", mAll.count, round2(mAll.kh), round2(mAll.gn), round2(mAll.rate), round2(mAll.uoc3112), round2(mAll.rate3112), round2(mAll.uoc3101), round2(mAll.rate3101), round2(mAll.unspent)],
       []
     );
   }
@@ -3116,23 +3172,26 @@ function exportReportToExcel(dateKey, gnList, qtList, wantGn, wantQt) {
   }
 
   const wsSum = XLSX.utils.aoa_to_sheet(sumAoA);
-  wsSum["!cols"] = [{ wch: 36 }, { wch: 14 }, { wch: 20 }, { wch: 22 }, { wch: 14 }, { wch: 22 }, { wch: 22 }, { wch: 18 }];
+  wsSum["!cols"] = [{ wch: 34 }, { wch: 13 }, { wch: 18 }, { wch: 20 }, { wch: 13 }, { wch: 20 }, { wch: 16 }, { wch: 20 }, { wch: 17 }, { wch: 18 }];
   XLSX.utils.book_append_sheet(wb, wsSum, "Tong hop");
 
   // Sheet 2: Giải ngân chi tiết
   if (wantGn) {
     const gnAoA = [
       [`CHI TIẾT GIẢI NGÂN KẾ HOẠCH VỐN NĂM 2026 & VỐN KÉO DÀI 2025 — NGÀY ${displayDate}`],
-      ["STT", "Tên dự án", "Nguồn vốn", "Nhóm dự án", "Loại KH vốn", "KH vốn 2026", "Vốn KD 2025", "Tổng KH vốn", "GN KH 2026", "GN KD 2025", "Tổng đã GN", "Tỷ lệ GN (%)", "Ước 30/11", "Ước 31/12", "Ước 31/01/27", "Vốn không hết", "Tiến độ triển khai", "Nguyên nhân không hết", "Ghi chú"]
+      ["STT", "Tên dự án", "Nguồn vốn", "Nhóm dự án", "Loại KH vốn", "KH vốn 2026", "Vốn KD 2025", "Tổng KH vốn", "GN KH 2026", "GN KD 2025", "Tổng đã GN", "Tỷ lệ GN (%)", "Ước 30/11", "Ước 31/12", "Ước 31/01/27 (KH 2026)", "Ước 31/01/27 (KD 2025)", "Tổng ước 31/01/27", "Tỷ lệ ước 31/01/27 (%)", "Vốn không hết", "Tiến độ triển khai", "Nguyên nhân không hết", "Ghi chú"]
     ];
     gnList.forEach(p => {
       const loai = (p.kh_2025kd > 0 && !(p.kh_2026 > 0)) ? "Kéo dài 2025" : (p.kh_2026 > 0 && p.kh_2025kd > 0) ? "KH 2026 + KD 2025" : "KH 2026";
       const rate = p.kh_total > 0 ? (p.gn_total / p.kh_total) * 100 : 0;
+      const rate01 = p.kh_total > 0 ? (p.uoc_31_01_27 / p.kh_total) * 100 : 0;
       gnAoA.push([
         p.stt, p.name, p.source, p.subcat, loai,
         round2(p.kh_2026), round2(p.kh_2025kd), round2(p.kh_total),
         round2(p.gn_2026), round2(p.gn_2025kd), round2(p.gn_total), round2(rate),
-        round2(p.uoc_30_11), round2(p.uoc_31_12), round2(p.uoc_31_01_27), round2(p.unspent),
+        round2(p.uoc_30_11), round2(p.uoc_31_12),
+        round2(p.uoc_31_01_27_2026), round2(p.uoc_31_01_27_2025kd), round2(p.uoc_31_01_27), round2(rate01),
+        round2(p.unspent),
         p.progress || "", p.reason || "", p.note || ""
       ]);
     });
@@ -3143,14 +3202,17 @@ function exportReportToExcel(dateKey, gnList, qtList, wantGn, wantQt) {
       "", "TỔNG CỘNG", "", "", "",
       round2(m26.kh), round2(m25.kh), round2(mAll.kh),
       round2(m26.gn), round2(m25.gn), round2(mAll.gn), round2(mAll.rate),
-      round2(mAll.uoc3011), round2(mAll.uoc3112), round2(mAll.uoc3101), round2(mAll.unspent),
+      round2(mAll.uoc3011), round2(mAll.uoc3112),
+      round2(m26.uoc3101), round2(m25.uoc3101), round2(mAll.uoc3101), round2(mAll.rate3101),
+      round2(mAll.unspent),
       "", "", ""
     ]);
     const wsGn = XLSX.utils.aoa_to_sheet(gnAoA);
     wsGn["!cols"] = [
       { wch: 7 }, { wch: 46 }, { wch: 24 }, { wch: 22 }, { wch: 15 },
       { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 12 },
-      { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 36 }, { wch: 20 }, { wch: 24 }
+      { wch: 14 }, { wch: 14 }, { wch: 18 }, { wch: 18 }, { wch: 16 }, { wch: 16 }, { wch: 14 },
+      { wch: 36 }, { wch: 20 }, { wch: 24 }
     ];
     XLSX.utils.book_append_sheet(wb, wsGn, "Giai ngan KH2026_KD2025");
   }
@@ -3205,12 +3267,12 @@ function buildQuickReportText(rec, wantGn, wantQt, includeDetails = false) {
 
     lines.push(
       `${toRoman(romanIdx++)}. TÌNH HÌNH GIẢI NGÂN KẾ HOẠCH VỐN (ĐVT: triệu đồng)`,
-      `Tổng số danh mục dự án theo dõi: ${mAll.count} danh mục (gồm ${m26.count} danh mục thuộc Kế hoạch vốn năm 2026 và ${m25.count} danh mục thuộc Kế hoạch vốn kéo dài năm 2025). Tổng kế hoạch vốn được giao là ${fmtNum(mAll.kh, 2)} triệu đồng; lũy kế giải ngân đến ngày ${displayDate} đạt ${fmtNum(mAll.gn, 2)} triệu đồng, đạt tỷ lệ ${fmtPct(mAll.rate)} kế hoạch.`,
+      `Tổng số danh mục dự án theo dõi: ${mAll.count} danh mục (gồm ${m26.count} danh mục thuộc Kế hoạch vốn năm 2026 và ${m25.count} danh mục thuộc Kế hoạch vốn kéo dài năm 2025). Tổng kế hoạch vốn được giao là ${fmtNum(mAll.kh, 2)} triệu đồng; lũy kế giải ngân đến ngày ${displayDate} đạt ${fmtNum(mAll.gn, 2)} triệu đồng, đạt tỷ lệ ${fmtPct(mAll.rate)} kế hoạch. Ước giải ngân đến 31/12/2026 đạt ${fmtNum(mAll.uoc3112, 2)} triệu đồng (${fmtPct(mAll.rate3112)}); ước giải ngân đến 31/01/2027 đạt ${fmtNum(mAll.uoc3101, 2)} triệu đồng (${fmtPct(mAll.rate3101)}).`,
       ``,
       `1. Tổng hợp tách theo loại kế hoạch vốn:`,
-      `- Kế hoạch vốn năm 2026 (${m26.count} DA): KH vốn ${fmtNum(m26.kh, 2)} | Lũy kế giải ngân ${fmtNum(m26.gn, 2)} (${fmtPct(m26.rate)}) | Ước 31/12: ${fmtNum(m26.uoc3112, 2)} | Không hết: ${fmtNum(m26.unspent, 2)}`,
-      `- Kế hoạch vốn kéo dài năm 2025 (${m25.count} DA): KH vốn ${fmtNum(m25.kh, 2)} | Lũy kế giải ngân ${fmtNum(m25.gn, 2)} (${fmtPct(m25.rate)}) | Ước 31/12: ${fmtNum(m25.uoc3112, 2)} | Không hết: ${fmtNum(m25.unspent, 2)}`,
-      `- Tổng cộng (${mAll.count} DA): KH vốn ${fmtNum(mAll.kh, 2)} | Lũy kế giải ngân ${fmtNum(mAll.gn, 2)} (${fmtPct(mAll.rate)}) | Ước 31/12: ${fmtNum(mAll.uoc3112, 2)} | Không hết: ${fmtNum(mAll.unspent, 2)}`
+      `- Kế hoạch vốn năm 2026 (${m26.count} DA): KH vốn ${fmtNum(m26.kh, 2)} | Lũy kế giải ngân ${fmtNum(m26.gn, 2)} (${fmtPct(m26.rate)}) | Ước 31/12: ${fmtNum(m26.uoc3112, 2)} (${fmtPct(m26.rate3112)}) | Ước 31/01/2027: ${fmtNum(m26.uoc3101, 2)} (${fmtPct(m26.rate3101)}) | Không hết: ${fmtNum(m26.unspent, 2)}`,
+      `- Kế hoạch vốn kéo dài năm 2025 (${m25.count} DA): KH vốn ${fmtNum(m25.kh, 2)} | Lũy kế giải ngân ${fmtNum(m25.gn, 2)} (${fmtPct(m25.rate)}) | Ước 31/12: ${fmtNum(m25.uoc3112, 2)} (${fmtPct(m25.rate3112)}) | Ước 31/01/2027: ${fmtNum(m25.uoc3101, 2)} (${fmtPct(m25.rate3101)}) | Không hết: ${fmtNum(m25.unspent, 2)}`,
+      `- Tổng cộng (${mAll.count} DA): KH vốn ${fmtNum(mAll.kh, 2)} | Lũy kế giải ngân ${fmtNum(mAll.gn, 2)} (${fmtPct(mAll.rate)}) | Ước 31/12: ${fmtNum(mAll.uoc3112, 2)} (${fmtPct(mAll.rate3112)}) | Ước 31/01/2027: ${fmtNum(mAll.uoc3101, 2)} (${fmtPct(mAll.rate3101)}) | Không hết: ${fmtNum(mAll.unspent, 2)}`
     );
 
     if (includeDetails) {
@@ -3218,7 +3280,7 @@ function buildQuickReportText(rec, wantGn, wantQt, includeDetails = false) {
       gnList.forEach(p => {
         const loai = (p.kh_2025kd > 0 && !(p.kh_2026 > 0)) ? "Kéo dài 2025" : (p.kh_2026 > 0 && p.kh_2025kd > 0) ? "KH 2026 + KD 2025" : "KH 2026";
         const rate = p.kh_total > 0 ? (p.gn_total / p.kh_total) * 100 : 0;
-        lines.push(`- [${p.stt}] ${p.name} (${loai}): KH ${fmtNum(p.kh_total, 2)} | Đã GN ${fmtNum(p.gn_total, 2)} (${fmtPct(rate)}) | Ước 31/12: ${fmtNum(p.uoc_31_12, 2)}`);
+        lines.push(`- [${p.stt}] ${p.name} (${loai}): KH ${fmtNum(p.kh_total, 2)} | Đã GN ${fmtNum(p.gn_total, 2)} (${fmtPct(rate)}) | Ước 31/12: ${fmtNum(p.uoc_31_12, 2)} | Ước 31/01/2027: ${fmtNum(p.uoc_31_01_27, 2)}`);
       });
     }
     lines.push(``);
