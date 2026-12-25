@@ -537,7 +537,7 @@
       <div class="sub">UBND TỈNH VĨNH LONG</div>
       <h1>BAN QUẢN LÝ DỰ ÁN KHU VỰC BÌNH MINH</h1>
       <div class="desc">Theo dõi Giải ngân KHV 2026 · Vốn kéo dài 2025 &amp; Quyết toán DAHT</div>
-      <div class="login-badge"><span class="dot"></span> <span id="loginAuthBadge">Phiên bản v4.9 · Báo cáo Word/Excel &amp; Lưu trữ ngày</span></div>
+      <div class="login-badge"><span class="dot"></span> <span id="loginAuthBadge">Phiên bản v4.10 · Báo cáo Word/Excel &amp; Lưu trữ ngày</span></div>
     </div>
 
     <div class="login-card">
@@ -615,6 +615,8 @@
       <div class="section-divider" style="margin-top:2px;">
         <span>I. Giải ngân Kế hoạch vốn (PL01 · Dòng 144–185)</span>
       </div>
+
+      <div class="kpi-grid" id="kpiTopGrid" style="margin-bottom:10px;"></div>
 
       <div style="font-size:11px;color:var(--muted);margin:0 2px 6px;">Chạm vào từng thẻ bên dưới để xem riêng <strong>KH vốn năm 2026</strong> hoặc <strong>Vốn kéo dài năm 2025</strong></div>
       <div class="cap-split-grid" id="capSplitGrid"></div>
@@ -1311,7 +1313,7 @@ function buildArchiveSummary(gnList, qtList) {
 
 function makeArchiveRecord(dateKey, gnList, qtList, sourceLabel, savedAtStr) {
   const gnCopy = gnList.map(p => normalizeGnProject(p));
-  const qtCopy = qtList.map(p => Object.assign({}, p));
+  const qtCopy = sanitizeQtIssues(qtList.map(p => Object.assign({}, p)));
   return {
     dateKey,
     displayDate: dateKeyToDisplay(dateKey),
@@ -1352,9 +1354,10 @@ async function initDailyArchives() {
     const rec = state.archivesMap[dk];
     if (rec && Array.isArray(rec.gnProjects)) {
       rec.gnProjects = rec.gnProjects.map(normalizeGnProject);
-      if (!rec.summary || rec.summary.uoc3101 === undefined) {
-        rec.summary = buildArchiveSummary(rec.gnProjects, rec.qtProjects || []);
+      if (Array.isArray(rec.qtProjects)) {
+        rec.qtProjects = sanitizeQtIssues(rec.qtProjects);
       }
+      rec.summary = buildArchiveSummary(rec.gnProjects, rec.qtProjects || []);
     }
   });
   const seeds = buildSeedHistoricalArchives();
@@ -1446,6 +1449,7 @@ async function ensureArchiveLoadedForDate(dateKey) {
         }
         if (arc.gnProjects && arc.qtProjects) {
           arc.gnProjects = arc.gnProjects.map(normalizeGnProject);
+          arc.qtProjects = sanitizeQtIssues(arc.qtProjects);
           arc.summary = buildArchiveSummary(arc.gnProjects, arc.qtProjects);
           state.archivesMap[dateKey] = arc;
           await ArchiveDB.put(arc);
@@ -1467,6 +1471,8 @@ function loadState() {
     state.qtProjects = JSON.parse(localStorage.getItem(STORAGE_KEYS.qt)) || JSON.parse(JSON.stringify(DEFAULT_QT_PROJECTS));
     if (state.qtProjects.length && !state.qtProjects.some(p => p.inGpmbSheet)) {
       state.qtProjects = applyQtGpmbIssues(state.qtProjects, DEFAULT_QT_GPMB_ITEMS);
+    } else {
+      state.qtProjects = sanitizeQtIssues(state.qtProjects);
     }
     state.users = (JSON.parse(localStorage.getItem(STORAGE_KEYS.users)) || JSON.parse(JSON.stringify(DEFAULT_USERS))).map(normalizeUserDisplay);
     state.publicAccounts = (JSON.parse(localStorage.getItem(STORAGE_KEYS.publicAccounts)) || state.users.filter(u => u.active).map(u => ({
@@ -1635,7 +1641,7 @@ async function loadCloudAccountsForLogin() {
       localStorage.setItem(STORAGE_KEYS.publicAccounts, JSON.stringify(data.accounts));
       renderLoginAccounts();
       const badge = document.getElementById("loginAuthBadge");
-      if (badge) badge.textContent = "🔒 Phiên bản v4.9 · Mật khẩu Cloud & Báo cáo Word/Excel";
+      if (badge) badge.textContent = "🔒 Phiên bản v4.10 · Mật khẩu Cloud & Báo cáo Word/Excel";
     }
   } catch (e) {}
 }
@@ -1935,6 +1941,22 @@ function parseQtGpmbRows(rows) {
   return items;
 }
 
+function sanitizeQtIssues(qtList) {
+  if (!Array.isArray(qtList)) return qtList;
+  return qtList.map(p => {
+    if (!p) return p;
+    // Các dự án Đã phê duyệt hoặc Đã trình thẩm tra thì bỏ hoàn toàn nội dung vướng mắc
+    if (p.status === "approved" || p.status === "submitted" || p.status !== "pending") {
+      p.issue = "";
+      p.gpmbProposal = "";
+      p.gpmbAgency = "";
+      p.gpmbEta = "";
+      p.inGpmbSheet = false;
+    }
+    return p;
+  });
+}
+
 function applyQtGpmbIssues(qtList, gpmbItems) {
   if (!Array.isArray(qtList)) return qtList;
   const sourceItems = (Array.isArray(gpmbItems) && gpmbItems.length) ? gpmbItems : DEFAULT_QT_GPMB_ITEMS;
@@ -1945,12 +1967,27 @@ function applyQtGpmbIssues(qtList, gpmbItems) {
   });
 
   return qtList.map(p => {
+    // Bỏ hoàn toàn vướng mắc đối với dự án Đã phê duyệt hoặc Đã trình thẩm tra
+    if (p.status === "approved" || p.status === "submitted" || p.status !== "pending") {
+      p.issue = "";
+      p.gpmbProposal = "";
+      p.gpmbAgency = "";
+      p.gpmbEta = "";
+      p.inGpmbSheet = false;
+      return p;
+    }
+
     const k = normalizeViKey(p.name);
     let hit = lookup[k];
     if (!hit && k.length >= 16) {
       const keys = Object.keys(lookup);
       for (let i = 0; i < keys.length; i++) {
-        if (keys[i].includes(k) || k.includes(keys[i])) { hit = lookup[keys[i]]; break; }
+        const lk = keys[i];
+        const ratio = Math.min(lk.length, k.length) / Math.max(lk.length, k.length);
+        if (ratio >= 0.85 && (lk.includes(k) || k.includes(lk))) {
+          hit = lookup[lk];
+          break;
+        }
       }
     }
     if (hit) {
@@ -2300,7 +2337,7 @@ function renderDashboard() {
   const kpiTitle = state.capitalFilter === "2026" ? "KH vốn năm 2026" : state.capitalFilter === "2025kd" ? "Vốn kéo dài 2025" : "Tổng KH vốn (26 + KD25)";
 
   const unspentPct = m.kh > 0 ? (m.unspent / m.kh) * 100 : 0;
-  document.getElementById("kpiGrid").innerHTML = `
+  document.getElementById("kpiTopGrid").innerHTML = `
     <div class="kpi ${kpiAccent}">
       <div class="kpi-label">${kpiTitle}</div>
       <div class="kpi-val">${fmtNum(m.kh, 2)}</div>
@@ -2313,6 +2350,9 @@ function renderDashboard() {
       <div class="kpi-sub">Đạt <strong>${fmtPct(m.rate)}</strong> kế hoạch</div>
       <div class="delta ${deltaCls}">${arrow} ${sign}${fmtNum(m.diffVal, 2)} trđ (${sign}${fmtNum(m.diffRate, 2)}%) ${periodLabel}</div>
     </div>
+  `;
+
+  document.getElementById("kpiGrid").innerHTML = `
     <div class="kpi">
       <div class="kpi-label">Ước đến 31/12/2026</div>
       <div class="kpi-val">${fmtNum(m.uoc3112, 2)}</div>
@@ -2741,7 +2781,7 @@ function renderQtProjects() {
         <div class="proj-meta">
           ${p.decision ? `<span style="color:var(--green);font-weight:700;">📄 QĐ: ${esc(p.decision)}</span>` : ""}
           ${p.submission ? `<span style="color:var(--blue);font-weight:700;">📨 TTr: ${esc(p.submission)}</span>` : ""}
-          ${p.issue ? `<span style="color:var(--red);font-weight:700;">⚠ ${esc(p.issue)}</span>` : ""}
+          ${(p.status === "pending" && p.issue) ? `<span style="color:var(--red);font-weight:700;">⚠ ${esc(p.issue)}</span>` : ""}
           ${p.note ? `<span>📝 ${esc(p.note)}</span>` : ""}
         </div>
       </div>
@@ -2762,10 +2802,12 @@ function openQtDetail(pid) {
         <tr><td>Trạng thái QTDAHT</td><td><strong>${stTxt}</strong></td></tr>
         <tr><td>Số QĐ phê duyệt</td><td>${esc(p.decision || "—")}</td></tr>
         <tr><td>Số Tờ trình thẩm tra</td><td>${esc(p.submission || "—")}</td></tr>
-        <tr><td>Khó khăn, vướng mắc<br><span style="font-size:10px;color:var(--muted);">(PL 5.2 · Cột L)</span></td><td style="color:${p.issue ? "var(--red)" : "var(--muted)"};">${esc(p.issue || "Không ghi nhận trong PL 5.2")}</td></tr>
-        ${p.gpmbProposal ? `<tr><td>Đề xuất kiến nghị</td><td>${esc(p.gpmbProposal)}</td></tr>` : ""}
-        ${p.gpmbAgency ? `<tr><td>Cơ quan xử lý</td><td>${esc(p.gpmbAgency)}</td></tr>` : ""}
-        ${p.gpmbEta ? `<tr><td>Dự kiến trình QT</td><td><strong>${esc(p.gpmbEta)}</strong></td></tr>` : ""}
+        ${p.status === "pending" ? `
+          <tr><td>Khó khăn, vướng mắc<br><span style="font-size:10px;color:var(--muted);">(PL 5.2 · Cột L)</span></td><td style="color:${p.issue ? "var(--red)" : "var(--muted)"};">${esc(p.issue || "Không ghi nhận trong PL 5.2")}</td></tr>
+          ${p.gpmbProposal ? `<tr><td>Đề xuất kiến nghị</td><td>${esc(p.gpmbProposal)}</td></tr>` : ""}
+          ${p.gpmbAgency ? `<tr><td>Cơ quan xử lý</td><td>${esc(p.gpmbAgency)}</td></tr>` : ""}
+          ${p.gpmbEta ? `<tr><td>Dự kiến trình QT</td><td><strong>${esc(p.gpmbEta)}</strong></td></tr>` : ""}
+        ` : ""}
         <tr><td>Ghi chú</td><td>${esc(p.note || "—")}</td></tr>
       </table>
     </div>
